@@ -32,7 +32,7 @@ STATE_PATH = os.path.join(HERE, "state.json")
 KROGER_BASE = "https://api.kroger.com/v1"
 IN_STOCK_LEVELS = {"HIGH", "LOW"}
 BANNER_SITES = {"QFC": "https://www.qfc.com", "FRED": "https://www.fredmeyer.com"}
-REDISCOVER_HOURS = 24      # refresh the product catalog once a day
+SWEEP_RUNS = 6             # search every store for new arrivals once per this many runs
 RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
 REALERT_HOURS = 12         # if a bottle stays in stock, remind at most this often
 MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
@@ -377,16 +377,20 @@ def main():
             save_json(STATE_PATH, state)
         return
 
-    # 2. Product IDs (refreshed daily, sampled at a few stores of each banner)
-    if now() - state.get("products_at", 0) > REDISCOVER_HOURS * 3600 or not state.get("products"):
-        sample = []
-        for chain in ("FRED", "QFC"):
-            sample += [s["id"] for s in stores.values() if s["chain"] == chain][:3]
-        log(f"Refreshing product list at {len(sample)} sample stores...")
-        found = kr.discover_products(bottles, sample)
-        if found:
-            state.setdefault("products", {}).update(found)
-            state["products_at"] = now()
+    # 2. Product IDs: search for new arrivals
+    # Allocated bottles only appear in a store's online catalog once that store gets them, so
+    # each run searches a rotating slice of stores; every store is swept every SWEEP_RUNS runs.
+    ids = sorted(stores)
+    per_run = -(-len(ids) // SWEEP_RUNS) if ids else 0
+    pos = state.get("sweep_pos", 0) % max(len(ids), 1)
+    sweep = (ids + ids)[pos:pos + per_run]
+    state["sweep_pos"] = pos + per_run
+    log(f"Searching {len(sweep)} stores for new arrivals (full sweep every {SWEEP_RUNS} runs)...")
+    found = kr.discover_products(bottles, sweep)
+    new = [pid for pid in found if pid not in state.get("products", {})]
+    if new:
+        log(f"  {len(new)} new listing(s) added to the hourly check.")
+    state.setdefault("products", {}).update(found)
     # re-check saved listings against the current bottle list (drops old mismatches)
     products = {pid: p for pid, p in state.get("products", {}).items()
                 if match_bottle(p.get("description", ""), bottles)}
@@ -472,8 +476,41 @@ def main():
 
     log(f"Done. {len(hits)} in-stock listing(s). Kroger API calls this run: {kr.calls}.")
     if not dry:
-        save_json(STATE_PATH, state)
         build_site(state, cfg, bottles)
+        try:
+            publish_site(state)
+        except Exception as e:
+            log(f"  web app publish failed: {e}")
+        save_json(STATE_PATH, state)
+
+
+def publish_site(state):
+    """Upload site/ to Netlify. Creates the site the first time and remembers its ID."""
+    import io, zipfile, secrets
+    token = os.environ.get("NETLIFY_AUTH_TOKEN", "").strip()
+    if not token:
+        return
+    auth = {"Authorization": f"Bearer {token}"}
+    site_id = os.environ.get("NETLIFY_SITE_ID", "").strip() or state.get("netlify_site_id")
+    if not site_id:
+        name = "bourbon-drops-" + secrets.token_hex(3)
+        site = http("POST", "https://api.netlify.com/api/v1/sites",
+                    headers={**auth, "Content-Type": "application/json"},
+                    data=json.dumps({"name": name}).encode())
+        site_id = site["id"]
+        state["netlify_site_id"] = site_id
+        state["netlify_url"] = site.get("ssl_url") or site.get("url")
+        log(f"  Created your web app: {state['netlify_url']}")
+    buf = io.BytesIO()
+    out = os.path.join(HERE, "site")
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(out):
+            for f in files:
+                full = os.path.join(root, f)
+                z.write(full, os.path.relpath(full, out))
+    http("POST", f"https://api.netlify.com/api/v1/sites/{site_id}/deploys",
+         headers={**auth, "Content-Type": "application/zip"}, data=buf.getvalue())
+    log(f"  Web app updated: {state.get('netlify_url') or site_id}")
 
 
 if __name__ == "__main__":

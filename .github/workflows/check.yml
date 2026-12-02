@@ -36,25 +36,13 @@ jobs:
           TWILIO_SID: ${{ secrets.TWILIO_SID }}
           TWILIO_TOKEN: ${{ secrets.TWILIO_TOKEN }}
           TWILIO_FROM: ${{ secrets.TWILIO_FROM }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
           MODE="${{ github.event.inputs.mode || 'normal' }}"
           if [ "$MODE" = "test-alert" ]; then python tracker.py --test-alert
           elif [ "$MODE" = "list-stores" ]; then python tracker.py --list-stores
           else python tracker.py; fi
-
-      - name: Publish web app to Netlify
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: |
-          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ] || [ ! -d site ]; then
-            echo "Web app not configured (or nothing to publish this run); skipping."; exit 0; fi
-          (cd site && zip -qr ../site.zip .)
-          curl -sS --fail -o /dev/null -w "Netlify deploy: HTTP %{http_code}\n" \
-            -H "Content-Type: application/zip" \
-            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
-            --data-binary @site.zip \
-            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys"
 
       - name: Save state
         run: |

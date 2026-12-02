@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""
+Bourbon Drop Alert
+Checks Fred Meyer and QFC stores (via Kroger's official API) in King, Pierce and
+Snohomish counties for allocated bourbons, and sends a phone push (ntfy) the
+moment one shows as in stock. Safeway support is experimental and off by default.
+
+Uses only the Python standard library, so it runs on GitHub Actions as-is.
+
+Environment variables:
+  KROGER_CLIENT_ID, KROGER_CLIENT_SECRET   from developer.kroger.com
+  NTFY_TOPIC                               your private ntfy topic name
+Flags:
+  --dry-run      check and print, don't send pushes or save state
+  --test-alert   send one test push to your phone and exit
+  --list-stores  print the stores being watched and exit
+"""
+import base64
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(HERE, "config.json")
+STATE_PATH = os.path.join(HERE, "state.json")
+
+KROGER_BASE = "https://api.kroger.com/v1"
+IN_STOCK_LEVELS = {"HIGH", "LOW"}
+BANNER_SITES = {"QFC": "https://www.qfc.com", "FRED": "https://www.fredmeyer.com"}
+REDISCOVER_HOURS = 24      # refresh the product catalog once a day
+RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
+REALERT_HOURS = 12         # if a bottle stays in stock, remind at most this often
+
+
+def now():
+    return time.time()
+
+
+def log(*a):
+    print(datetime.now().strftime("%H:%M:%S"), *a, flush=True)
+
+
+# ---------------------------------------------------------------- HTTP helpers
+def http(method, url, headers=None, data=None, retries=3):
+    for attempt in range(retries):
+        req = urllib.request.Request(url, method=method, headers=headers or {}, data=data)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode("utf-8") or "{}"
+                return json.loads(body) if body.strip().startswith(("{", "[")) else body
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                time.sleep(2 ** attempt * 3)
+                continue
+            raise
+        except urllib.error.URLError:
+            if attempt < retries - 1:
+                time.sleep(2 ** attempt * 3)
+                continue
+            raise
+
+
+# ---------------------------------------------------------------- Kroger API
+class Kroger:
+    def __init__(self, client_id, client_secret):
+        self.client_id, self.client_secret = client_id, client_secret
+        self.token, self.token_exp, self.calls = None, 0, 0
+
+    def _auth(self):
+        if self.token and now() < self.token_exp - 60:
+            return self.token
+        basic = base64.b64encode(f"{self.client_id}:{self.client_secret}".encode()).decode()
+        r = http("POST", f"{KROGER_BASE}/connect/oauth2/token",
+                 headers={"Authorization": f"Basic {basic}",
+                          "Content-Type": "application/x-www-form-urlencoded"},
+                 data=b"grant_type=client_credentials&scope=product.compact")
+        self.token, self.token_exp = r["access_token"], now() + int(r.get("expires_in", 1800))
+        return self.token
+
+    def get(self, path, params):
+        self.calls += 1
+        url = f"{KROGER_BASE}{path}?{urllib.parse.urlencode(params)}"
+        return http("GET", url, headers={"Authorization": f"Bearer {self._auth()}",
+                                         "Accept": "application/json"})
+
+    def find_stores(self, cfg):
+        chains = [c.upper() for c in cfg["chains"]]
+        counties = [c.upper() for c in cfg["counties"]]
+        stores = {}
+        for z in cfg["search_zips"]:
+            res = self.get("/locations", {"filter.zipCode.near": z,
+                                          "filter.radiusInMiles": cfg["radius_miles"],
+                                          "filter.limit": 200})
+            for loc in res.get("data", []):
+                chain = (loc.get("chain") or "").upper()
+                addr = loc.get("address", {})
+                county = (addr.get("county") or "").upper().replace(" COUNTY", "")
+                if not any(chain.startswith(c) for c in chains):
+                    continue
+                if addr.get("state") != "WA":
+                    continue
+                if county and county not in counties:
+                    continue
+                stores[loc["locationId"]] = {
+                    "id": loc["locationId"],
+                    "chain": "QFC" if chain.startswith("QFC") else "FRED",
+                    "name": loc.get("name", chain.title()),
+                    "address": f'{addr.get("addressLine1", "")}, {addr.get("city", "")}',
+                    "county": county.title() or "?",
+                }
+        return stores
+
+    def discover_products(self, bottles, sample_store_ids):
+        """Search each bottle's term to learn the store product IDs (UPCs)."""
+        products = {}
+        terms = sorted({b["search"] for b in bottles})
+        for sid in sample_store_ids:
+            for term in terms:
+                try:
+                    res = self.get("/products", {"filter.term": term,
+                                                 "filter.locationId": sid,
+                                                 "filter.limit": 50})
+                except urllib.error.HTTPError as e:
+                    log(f"  search '{term}' failed: {e.code}")
+                    continue
+                for p in res.get("data", []):
+                    bottle = match_bottle(p.get("description", ""), bottles)
+                    if bottle:
+                        products[p["productId"]] = {"bottle": bottle["name"],
+                                                    "description": p.get("description", ""),
+                                                    "uri": p.get("productPageURI", "")}
+        return products
+
+    def check_store(self, store_id, product_ids):
+        """Return {productId: (stockLevel, price, description, uri)} for one store."""
+        out = {}
+        ids = list(product_ids)
+        for i in range(0, len(ids), 50):
+            chunk = ids[i:i + 50]
+            res = self.get("/products", {"filter.productId": ",".join(chunk),
+                                         "filter.locationId": store_id,
+                                         "filter.limit": 50})
+            for p in res.get("data", []):
+                item = (p.get("items") or [{}])[0]
+                level = (item.get("inventory") or {}).get("stockLevel")
+                price = (item.get("price") or {}).get("promo") or (item.get("price") or {}).get("regular")
+                out[p["productId"]] = (level, price, p.get("description", ""), p.get("productPageURI", ""))
+        return out
+
+
+def match_bottle(description, bottles):
+    norm = lambda s: s.lower().replace(".", "")   # so "C.Y.P.B." matches "cypb"
+    d = norm(description)
+    for b in bottles:
+        if all(norm(m) in d for m in b["match"]) and not any(norm(x) in d for x in b.get("exclude", [])):
+            return b
+    return None
+
+
+# ---------------------------------------------------------------- Safeway / Albertsons / Haggen (experimental)
+ALBERTSONS_SITES = {"safeway": "https://www.safeway.com", "albertsons": "https://www.albertsons.com",
+                    "haggen": "https://www.haggen.com"}
+
+
+def check_albertsons_family(cfg, bottles):
+    """Best-effort. These sites' search isn't a public API; it may block or change at any time."""
+    results = []
+    terms = sorted({b["search"] for b in bottles})
+    for store in cfg["stores"]:
+        if not store.get("id"):
+            continue
+        site = ALBERTSONS_SITES.get(store["banner"].lower(), ALBERTSONS_SITES["safeway"])
+        label = store.get("label") or f'{store["banner"].title()} #{store["id"]}'
+        for term in terms:
+            params = {"request-id": str(int(now() * 1000)), "url": site, "pageurl": site,
+                      "pagename": "search", "rows": 60, "start": 0, "search-type": "keyword",
+                      "storeid": store["id"], "q": term, "channel": "instore",
+                      "banner": store["banner"].lower()}
+            url = f"{site}/abs/pub/xapi/pgmsearch/v1/search/products?" + urllib.parse.urlencode(params)
+            try:
+                res = http("GET", url, headers={"Ocp-Apim-Subscription-Key": cfg["subscription_key"],
+                                                "User-Agent": "Mozilla/5.0", "Accept": "application/json"},
+                           retries=1)
+            except Exception as e:
+                log(f"  {label} '{term}': blocked or failed ({e})")
+                break
+            docs = (((res or {}).get("primaryProducts") or {}).get("response") or {}).get("docs", [])
+            for d in docs:
+                bottle = match_bottle(d.get("name", ""), bottles)
+                if bottle and str(d.get("inventoryAvailable", "0")) == "1":
+                    results.append({"key": f'AB:{d.get("pid")}@{store["id"]}', "bottle": bottle["name"],
+                                    "description": d.get("name", ""), "price": d.get("price"),
+                                    "store": label, "chain": store["banner"].title(),
+                                    "url": f'{site}/shop/product-details.{d.get("pid")}.html'})
+            time.sleep(1)
+    return results
+
+
+# ---------------------------------------------------------------- alerts
+def push(topic, title, message, url=None, dry=False):
+    if dry or not topic:
+        log(f"  [push] {title} | {message} | {url or ''}")
+        return
+    headers = {"Title": title.encode("ascii", "ignore").decode(), "Tags": "tumbler_glass",
+               "Priority": "high"}
+    if url:
+        headers["Click"] = url
+    http("POST", f"https://ntfy.sh/{topic}", headers=headers, data=message.encode("utf-8"))
+
+
+def send_texts(text, dry=False):
+    """Text every number in ALERT_PHONES (comma-separated, e.g. +12065551234,+12065559876).
+    Uses Textbelt if TEXTBELT_KEY is set, otherwise Twilio if its three secrets are set."""
+    phones = [p.strip() for p in os.environ.get("ALERT_PHONES", "").split(",") if p.strip()]
+    if not phones:
+        return
+    tb = os.environ.get("TEXTBELT_KEY", "").strip()
+    sid, tok, frm = (os.environ.get(k, "").strip() for k in ("TWILIO_SID", "TWILIO_TOKEN", "TWILIO_FROM"))
+    for phone in phones:
+        if dry:
+            log(f"  [text to {phone[-4:]}] {text}")
+            continue
+        try:
+            if tb:
+                r = http("POST", "https://textbelt.com/text",
+                         data=urllib.parse.urlencode({"phone": phone, "message": text, "key": tb}).encode())
+                if not r.get("success"):
+                    log(f"  text to ...{phone[-4:]} failed: {r.get('error')}")
+            elif sid and tok and frm:
+                basic = base64.b64encode(f"{sid}:{tok}".encode()).decode()
+                http("POST", f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json",
+                     headers={"Authorization": f"Basic {basic}",
+                              "Content-Type": "application/x-www-form-urlencoded"},
+                     data=urllib.parse.urlencode({"To": phone, "From": frm, "Body": text}).encode(),
+                     retries=1)
+            else:
+                log("  ALERT_PHONES is set but no texting service is configured (see README).")
+                return
+        except Exception as e:
+            log(f"  text to ...{phone[-4:]} failed: {e}")
+
+
+# ---------------------------------------------------------------- web app
+def make_icon(path, size):
+    """Draw the home-screen icon (a whiskey glass) as a PNG using only the standard library."""
+    import struct, zlib
+    bg, disc, glass, amber = (26, 18, 11), (37, 26, 16), (246, 234, 216), (232, 163, 61)
+    k = 512 / size
+
+    def in_trap(x, y, top, bot, tl, tr, bl, br):
+        if y < top or y > bot:
+            return False
+        t = (y - top) / (bot - top)
+        return tl + (bl - tl) * t <= x <= tr + (br - tr) * t
+
+    rows = []
+    for py in range(size):
+        row = bytearray([0])
+        for px in range(size):
+            x, y = (px + .5) * k, (py + .5) * k
+            c = bg
+            if (x - 256) ** 2 + (y - 256) ** 2 <= 196 ** 2:
+                c = disc
+            if in_trap(x, y, 142, 404, 142, 370, 176, 336):        # glass outline
+                c = glass
+                if in_trap(x, y, 158, 388, 160, 352, 190, 322):    # inside of glass
+                    c = amber if y >= 262 else disc
+            row += bytes(c)
+        rows.append(bytes(row))
+    raw = zlib.compress(b"".join(rows), 9)
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
+           + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
+    with open(path, "wb") as f:
+        f.write(png)
+
+
+def build_site(state, cfg, bottles):
+    """Copy web/ to site/, draw the icons, and write data.json for the phone web app."""
+    import shutil
+    src, out = os.path.join(HERE, "web"), os.path.join(HERE, "site")
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(src, out)
+    for s in (180, 192, 512):
+        make_icon(os.path.join(out, f"icon-{s}.png"), s)
+    stores = state.get("stores", {}).values()
+    data = {
+        "title": cfg.get("web_app", {}).get("title", "Bourbon Drop Alert"),
+        "last_run": state.get("last_run"),
+        "in_stock": state.get("last_hits", []),
+        "history": state.get("history", []),
+        "bottles": [b["name"] for b in bottles],
+        "stores": {"fred_meyer": sum(s["chain"] == "FRED" for s in stores),
+                   "qfc": sum(s["chain"] == "QFC" for s in stores),
+                   "albertsons_family": len([s for s in cfg.get("albertsons_family", {}).get("stores", []) if s.get("id")])
+                   if cfg.get("albertsons_family", {}).get("enabled") else 0},
+    }
+    save_json(os.path.join(out, "data.json"), data)
+
+
+# ---------------------------------------------------------------- state
+def load_json(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f, indent=1, sort_keys=True)
+
+
+# ---------------------------------------------------------------- main
+def main():
+    args = set(sys.argv[1:])
+    dry = "--dry-run" in args
+    cfg = load_json(CONFIG_PATH, None)
+    state = load_json(STATE_PATH, {})
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+
+    if "--test-alert" in args:
+        if topic:
+            push(topic, "Bourbon Drop Alert is working",
+                 "Test notification. You'll get one like this when a bottle shows up in stock.")
+        send_texts("Bourbon Drop Alert test: you're signed up for in-stock texts.")
+        log("Test alerts sent (push if NTFY_TOPIC is set, texts if ALERT_PHONES is set).")
+        return
+
+    cid, secret = os.environ.get("KROGER_CLIENT_ID"), os.environ.get("KROGER_CLIENT_SECRET")
+    if not (cid and secret):
+        sys.exit("Missing KROGER_CLIENT_ID / KROGER_CLIENT_SECRET.")
+    kr = Kroger(cid, secret)
+    bottles = cfg["bottles"]
+
+    # 1. Stores (refreshed weekly)
+    if "--list-stores" in args or now() - state.get("stores_at", 0) > RELOCATE_HOURS * 3600 or not state.get("stores"):
+        log("Finding Fred Meyer / QFC stores...")
+        state["stores"] = kr.find_stores(cfg["kroger"])
+        state["stores_at"] = now()
+    stores = state["stores"]
+    log(f"Watching {len(stores)} stores.")
+    if "--list-stores" in args:
+        for s in sorted(stores.values(), key=lambda s: (s["county"], s["address"])):
+            print(f'  {s["county"]:10} {s["chain"]:5} {s["name"]:30} {s["address"]}')
+        if not dry:
+            save_json(STATE_PATH, state)
+        return
+
+    # 2. Product IDs (refreshed daily, sampled at a few stores of each banner)
+    if now() - state.get("products_at", 0) > REDISCOVER_HOURS * 3600 or not state.get("products"):
+        sample = []
+        for chain in ("FRED", "QFC"):
+            sample += [s["id"] for s in stores.values() if s["chain"] == chain][:3]
+        log(f"Refreshing product list at {len(sample)} sample stores...")
+        found = kr.discover_products(bottles, sample)
+        if found:
+            state.setdefault("products", {}).update(found)
+            state["products_at"] = now()
+    products = state.get("products", {})
+    names = ", ".join(sorted({p["bottle"] for p in products.values()}))
+    log(f"Tracking {len(products)} product listings: {names or 'none yet'}")
+
+    # 3. Check every store
+    hits = []
+    if products:
+        for s in stores.values():
+            try:
+                res = kr.check_store(s["id"], products.keys())
+            except urllib.error.HTTPError as e:
+                log(f"  {s['name']}: error {e.code}")
+                continue
+            for pid, (level, price, desc, uri) in res.items():
+                if level in IN_STOCK_LEVELS:
+                    site = BANNER_SITES[s["chain"]]
+                    hits.append({"key": f"{pid}@{s['id']}", "bottle": products[pid]["bottle"],
+                                 "description": desc, "price": price, "level": level,
+                                 "store": f'{s["name"]} ({s["address"]})',
+                                 "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
+                                 "url": site + uri.split("?")[0] if uri else site})
+
+    # 4. Safeway / Albertsons / Haggen (experimental)
+    if cfg.get("albertsons_family", {}).get("enabled"):
+        log("Checking Safeway / Albertsons / Haggen (experimental)...")
+        hits += check_albertsons_family(cfg["albertsons_family"], bottles)
+
+    # 5. Alert on new finds (push + texts) and keep a history for the web app
+    seen = state.get("alerted", {})
+    current = {h["key"] for h in hits}
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    history = state.get("history", [])
+    open_finds = {f["key"]: f for f in history if f.get("open")}
+    for h in hits:
+        last = seen.get(h["key"], 0)
+        if now() - last > REALERT_HOURS * 3600:
+            price = f' at ${h["price"]:.2f}' if isinstance(h.get("price"), (int, float)) else ""
+            low = " (stock: LOW, move fast)" if h.get("level") == "LOW" else ""
+            push(topic, f'{h["bottle"]} in stock!', f'{h["description"]}{price}\n{h["store"]}{low}',
+                 h["url"], dry)
+            send_texts(f'{h["bottle"]} in stock{price}: {h["store"]}{low} {h["url"]}', dry)
+            seen[h["key"]] = now()
+        if h["key"] in open_finds:
+            open_finds[h["key"]]["last_seen"] = stamp
+        else:
+            history.append({"key": h["key"], "bottle": h["bottle"], "store": h["store"],
+                            "chain": h.get("chain", ""), "price": h.get("price"), "url": h["url"],
+                            "first_seen": stamp, "last_seen": stamp, "open": True})
+    for f in history:  # mark sold-out finds as closed
+        if f.get("open") and f["key"] not in current:
+            f["open"] = False
+    keep_days = cfg.get("web_app", {}).get("history_days", 30)
+    cutoff = datetime.now(timezone.utc).timestamp() - keep_days * 86400
+    state["history"] = [f for f in history
+                        if datetime.fromisoformat(f["last_seen"]).timestamp() > cutoff][-200:]
+    # forget items that sold out, so the next restock alerts right away
+    state["alerted"] = {k: v for k, v in seen.items() if k in current}
+    state["last_run"] = stamp
+    state["last_hits"] = hits
+
+    log(f"Done. {len(hits)} in-stock listing(s). Kroger API calls this run: {kr.calls}.")
+    if not dry:
+        save_json(STATE_PATH, state)
+        build_site(state, cfg, bottles)
+
+
+if __name__ == "__main__":
+    main()

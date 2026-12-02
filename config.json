@@ -1,0 +1,60 @@
+{
+  "_comment": "Edit this file to change what the tracker watches. Bottle 'match' words must ALL appear in the store's product name (case-insensitive); 'exclude' words must not.",
+
+  "bottles": [
+    {"name": "Stagg Jr. (Stagg)",               "search": "Stagg",          "match": ["stagg"],                 "exclude": ["george t"]},
+    {"name": "Weller 12 Year",                  "search": "Weller",         "match": ["weller", "12"]},
+    {"name": "Weller Full Proof",               "search": "Weller",         "match": ["weller", "full proof"]},
+    {"name": "Weller Single Barrel",            "search": "Weller",         "match": ["weller", "single barrel"]},
+    {"name": "Weller C.Y.P.B.",                 "search": "Weller",         "match": ["weller", "cypb"]},
+    {"name": "Weller Antique 107",              "search": "Weller",         "match": ["weller", "antique"]},
+    {"name": "Weller Special Reserve",          "search": "Weller",         "match": ["weller", "special reserve"]},
+    {"name": "Blanton's Gold",                  "search": "Blanton",        "match": ["blanton", "gold"]},
+    {"name": "Blanton's Original",              "search": "Blanton",        "match": ["blanton"],               "exclude": ["gold", "straight from", "special reserve"]},
+    {"name": "E.H. Taylor Small Batch",         "search": "E.H. Taylor",    "match": ["taylor", "small batch"], "exclude": ["old taylor"]},
+    {"name": "E.H. Taylor Single Barrel",       "search": "E.H. Taylor",    "match": ["taylor", "single barrel"], "exclude": ["old taylor"]},
+    {"name": "E.H. Taylor Barrel Proof",        "search": "E.H. Taylor",    "match": ["taylor", "barrel proof"], "exclude": ["old taylor"]},
+    {"name": "Eagle Rare 12",                   "search": "Eagle Rare",     "match": ["eagle rare", "12"]},
+    {"name": "Elmer T. Lee",                    "search": "Elmer T Lee",    "match": ["elmer"]},
+    {"name": "Rock Hill Farms",                 "search": "Rock Hill Farms","match": ["rock hill"]},
+    {"name": "Elijah Craig 18",                 "search": "Elijah Craig",   "match": ["elijah craig", "18"]},
+    {"name": "Elijah Craig Barrel Proof",       "search": "Elijah Craig",   "match": ["elijah craig", "barrel proof"]},
+    {"name": "Larceny Barrel Proof",            "search": "Larceny",        "match": ["larceny", "barrel proof"]},
+    {"name": "Old Forester Birthday Bourbon",   "search": "Old Forester",   "match": ["old forester", "birthday"]},
+    {"name": "Four Roses Limited Edition",      "search": "Four Roses",     "match": ["four roses", "limited edition"]},
+    {"name": "Russell's Reserve 13",            "search": "Russell's Reserve", "match": ["russell", "13"]},
+    {"name": "Michter's 10 Year",               "search": "Michter's",      "match": ["michter", "10"]},
+
+    {"name": "BTAC: George T. Stagg",           "search": "George T Stagg", "match": ["george t", "stagg"]},
+    {"name": "BTAC: William Larue Weller",      "search": "William Larue Weller", "match": ["larue"]},
+    {"name": "BTAC: Eagle Rare 17",             "search": "Eagle Rare",     "match": ["eagle rare", "17"]},
+    {"name": "BTAC: Sazerac Rye 18",            "search": "Sazerac 18",     "match": ["sazerac", "18"]},
+    {"name": "BTAC: Thomas H. Handy",           "search": "Thomas H Handy", "match": ["handy"]}
+  ],
+
+  "kroger": {
+    "_comment": "Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.",
+    "chains": ["FRED MEYER", "FRED", "QFC"],
+    "counties": ["KING", "PIERCE", "SNOHOMISH"],
+    "search_zips": ["98101", "98125", "98004", "98052", "98027", "98032", "98003", "98002", "98070",
+                    "98201", "98036", "98270", "98272", "98290", "98012",
+                    "98402", "98444", "98371", "98335", "98390", "98391", "98338"],
+    "radius_miles": 12
+  },
+
+  "albertsons_family": {
+    "_comment": "Safeway, Albertsons and Haggen (all Albertsons Companies). Experimental and off by default: no public API, and the sites block automated checks. See README.",
+    "enabled": false,
+    "subscription_key": "",
+    "stores": [
+      {"banner": "safeway",    "id": "", "label": "Safeway - example"},
+      {"banner": "albertsons", "id": "", "label": "Albertsons - example"},
+      {"banner": "haggen",     "id": "", "label": "Haggen - example"}
+    ]
+  },
+
+  "web_app": {
+    "title": "Bourbon Drop Alert",
+    "history_days": 30
+  }
+}

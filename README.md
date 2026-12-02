@@ -38,10 +38,9 @@ Fred Meyer and QFC are Kroger stores.
 - Add that topic as the secret `NTFY_TOPIC`. James can subscribe to the same topic in his ntfy app.
 
 ### 4. The web app (optional, free on Netlify)
-1. At **app.netlify.com**, choose **Add new site → Deploy manually** and drag in any folder; the `web` folder works. That creates the site, and the tracker replaces its contents on every run.
-2. Under **Site configuration**, copy the **Site ID**. Add it as the secret `NETLIFY_SITE_ID`. You can rename the site to something like `joe-bourbon-drops`.
-3. Under **User settings → Applications → Personal access tokens**, create a token and add it as the secret `NETLIFY_AUTH_TOKEN`.
-4. Open the site on your phone and choose **Share → Add to Home Screen**. Send James the link, and he can do the same.
+1. Sign in at **app.netlify.com**, go to **User settings → Applications → Personal access tokens**, create a token, and add it as the GitHub secret `NETLIFY_AUTH_TOKEN`.
+2. Run the workflow once. The tracker creates the site by itself, and the log prints its address (like `https://bourbon-drops-1a2b3c.netlify.app`).
+3. Open that address on your phone and choose **Share → Add to Home Screen**. Send James the link, and he can do the same.
 
 The page is public to anyone who has the link, but it only shows bottles and stores, nothing personal.
 

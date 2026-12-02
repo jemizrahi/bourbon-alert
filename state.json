@@ -1,0 +1,544 @@
+{
+ "stores": {
+  "70100013": {
+   "address": "18325 Aurora Ave N, Shoreline",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100013",
+   "name": "Fred Meyer - Shoreline"
+  },
+  "70100019": {
+   "address": "801 Auburn Way N, Auburn",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100019",
+   "name": "Fred Meyer - Auburn"
+  },
+  "70100023": {
+   "address": "2041 148Th Ave Ne, Bellevue",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100023",
+   "name": "Fred Meyer - Bellevue"
+  },
+  "70100028": {
+   "address": "14300 1St Ave S, Burien",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100028",
+   "name": "Fred Meyer - Burien"
+  },
+  "70100031": {
+   "address": "17801 108Th Ave Se, Renton",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100031",
+   "name": "Fred Meyer - Benson Plaza"
+  },
+  "70100041": {
+   "address": "20904 State Route 410 E, Bonney Lake",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100041",
+   "name": "Fred Meyer - Bonney Lake"
+  },
+  "70100053": {
+   "address": "16735 Se 272Nd St, Covington",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100053",
+   "name": "Fred Meyer - Covington"
+  },
+  "70100061": {
+   "address": "4402 Bridgeport Way W, University Place",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100061",
+   "name": "Fred Meyer - University Place Fuel"
+  },
+  "70100111": {
+   "address": "33702 21St Ave Sw, Federal Way",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100111",
+   "name": "Fred Meyer - Federal Way"
+  },
+  "70100122": {
+   "address": "100 NW 85th St, Seattle",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100122",
+   "name": "Fred Meyer - Greenwood"
+  },
+  "70100180": {
+   "address": "4615 196Th St Sw Ste 175, Lynnwood",
+   "chain": "FRED",
+   "county": "Snohomish",
+   "id": "70100180",
+   "name": "Fred Meyer - Lynnwood"
+  },
+  "70100209": {
+   "address": "9925 State Ave, Marysville",
+   "chain": "FRED",
+   "county": "Snohomish",
+   "id": "70100209",
+   "name": "Fred Meyer - Marysville"
+  },
+  "70100210": {
+   "address": "18805 State Route 2, Monroe",
+   "chain": "FRED",
+   "county": "Snohomish",
+   "id": "70100210",
+   "name": "Fred Meyer - Monroe"
+  },
+  "70100215": {
+   "address": "25250 Pacific Hwy S, Kent",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100215",
+   "name": "Fred Meyer - Redondo"
+  },
+  "70100265": {
+   "address": "1100 N Meridian, Puyallup",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100265",
+   "name": "Fred Meyer - Puyallup"
+  },
+  "70100390": {
+   "address": "4505 S 19Th St, Tacoma",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100390",
+   "name": "Fred Meyer - Tacoma-Stevens"
+  },
+  "70100391": {
+   "address": "12221 120th Ave NE, Kirkland",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100391",
+   "name": "Fred Meyer - Fred Meyer Kirkland"
+  },
+  "70100424": {
+   "address": "17404 MERIDIAN E, Puyallup",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100424",
+   "name": "Fred Meyer - South Hill"
+  },
+  "70100457": {
+   "address": "21045 Bothell Everett Hwy, Bothell",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100457",
+   "name": "Fred Meyer - Bothell"
+  },
+  "70100458": {
+   "address": "12906 Bothell Everett Hwy, Everett",
+   "chain": "FRED",
+   "county": "Snohomish",
+   "id": "70100458",
+   "name": "Fred Meyer - Mill Creek"
+  },
+  "70100459": {
+   "address": "365 Renton Center Way Sw, Renton",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100459",
+   "name": "Fred Meyer - Renton"
+  },
+  "70100604": {
+   "address": "22303 Mountain Hwy E, Spanaway",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100604",
+   "name": "Fred Meyer - Bethel Station"
+  },
+  "70100605": {
+   "address": "6901 S 19Th St, Tacoma",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100605",
+   "name": "Fred Meyer - James Center"
+  },
+  "70100608": {
+   "address": "915 Nw 45Th St, Seattle",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100608",
+   "name": "Fred Meyer - Ballard"
+  },
+  "70100615": {
+   "address": "6305 Bridgeport Way W, University Place",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100615",
+   "name": "Fred Meyer - University Place"
+  },
+  "70100658": {
+   "address": "6100 E Lake Sammamish Pkwy Se, Issaquah",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100658",
+   "name": "Fred Meyer - Issaquah"
+  },
+  "70100665": {
+   "address": "1201 Valley Ave E, Sumner",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100665",
+   "name": "Fred Meyer - Sumner"
+  },
+  "70100681": {
+   "address": "2801 Bickford Ave, Snohomish",
+   "chain": "FRED",
+   "county": "Snohomish",
+   "id": "70100681",
+   "name": "Fred Meyer - Snohomish"
+  },
+  "70100682": {
+   "address": "26520 Maple Valley Black Diamond Rd SE, Maple Valley",
+   "chain": "FRED",
+   "county": "King",
+   "id": "70100682",
+   "name": "Fred Meyer - Maple Valley"
+  },
+  "70100688": {
+   "address": "2902 164Th St Sw, Lynnwood",
+   "chain": "FRED",
+   "county": "Snohomish",
+   "id": "70100688",
+   "name": "Fred Meyer - Alderwood"
+  },
+  "70100691": {
+   "address": "5502 Point Fosdick Dr, Gig Harbor",
+   "chain": "FRED",
+   "county": "Pierce",
+   "id": "70100691",
+   "name": "Fred Meyer - Gig Harbor"
+  },
+  "70500105": {
+   "address": "11104 Pacific Ave S, Tacoma",
+   "chain": "QFC",
+   "county": "Pierce",
+   "id": "70500105",
+   "name": "Quality Food Center - Parkland"
+  },
+  "70500803": {
+   "address": "13310 SE 240th St, Kent",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500803",
+   "name": "Quality Food Center - Meridian"
+  },
+  "70500805": {
+   "address": "17847 1st Ave S, Normandy Park",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500805",
+   "name": "Quality Food Center - Manhattan"
+  },
+  "70500806": {
+   "address": "8421 SE 68th St, Mercer Island",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500806",
+   "name": "Quality Food Center - South Mercer Island"
+  },
+  "70500807": {
+   "address": "2746 NE 45th St, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500807",
+   "name": "Quality Food Center - University Village"
+  },
+  "70500808": {
+   "address": "10116 NE 8th St STE 1, Bellevue",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500808",
+   "name": "Quality Food Center - Bellevue"
+  },
+  "70500811": {
+   "address": "1600 W Dravus St, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500811",
+   "name": "Quality Food Center - Interbay"
+  },
+  "70500816": {
+   "address": "600 NW Richmond Beach Rd, Shoreline",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500816",
+   "name": "Quality Food Center - Richmond Beach"
+  },
+  "70500819": {
+   "address": "18921 Bothell Way NE, Bothell",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500819",
+   "name": "Quality Food Center - Bothell"
+  },
+  "70500820": {
+   "address": "15800 Redmond Way, Redmond",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500820",
+   "name": "Quality Food Center - Redmond"
+  },
+  "70500821": {
+   "address": "1540 NW Gilman Blvd, Issaquah",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500821",
+   "name": "Quality Food Center - Issaquah"
+  },
+  "70500822": {
+   "address": "3550 Factoria Blvd SE, Bellevue",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500822",
+   "name": "Quality Food Center - Factoria"
+  },
+  "70500824": {
+   "address": "2902 228th Ave SE, Sammamish",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500824",
+   "name": "Quality Food Center - Pine Lake"
+  },
+  "70500825": {
+   "address": "2500 SW Barton St, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500825",
+   "name": "Quality Food Center - Westwood Village"
+  },
+  "70500826": {
+   "address": "15600 NE 8th St Ste K1, Bellevue",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500826",
+   "name": "Quality Food Center - Crossroads"
+  },
+  "70500827": {
+   "address": "6940 Coal Creek Pkwy SE, Newcastle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500827",
+   "name": "Quality Food Center - Coal Creek"
+  },
+  "70500828": {
+   "address": "11224 NE 124th St, Kirkland",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500828",
+   "name": "Quality Food Center - QFC Totem Lake"
+  },
+  "70500831": {
+   "address": "4101 49th Ave NE, Tacoma",
+   "chain": "QFC",
+   "county": "Pierce",
+   "id": "70500831",
+   "name": "Quality Food Center - Northshore"
+  },
+  "70500832": {
+   "address": "11700 Mukilteo Speedway, Mukilteo",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500832",
+   "name": "Quality Food Center - Harbour Pointe"
+  },
+  "70500835": {
+   "address": "7500 196th St SW Ste B, Lynnwood",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500835",
+   "name": "Quality Food Center - West Lynnwood"
+  },
+  "70500837": {
+   "address": "22131 SE 237th St, Maple Valley",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500837",
+   "name": "Quality Food Center - Wilderness Village"
+  },
+  "70500838": {
+   "address": "14130 Juanita Dr NE, Kirkland",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500838",
+   "name": "Quality Food Center - Inglewood"
+  },
+  "70500839": {
+   "address": "7823 SE 28th St, Mercer Island",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500839",
+   "name": "Quality Food Center - North Mercer Island"
+  },
+  "70500840": {
+   "address": "4570 Klahanie Dr SE, Sammamish",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500840",
+   "name": "Quality Food Center - Klahanie"
+  },
+  "70500847": {
+   "address": "1401 Broadway, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500847",
+   "name": "Quality Food Center - Harvard Market"
+  },
+  "70500849": {
+   "address": "2707 Rainier Ave S, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500849",
+   "name": "Quality Food Center - Rainier"
+  },
+  "70500850": {
+   "address": "22833 Bothell Everett Hwy, Bothell",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500850",
+   "name": "Quality Food Center - Canyon Park"
+  },
+  "70500851": {
+   "address": "22828 100th Ave W, Edmonds",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500851",
+   "name": "Quality Food Center - Edmonds"
+  },
+  "70500852": {
+   "address": "4919 Evergreen Way, Everett",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500852",
+   "name": "Quality Food Center - Claremont"
+  },
+  "70500853": {
+   "address": "2615 Broadway, Everett",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500853",
+   "name": "Quality Food Center - Everett-Broadway"
+  },
+  "70500857": {
+   "address": "22803 44th Ave W, Mountlake Terrace",
+   "chain": "QFC",
+   "county": "Snohomish",
+   "id": "70500857",
+   "name": "Quality Food Center - Mountlake Terrace"
+  },
+  "70500858": {
+   "address": "1531 NE 145th St, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500858",
+   "name": "Quality Food Center - North Seattle"
+  },
+  "70500859": {
+   "address": "2636 Bellevue Way NE, Bellevue",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500859",
+   "name": "Quality Food Center - Northtown Bellevue"
+  },
+  "70500860": {
+   "address": "8867 161st Ave NE, Redmond",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500860",
+   "name": "Quality Food Center - Bella Bottega"
+  },
+  "70500863": {
+   "address": "1009 Monroe Ave, Enumclaw",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500863",
+   "name": "Quality Food Center - Enumclaw"
+  },
+  "70500866": {
+   "address": "11100 Roosevelt Way NE, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500866",
+   "name": "Quality Food Center - Northgate"
+  },
+  "70500869": {
+   "address": "4500 Wallingford Ave N, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500869",
+   "name": "Quality Food Center - Wallingford"
+  },
+  "70500871": {
+   "address": "4800 NE 4th St, Renton",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500871",
+   "name": "Quality Food Center - Renton"
+  },
+  "70500872": {
+   "address": "9999 Holman Rd NW, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500872",
+   "name": "Quality Food Center - Holman Road"
+  },
+  "70500874": {
+   "address": "1510 145th Pl SE, Bellevue",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500874",
+   "name": "Quality Food Center - Bellevue East"
+  },
+  "70500878": {
+   "address": "23475 NE Novelty Hill Rd, Redmond",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500878",
+   "name": "Quality Food Center - Redmond Ridge"
+  },
+  "70500881": {
+   "address": "500 Mercer St, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500881",
+   "name": "Quality Food Center - Uptown"
+  },
+  "70500883": {
+   "address": "4550 42nd Ave SW, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500883",
+   "name": "Quality Food Center - West Seattle"
+  },
+  "70500887": {
+   "address": "417 Broadway E # 2, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500887",
+   "name": "Quality Food Center - Broadway Market"
+  },
+  "70500891": {
+   "address": "5700 24th Ave NW, Seattle",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500891",
+   "name": "Quality Food Center - Ballard"
+  },
+  "70500894": {
+   "address": "425 Urban Plz Ste 100, Kirkland",
+   "chain": "QFC",
+   "county": "King",
+   "id": "70500894",
+   "name": "Quality Food Center - Kirkland Urban"
+  }
+ },
+ "stores_at": 1796252344.993493
+}

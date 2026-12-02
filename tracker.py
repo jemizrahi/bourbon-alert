@@ -35,6 +35,7 @@ BANNER_SITES = {"QFC": "https://www.qfc.com", "FRED": "https://www.fredmeyer.com
 REDISCOVER_HOURS = 24      # refresh the product catalog once a day
 RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
 REALERT_HOURS = 12         # if a bottle stays in stock, remind at most this often
+MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
 
 
 def now():
@@ -117,23 +118,36 @@ class Kroger:
 
     def discover_products(self, bottles, sample_store_ids):
         """Search each bottle's term to learn the store product IDs (UPCs)."""
+        from concurrent.futures import ThreadPoolExecutor
         products = {}
         terms = sorted({b["search"] for b in bottles})
-        for sid in sample_store_ids:
-            for term in terms:
-                try:
-                    res = self.get("/products", {"filter.term": term,
-                                                 "filter.locationId": sid,
-                                                 "filter.limit": 50})
-                except urllib.error.HTTPError as e:
-                    log(f"  search '{term}' failed: {e.code}")
-                    continue
-                for p in res.get("data", []):
-                    bottle = match_bottle(p.get("description", ""), bottles)
-                    if bottle:
-                        products[p["productId"]] = {"bottle": bottle["name"],
-                                                    "description": p.get("description", ""),
-                                                    "uri": p.get("productPageURI", "")}
+        jobs = [(sid, term) for sid in sample_store_ids for term in terms]
+
+        def search(job):
+            sid, term = job
+            try:
+                return job, self.get("/products", {"filter.term": term, "filter.locationId": sid,
+                                                   "filter.limit": 50}).get("data", [])
+            except urllib.error.HTTPError as e:
+                log(f"  search '{term}' failed: {e.code}")
+                return job, []
+
+        with ThreadPoolExecutor(8) as pool:
+            results = list(pool.map(search, jobs))
+        seen_terms = set()
+        for (sid, term), data in results:
+            if term not in seen_terms:   # log what the store's catalog returns, once per term
+                seen_terms.add(term)
+                sample = "; ".join(p.get("description", "")[:60] for p in data[:4])
+                log(f"  '{term}': {len(data)} results. e.g. {sample or '(none)'}")
+            for p in data:
+                bottle = match_bottle(p.get("description", ""), bottles)
+                if bottle:
+                    products[p["productId"]] = {"bottle": bottle["name"],
+                                                "description": p.get("description", ""),
+                                                "uri": p.get("productPageURI", "")}
+        for pid, p in products.items():
+            log(f"  matched {p['bottle']}: {p['description']}")
         return products
 
     def check_store(self, store_id, product_ids):
@@ -153,9 +167,14 @@ class Kroger:
         return out
 
 
+SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts
+
+
 def match_bottle(description, bottles):
     norm = lambda s: s.lower().replace(".", "")   # so "C.Y.P.B." matches "cypb"
     d = norm(description)
+    if not any(w in d for w in SPIRIT_WORDS):
+        return None
     for b in bottles:
         if all(norm(m) in d for m in b["match"]) and not any(norm(x) in d for x in b.get("exclude", [])):
             return b
@@ -329,8 +348,11 @@ def main():
 
     if "--test-alert" in args:
         if topic:
-            push(topic, "Bourbon Drop Alert is working",
-                 "Test notification. You'll get one like this when a bottle shows up in stock.")
+            try:
+                push(topic, "Bourbon Drop Alert is working",
+                     "Test notification. You'll get one like this when a bottle shows up in stock.")
+            except Exception as e:
+                log(f"  push failed: {e}")
         send_texts("Bourbon Drop Alert test: you're signed up for in-stock texts.")
         log("Test alerts sent (push if NTFY_TOPIC is set, texts if ALERT_PHONES is set).")
         return
@@ -365,19 +387,30 @@ def main():
         if found:
             state.setdefault("products", {}).update(found)
             state["products_at"] = now()
-    products = state.get("products", {})
+    # re-check saved listings against the current bottle list (drops old mismatches)
+    products = {pid: p for pid, p in state.get("products", {}).items()
+                if match_bottle(p.get("description", ""), bottles)}
+    for pid, p in products.items():
+        p["bottle"] = match_bottle(p["description"], bottles)["name"]
+    state["products"] = products
     names = ", ".join(sorted({p["bottle"] for p in products.values()}))
     log(f"Tracking {len(products)} product listings: {names or 'none yet'}")
 
     # 3. Check every store
     hits = []
     if products:
-        for s in stores.values():
+        from concurrent.futures import ThreadPoolExecutor
+
+        def check(s):
             try:
-                res = kr.check_store(s["id"], products.keys())
+                return s, kr.check_store(s["id"], products.keys())
             except urllib.error.HTTPError as e:
                 log(f"  {s['name']}: error {e.code}")
-                continue
+                return s, {}
+
+        with ThreadPoolExecutor(8) as pool:
+            checked = list(pool.map(check, stores.values()))
+        for s, res in checked:
             for pid, (level, price, desc, uri) in res.items():
                 if level in IN_STOCK_LEVELS:
                     site = BANNER_SITES[s["chain"]]
@@ -398,15 +431,27 @@ def main():
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     history = state.get("history", [])
     open_finds = {f["key"]: f for f in history if f.get("open")}
+    new_by_bottle = {}
     for h in hits:
-        last = seen.get(h["key"], 0)
-        if now() - last > REALERT_HOURS * 3600:
-            price = f' at ${h["price"]:.2f}' if isinstance(h.get("price"), (int, float)) else ""
-            low = " (stock: LOW, move fast)" if h.get("level") == "LOW" else ""
-            push(topic, f'{h["bottle"]} in stock!', f'{h["description"]}{price}\n{h["store"]}{low}',
-                 h["url"], dry)
-            send_texts(f'{h["bottle"]} in stock{price}: {h["store"]}{low} {h["url"]}', dry)
+        if now() - seen.get(h["key"], 0) > REALERT_HOURS * 3600:
+            new_by_bottle.setdefault(h["bottle"], []).append(h)
             seen[h["key"]] = now()
+    # one alert per bottle (listing up to 3 stores), at most MAX_ALERTS per run
+    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items())):
+        if i >= MAX_ALERTS:
+            log(f"  {len(new_by_bottle) - MAX_ALERTS} more bottle(s) found; see the web app.")
+            break
+        first = group[0]
+        price = f' ${first["price"]:.2f}' if isinstance(first.get("price"), (int, float)) else ""
+        lines = [f'{g["store"]}{" (LOW)" if g.get("level") == "LOW" else ""}' for g in group[:3]]
+        more = f"\n+{len(group) - 3} more stores" if len(group) > 3 else ""
+        try:
+            push(topic, f"{bottle} in stock!{price}", "\n".join(lines) + more, first["url"], dry)
+        except Exception as e:
+            log(f"  push failed: {e}")
+        send_texts(f"{bottle} in stock{price}: {lines[0]}" +
+                   (f" (+{len(group) - 1} more)" if len(group) > 1 else "") + f' {first["url"]}', dry)
+    for h in hits:
         if h["key"] in open_finds:
             open_finds[h["key"]]["last_seen"] = stamp
         else:

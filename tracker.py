@@ -392,6 +392,7 @@ def build_site(state, cfg, bottles):
                    if cfg.get("albertsons_family", {}).get("enabled") else 0},
     }
     save_json(os.path.join(out, "data.json"), data)
+    save_json(os.path.join(HERE, "data.json"), data)   # the app reads this copy from GitHub, so data updates need no Netlify deploy
 
 
 # ---------------------------------------------------------------- state
@@ -636,6 +637,17 @@ def publish_site(state):
     token = os.environ.get("NETLIFY_AUTH_TOKEN", "").strip()
     if not token:
         return
+    # only redeploy when the page itself changes (each Netlify deploy costs credits); data comes from GitHub
+    import hashlib
+    hsh = hashlib.sha256()
+    for root, _, files in sorted(os.walk(os.path.join(HERE, "web"))):
+        for f in sorted(files):
+            hsh.update(f.encode())
+            with open(os.path.join(root, f), "rb") as fh:
+                hsh.update(fh.read())
+    web_hash = hsh.hexdigest()
+    if state.get("web_hash") == web_hash and state.get("netlify_site_id"):
+        return
     auth = {"Authorization": f"Bearer {token}"}
     site_id = os.environ.get("NETLIFY_SITE_ID", "").strip() or state.get("netlify_site_id")
     if not site_id:
@@ -656,6 +668,7 @@ def publish_site(state):
                 z.write(full, os.path.relpath(full, out))
     http("POST", f"https://api.netlify.com/api/v1/sites/{site_id}/deploys",
          headers={**auth, "Content-Type": "application/zip"}, data=buf.getvalue())
+    state["web_hash"] = web_hash
     log(f"  Web app updated: {state.get('netlify_url') or site_id}")
 
 

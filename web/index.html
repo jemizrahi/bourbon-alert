@@ -80,6 +80,12 @@
   .board-row:first-child { border-top: 0; }
   .sortbar { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
   .sbtn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: 600 13px Inter, sans-serif; color: var(--muted); }
+  .mb-filter { width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 15px Inter, sans-serif; color: var(--text); }
+  .mb { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .mb:first-child { border-top: 0; }
+  .mb .what { flex: 1; min-width: 0; font-size: 14px; }
+  .mb .acts { display: flex; gap: 6px; }
+  .mb .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: #fff; white-space: nowrap; }
   .sbtn.on { background: var(--text); border-color: var(--text); color: #fff; }
 </style>
 </head>
@@ -105,6 +111,11 @@
 
 <h2>New drops <span class="count" id="n">0</span></h2>
 <div id="hits"></div>
+
+<h2>Maybes: worth a call <span class="count" id="nm">0</span></h2>
+<div class="stores">Showing as in stock on the store's site but not orderable online. Often that means it's behind the counter or the listing is stale, so call before you drive.</div>
+<select id="mb-filter" class="mb-filter" onchange="renderMaybes()"><option value="">All bottles</option></select>
+<div id="maybes"></div>
 
 <h2>Recent finds</h2>
 <div id="history"></div>
@@ -188,6 +199,13 @@ async function load() {
       </div>`).join("") :
       `<div class="empty"><b>Nothing on the shelves right now</b>You'll get an alert the moment something shows up.</div>`;
 
+    MAYBES = [...(d.maybes || [])].sort(sorter);
+    const sel = document.getElementById("mb-filter"), cur = sel.value;
+    sel.innerHTML = `<option value="">All bottles (${MAYBES.length})</option>` +
+      [...new Set(MAYBES.map(m => m.bottle))].sort().map(b => `<option${b === cur ? " selected" : ""}>${esc(b)}</option>`).join("");
+    document.getElementById("nm").textContent = MAYBES.length;
+    renderMaybes();
+
     const hist = [...d.history].reverse().slice(0, 25).sort(sorter);
     document.getElementById("history").innerHTML = hist.length ? `<div class="hist">${hist.map(f => `
       <a href="${esc(f.url)}" target="_blank" rel="noopener">
@@ -210,6 +228,18 @@ async function load() {
 let TRIVIA = null, DATA = null;
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+let MAYBES = [], MB_ALL = false;
+function renderMaybes() {
+  const f = document.getElementById("mb-filter").value;
+  const list = MAYBES.filter(m => !f || m.bottle === f);
+  const shown = MB_ALL ? list : list.slice(0, 20);
+  document.getElementById("maybes").innerHTML = list.length ? `<div class="hist">${shown.map(m => `
+    <div class="mb"><div class="what"><div><b>${esc(m.bottle)}</b> ${money(m.price)}</div>
+      <div>${esc(m.store)}${m.miles != null ? ` · ${m.miles} mi` : ""}</div></div>
+      <div class="acts">${m.phone ? `<a href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(m.url)}" target="_blank" rel="noopener">View</a></div>
+    </div>`).join("")}</div>` + (list.length > shown.length ? `<button class="btn" style="width:100%;margin-top:8px" onclick="MB_ALL=true;renderMaybes()">Show all ${list.length}</button>` : "")
+    : `<div class="empty">No maybes right now. They show up after the next hourly check.</div>`;
+}
 function setSort(s) { LS.set("sort", s); load(); }
 function showTab(t) {
   document.getElementById("tab-drops").hidden = t !== "drops";

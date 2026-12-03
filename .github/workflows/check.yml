@@ -1,8 +1,7 @@
 name: Bourbon Drop Check
 
 on:
-  schedule:
-    - cron: "7 0-6,13-23 * * *" # hourly from 5am to 11pm Pacific (6am to midnight in summer); no overnight checks
+  # hourly runs are started by cron-job.org (5am-11pm Pacific) through workflow_dispatch below
   workflow_dispatch:            # lets you hit "Run workflow" by hand
     inputs:
       mode:

@@ -43,7 +43,25 @@
                     "98501", "98503", "98512", "98597", "98273", "98233", "98221", "98284"],
     "radius_miles": 12,
     "_lookup_comment": "Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.",
-    "lookup_zips": ["40202", "40507", "45202", "43215", "46204", "48226", "60607", "90012", "92101", "85004", "85701", "89101"]
+    "lookup_zips": ["40202", "40507", "45202", "43215", "46204", "48226", "60607", "90012", "92101", "85004", "85701", "89101"],
+    "_known_comment": "Kroger product codes found on kroger.com / fredmeyer.com / qfc.com product pages (the 13 digits at the end of the web address). Same code at every Kroger store.",
+    "known_codes": {
+      "0008800401858": "Stagg Jr. (Stagg)",
+      "0008800402774": "Weller 12 Year",
+      "0008800403149": "Weller Full Proof",
+      "0008800402564": "Weller Antique 107",
+      "0008800402574": "Weller Special Reserve",
+      "0008024400209": "Blanton's Original",
+      "0008024400207": "Blanton's Original",
+      "0008024400203": "Blanton's Original",
+      "0008800400549": "E.H. Taylor Small Batch",
+      "0008800400551": "E.H. Taylor Single Barrel",
+      "0008800402134": "Eagle Rare 10",
+      "0008800402136": "Eagle Rare 10",
+      "0008024400773": "Elmer T. Lee",
+      "0009674947221": "Elijah Craig Barrel Proof",
+      "0009674900265": "Larceny Barrel Proof"
+    }
   },
 
   "albertsons_family": {

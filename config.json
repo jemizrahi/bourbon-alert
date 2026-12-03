@@ -41,7 +41,9 @@
                     "98201", "98036", "98270", "98272", "98290", "98012",
                     "98402", "98444", "98371", "98335", "98390", "98391", "98338",
                     "98501", "98503", "98512", "98597", "98273", "98233", "98221", "98284"],
-    "radius_miles": 12
+    "radius_miles": 12,
+    "_lookup_comment": "Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.",
+    "lookup_zips": ["40202", "40507", "45202", "43215", "46204", "48226", "60607", "90012", "92101", "85004", "85701", "89101"]
   },
 
   "albertsons_family": {

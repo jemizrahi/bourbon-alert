@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bourbon Drop Alert</title>
-<meta name="theme-color" content="#1a120b">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bourbon Drops">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -15,9 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #1a120b; --card: #251a10; --card2: #2e2014; --line: #3d2b1a;
-    --text: #f6ead8; --muted: #b8a48b; --amber: #e8a33d; --amber-dim: #8a5d1f;
-    --green: #6fcf86; --red: #e0705a;
+    --bg: #ffffff; --card: #f8f6f2; --card2: #f0ebe3; --line: #e5ddd1;
+    --text: #1d1a16; --muted: #6e6458; --amber: #b46a0c; --amber-dim: #e8c58f;
+    --green: #1f8a44; --red: #c2412d;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
@@ -31,15 +31,15 @@
     border-radius: 999px; padding: 8px 14px; font: 500 13px Inter, sans-serif; flex-shrink: 0; }
   h2 { font: 600 13px Inter, sans-serif; letter-spacing: 1.2px; text-transform: uppercase;
     color: var(--muted); margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
-  .count { background: var(--amber); color: #1a120b; border-radius: 999px; padding: 1px 8px; font-size: 12px; letter-spacing: 0; }
-  .hit { display: block; text-decoration: none; color: inherit; background: linear-gradient(135deg, #3a260f, var(--card));
+  .count { background: var(--amber); color: #ffffff; border-radius: 999px; padding: 1px 8px; font-size: 12px; letter-spacing: 0; }
+  .hit { display: block; text-decoration: none; color: inherit; background: linear-gradient(135deg, #fff6e8, #ffffff);
     border: 1px solid var(--amber-dim); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
   .hit .bottle { font: 700 20px/1.2 Fraunces, Georgia, serif; }
   .hit .store { color: var(--muted); margin-top: 4px; }
   .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
   .pill { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: var(--card2); border: 1px solid var(--line); }
-  .pill.low { color: var(--red); border-color: #5a2a20; }
-  .pill.high { color: var(--green); border-color: #234a2e; }
+  .pill.low { color: var(--red); border-color: #f1c4ba; }
+  .pill.high { color: var(--green); border-color: #bfe3cb; }
   .price { font-weight: 600; color: var(--amber); margin-left: auto; font-size: 17px; }
   .go { color: var(--amber); font-weight: 600; font-size: 13px; }
   .empty { background: var(--card); border: 1px dashed var(--line); border-radius: 16px; padding: 22px 16px; color: var(--muted); text-align: center; }

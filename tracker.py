@@ -23,7 +23,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
@@ -33,7 +33,6 @@ KROGER_BASE = "https://api.kroger.com/v1"
 IN_STOCK_LEVELS = {"HIGH", "LOW"}
 BANNER_SITES = {"QFC": "https://www.qfc.com", "FRED": "https://www.fredmeyer.com"}
 SWEEP_RUNS = 6             # search every store for new arrivals once per this many runs
-NATIONAL_HOURS = 24        # look up your bottles in Kroger's national catalog this often
 RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
 REALERT_HOURS = 12         # if a bottle stays in stock, remind at most this often
 MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
@@ -397,7 +396,14 @@ def main():
     # Product IDs (UPCs) are the same at every store, so once a bottle is learned from a Kroger
     # store anywhere in the country, it gets checked at every local store, every run.
     # (Kroger's store-less national search leaves out alcohol, so we use real stores elsewhere.)
-    if now() - state.get("codes_at", 0) > NATIONAL_HOURS * 3600:
+    try:
+        from zoneinfo import ZoneInfo
+        local = datetime.now(ZoneInfo("America/Los_Angeles"))
+    except Exception:
+        local = datetime.now(timezone.utc) - timedelta(hours=8)
+    # once a day, with the first check of the morning (stores update listings overnight)
+    if local.hour >= 5 and state.get("codes_date") != local.date().isoformat():
+        state["codes_date"] = local.date().isoformat()
         if not state.get("lookup_stores") or now() - state.get("lookup_at", 0) > RELOCATE_HOURS * 3600:
             lookup = []
             for z in cfg["kroger"].get("lookup_zips", []):
@@ -420,6 +426,9 @@ def main():
     for pid, p in products.items():
         p["bottle"] = match_bottle(p["description"], bottles)["name"]
     state["products"] = products
+    # product codes you looked up yourself (config "known_codes") are always checked too
+    for pid, name in cfg["kroger"].get("known_codes", {}).items():
+        products.setdefault(pid, {"bottle": name, "description": name, "uri": ""})["bottle"] = name
     names = ", ".join(sorted({p["bottle"] for p in products.values()}))
     log(f"Tracking {len(products)} product listings: {names or 'none yet'}")
 

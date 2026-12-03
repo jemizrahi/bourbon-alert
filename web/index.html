@@ -249,6 +249,17 @@ async function liveAnswers(topic) {
 async function renderBoard() {
   const topic = DATA.trivia.topic, counted = new Set(DATA.trivia.counted || []);
   const live = await liveAnswers(topic);
+  // always include this phone's own answer for today, even if the shared feed is slow or unreachable
+  const me = LS.get("trivia_name"), mine = LS.get("trivia_done_" + today());
+  if (me && mine != null && TRIVIA) {
+    const k = me.toLowerCase() + "|" + today();
+    if (!(k in live)) {
+      const qi = questionFor(today()), correct = +mine === TRIVIA[qi].answer;
+      live[k] = {name: me, correct};
+      // the earlier send didn't reach the shared feed, so send it again for everyone else
+      fetch(`https://ntfy.sh/${topic}`, {method: "POST", body: JSON.stringify({name: me, day: today(), qi, correct})}).catch(() => {});
+    }
+  }
   const players = {};
   for (const p of DATA.trivia.players || []) players[p.name.toLowerCase()] = {name: p.name, t: p.tramways, today: null};
   for (const [k, a] of Object.entries(live)) {
@@ -259,8 +270,8 @@ async function renderBoard() {
   }
   const rows = Object.values(players).sort((a, b) => b.t - a.t || a.name.localeCompare(b.name));
   document.getElementById("tv-board").innerHTML = rows.length ? rows.map(p => `
-    <div class="board-row"><span><b>${esc(p.name)}</b> ${p.today === true ? "✅" : p.today === false ? "❌" : ""}</span>
-    <span>${"🚡".repeat(Math.min(p.t, 10))}${p.t > 10 ? " ×" + p.t : ""} <b>${p.t}</b></span></div>`).join("")
+    <div class="board-row"><span><b>${esc(p.name)}</b> <span class="miles">${p.today === true ? "✅ right today" : p.today === false ? "❌ missed today" : "not played today"}</span></span>
+    <span><b>${p.t}</b> 🚡</span></div>`).join("")
     : `<div class="board-row"><span>No players yet. Be the first!</span></div>`;
 }
 function showResult(correct, qi) {

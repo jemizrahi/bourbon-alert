@@ -77,6 +77,8 @@
 
   "home": {"label": "98103", "lat": 47.6733, "lng": -122.3426},
 
+  "trivia": {"topic": "joe-bourbon-trivia-hvk1gc3e", "start": "2026-12-03"},
+
   "web_app": {
     "title": "Bourbon Drop Alert",
     "history_days": 30

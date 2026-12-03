@@ -75,6 +75,8 @@
     ]
   },
 
+  "home": {"label": "98103", "lat": 47.6733, "lng": -122.3426},
+
   "web_app": {
     "title": "Bourbon Drop Alert",
     "history_days": 30

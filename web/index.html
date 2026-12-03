@@ -131,7 +131,7 @@ async function load() {
     if (s.fred_meyer) parts.push(s.fred_meyer + " Fred Meyer");
     if (s.qfc) parts.push(s.qfc + " QFC");
     if (s.albertsons_family) parts.push(s.albertsons_family + " Safeway/Albertsons/Haggen");
-    document.getElementById("stores").textContent = parts.length ? "Across " + parts.join(", ") + " stores in King, Pierce & Snohomish." : "";
+    document.getElementById("stores").textContent = parts.length ? "Across " + parts.join(", ") + " stores in " + (d.counties && d.counties.length ? d.counties.slice(0, -1).join(", ") + " & " + d.counties.slice(-1) : "your area") + " counties." : "";
   } catch (e) {
     st.textContent = "Couldn't load the latest data. Check your connection and tap Refresh.";
   }

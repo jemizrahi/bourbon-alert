@@ -380,6 +380,7 @@ def build_site(state, cfg, bottles):
         "bottles": [b["name"] for b in bottles],
         "counties": [c.title() for c in cfg.get("kroger", {}).get("counties", [])],
         "home": (cfg.get("home") or {}).get("label", ""),
+        "maybes": state.get("maybes", []),
         "trivia": {"topic": (cfg.get("trivia") or {}).get("topic", ""),
                    "start": (cfg.get("trivia") or {}).get("start", "2026-12-03"),
                    "players": sorted((state.get("trivia") or {}).get("players", {}).values(),
@@ -517,6 +518,7 @@ def main():
         stamp_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         prev_listed = state.get("listed")          # None on the very first run = set the baseline quietly
         listed = {}
+        maybes = []
         for s, res in checked:
             for pid, (level, price, desc, uri, orderable) in res.items():
                 level_counts[level or "NONE"] = level_counts.get(level or "NONE", 0) + 1
@@ -542,10 +544,20 @@ def main():
                                  "store": f'{s["name"]} ({s["address"]})',
                                  "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
                                  "url": site + uri.split("?")[0] if uri else site})
+                else:
+                    # listed as in stock but not orderable online: a "maybe" worth a phone call
+                    maybes.append({"bottle": products[pid]["bottle"], "price": price,
+                                   "phone": s.get("phone", ""), "miles": miles_from_home(s, cfg),
+                                   "store": f'{s["name"]} ({s["address"]})',
+                                   "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
+                                   "url": BANNER_SITES[s["chain"]] + uri.split("?")[0] if uri else BANNER_SITES[s["chain"]],
+                                   "since": first})
                 if is_new:
                     newly_listed += 1
         # a listing that disappears (or goes out of stock) is forgotten, so its return counts as new
         state["listed"] = listed
+        maybes.sort(key=lambda m: (m["miles"] is None, m["miles"] or 0))
+        state["maybes"] = maybes
         if prev_listed is None:
             log(f"  Baseline set: {len(listed)} current store listings will not alert.")
 

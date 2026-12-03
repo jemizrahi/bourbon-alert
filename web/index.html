@@ -61,6 +61,26 @@
   .tip { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; color: var(--muted); font-size: 13px; }
   .tip b { color: var(--text); }
   .stale { color: var(--red); }
+  .tabs { display: flex; gap: 8px; margin: 4px 0 4px; }
+  .tab { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 15px Inter, sans-serif; color: var(--muted); }
+  .tab.on { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
+  .tv-label { font: 600 17px Fraunces, Georgia, serif; margin-bottom: 10px; }
+  #tv-name-input { width: 100%; font: 16px Inter, sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 10px; }
+  .tv-meta { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  .tv-meta a { color: var(--amber); }
+  .tv-q { font: 600 19px/1.3 Fraunces, Georgia, serif; margin-bottom: 12px; }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 15px Inter, sans-serif; color: var(--text); }
+  .opt.right { background: #e7f6ec; border-color: var(--green); }
+  .opt.wrong { background: #fbe9e5; border-color: var(--red); }
+  .tv-result { text-align: center; }
+  .tv-result img { width: 160px; height: auto; display: block; margin: 0 auto 8px; }
+  .tv-result b { font: 700 20px Fraunces, Georgia, serif; display: block; }
+  .board-row { display: flex; justify-content: space-between; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .board-row:first-child { border-top: 0; }
+  .sortbar { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .sbtn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: 600 13px Inter, sans-serif; color: var(--muted); }
+  .sbtn.on { background: var(--text); border-color: var(--text); color: #fff; }
 </style>
 </head>
 <body>
@@ -71,6 +91,17 @@
   </div>
   <button class="refresh" onclick="load()">Refresh</button>
 </header>
+
+<nav class="tabs">
+  <button id="tabbtn-drops" class="tab on" onclick="showTab('drops')">🥃 Drops</button>
+  <button id="tabbtn-trivia" class="tab" onclick="showTab('trivia')">🚡 Daily Trivia</button>
+</nav>
+
+<div id="tab-drops">
+<div class="sortbar"><span>Sort</span>
+  <button id="sort-near" class="sbtn" onclick="setSort('near')">📍 Nearest</button>
+  <button id="sort-new" class="sbtn" onclick="setSort('new')">🕒 Newest</button>
+</div>
 
 <h2>New drops <span class="count" id="n">0</span></h2>
 <div id="hits"></div>
@@ -83,6 +114,27 @@
 <div class="stores" id="stores"></div>
 
 <div class="tip"><b>Keep it on your phone:</b> in Safari tap Share, then <b>Add to Home Screen</b>. On Android, use the Chrome menu, then <b>Add to Home screen</b>. Stock comes from the stores' own websites, which can lag the shelf, so call ahead or move fast on "Low".</div>
+</div>
+
+<div id="tab-trivia" hidden>
+  <div id="tv-name" class="card" hidden>
+    <div class="tv-label">Who's playing?</div>
+    <input id="tv-name-input" maxlength="24" placeholder="Your name" autocomplete="name">
+    <button class="btn primary" onclick="saveName()">Let's go</button>
+  </div>
+  <div id="tv-play" hidden>
+    <div class="tv-meta"><span id="tv-date"></span> · playing as <b id="tv-who"></b> <a href="#" onclick="changeName();return false">change</a></div>
+    <div class="card">
+      <div class="tv-q" id="tv-q"></div>
+      <div id="tv-opts"></div>
+    </div>
+    <div id="tv-result" class="card tv-result" hidden></div>
+  </div>
+  <h2>Aerial Tramway standings 🚡</h2>
+  <div id="tv-board" class="hist"></div>
+  <div class="stores">One question a day for everyone. A right answer earns one Aerial Tramway 🚡. Today's answers show up right away; all-time totals update with the next hourly check.</div>
+</div>
+
 
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -109,6 +161,16 @@ async function load() {
     const staleHrs = (Date.now() - new Date(d.last_run)) / 3.6e6;
     st.innerHTML = "Last checked " + ago(d.last_run) + (staleHrs > 3 ? ' <span class="stale">(checker may be stalled)</span>' : "");
 
+    let SORT = "near"; try { SORT = localStorage.getItem("sort") || "near"; } catch (e) {}
+    document.getElementById("sort-near").classList.toggle("on", SORT === "near");
+    document.getElementById("sort-new").classList.toggle("on", SORT === "new");
+    const seen = {};
+    for (const f of d.history) seen[f.bottle + "|" + f.store] = f.first_seen;
+    const byMiles = (a, b) => (a.miles ?? 1e9) - (b.miles ?? 1e9);
+    const byNew = (a, b) => String(b.first_seen || seen[b.bottle + "|" + b.store] || "").localeCompare(String(a.first_seen || seen[a.bottle + "|" + a.store] || ""));
+    const sorter = SORT === "near" ? (a, b) => byMiles(a, b) || byNew(a, b) : (a, b) => byNew(a, b) || byMiles(a, b);
+    d.in_stock = [...d.in_stock].sort(sorter);
+
     document.getElementById("n").textContent = d.in_stock.length;
     document.getElementById("hits").innerHTML = d.in_stock.length ? d.in_stock.map(h => `
       <div class="hit">
@@ -126,7 +188,7 @@ async function load() {
       </div>`).join("") :
       `<div class="empty"><b>Nothing on the shelves right now</b>You'll get an alert the moment something shows up.</div>`;
 
-    const hist = [...d.history].reverse().slice(0, 25);
+    const hist = [...d.history].reverse().slice(0, 25).sort(sorter);
     document.getElementById("history").innerHTML = hist.length ? `<div class="hist">${hist.map(f => `
       <a href="${esc(f.url)}" target="_blank" rel="noopener">
         <div class="when">${shortWhen(f.first_seen)}</div>
@@ -144,7 +206,113 @@ async function load() {
     st.textContent = "Couldn't load the latest data. Check your connection and tap Refresh.";
   }
 }
+// ---------------- Daily trivia ----------------
+let TRIVIA = null, DATA = null;
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+function setSort(s) { LS.set("sort", s); load(); }
+function showTab(t) {
+  document.getElementById("tab-drops").hidden = t !== "drops";
+  document.getElementById("tab-trivia").hidden = t !== "trivia";
+  document.getElementById("tabbtn-drops").classList.toggle("on", t === "drops");
+  document.getElementById("tabbtn-trivia").classList.toggle("on", t === "trivia");
+  LS.set("tab", t);
+  if (t === "trivia") loadTrivia();
+}
+const today = () => new Date().toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
+function questionFor(day) {
+  const start = (DATA && DATA.trivia && DATA.trivia.start) || "2026-12-03";
+  const n = Math.round((Date.parse(day) - Date.parse(start)) / 86400000);
+  return ((n % TRIVIA.length) + TRIVIA.length) % TRIVIA.length;
+}
+function saveName() {
+  const v = document.getElementById("tv-name-input").value.trim().replace(/\s+/g, " ").slice(0, 24);
+  if (!v) return;
+  LS.set("trivia_name", v); loadTrivia();
+}
+function changeName() { document.getElementById("tv-name-input").value = LS.get("trivia_name") || ""; LS.set("trivia_name", ""); loadTrivia(); }
+async function liveAnswers(topic) {
+  try {
+    const r = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
+    const out = {};
+    for (const line of (await r.text()).split("\n")) {
+      if (!line.trim()) continue;
+      const ev = JSON.parse(line); if (ev.event !== "message") continue;
+      let m; try { m = JSON.parse(ev.message); } catch (e) { continue; }
+      if (!m.name || m.day !== today()) continue;
+      const k = m.name.trim().toLowerCase() + "|" + m.day;
+      if (!(k in out)) out[k] = {name: m.name.trim(), correct: !!m.correct};
+    }
+    return out;
+  } catch (e) { return {}; }
+}
+async function renderBoard() {
+  const topic = DATA.trivia.topic, counted = new Set(DATA.trivia.counted || []);
+  const live = await liveAnswers(topic);
+  const players = {};
+  for (const p of DATA.trivia.players || []) players[p.name.toLowerCase()] = {name: p.name, t: p.tramways, today: null};
+  for (const [k, a] of Object.entries(live)) {
+    const id = a.name.toLowerCase();
+    players[id] ||= {name: a.name, t: 0, today: null};
+    players[id].today = a.correct;
+    if (!counted.has(k) && a.correct) players[id].t += 1;
+  }
+  const rows = Object.values(players).sort((a, b) => b.t - a.t || a.name.localeCompare(b.name));
+  document.getElementById("tv-board").innerHTML = rows.length ? rows.map(p => `
+    <div class="board-row"><span><b>${esc(p.name)}</b> ${p.today === true ? "✅" : p.today === false ? "❌" : ""}</span>
+    <span>${"🚡".repeat(Math.min(p.t, 10))}${p.t > 10 ? " ×" + p.t : ""} <b>${p.t}</b></span></div>`).join("")
+    : `<div class="board-row"><span>No players yet. Be the first!</span></div>`;
+}
+function showResult(correct, qi) {
+  const q = TRIVIA[qi];
+  const box = document.getElementById("tv-result"); box.hidden = false;
+  box.innerHTML = correct
+    ? `<img src="trivia-right.webp" alt=""><b>Great job bro, see you tomorrow</b><div class="stores">+1 Aerial Tramway 🚡</div>`
+    : `<img src="trivia-wrong.webp" alt=""><b>Nice try, try again tomorrow</b><div class="stores">The answer was: ${esc(q.options[q.answer])}</div>`;
+}
+async function answer(i) {
+  const day = today(), qi = questionFor(day), q = TRIVIA[qi], name = LS.get("trivia_name");
+  if (LS.get("trivia_done_" + day) != null) return;
+  const correct = i === q.answer;
+  LS.set("trivia_done_" + day, String(i));
+  [...document.querySelectorAll(".opt")].forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("right"); else if (j === i) b.classList.add("wrong");
+  });
+  showResult(correct, qi);
+  try { await fetch(`https://ntfy.sh/${DATA.trivia.topic}`, {method: "POST", body: JSON.stringify({name, day, qi, correct})}); } catch (e) {}
+  renderBoard();
+}
+async function loadTrivia() {
+  try {
+    if (!DATA) DATA = await (await fetch("data.json?t=" + Date.now(), {cache: "no-store"})).json();
+    if (!TRIVIA) TRIVIA = await (await fetch("trivia.json")).json();
+  } catch (e) { return; }
+  const name = LS.get("trivia_name");
+  document.getElementById("tv-name").hidden = !!name;
+  document.getElementById("tv-play").hidden = !name;
+  if (name) {
+    const day = today(), qi = questionFor(day), q = TRIVIA[qi], done = LS.get("trivia_done_" + day);
+    document.getElementById("tv-who").textContent = name;
+    document.getElementById("tv-date").textContent = new Date().toLocaleDateString([], {weekday: "long", month: "short", day: "numeric"});
+    document.getElementById("tv-q").textContent = q.q;
+    document.getElementById("tv-opts").innerHTML = q.options.map((o, j) =>
+      `<button class="opt" onclick="answer(${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("");
+    document.getElementById("tv-result").hidden = true;
+    if (done != null) {
+      const i = +done;
+      [...document.querySelectorAll(".opt")].forEach((b, j) => {
+        b.disabled = true;
+        if (j === q.answer) b.classList.add("right"); else if (j === i) b.classList.add("wrong");
+      });
+      showResult(i === q.answer, qi);
+    }
+  }
+  renderBoard();
+}
+
 load();
+if (LS.get("tab") === "trivia") showTab("trivia");
 setInterval(load, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>

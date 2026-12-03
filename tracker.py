@@ -165,7 +165,9 @@ class Kroger:
                 item = (p.get("items") or [{}])[0]
                 level = (item.get("inventory") or {}).get("stockLevel")
                 price = (item.get("price") or {}).get("promo") or (item.get("price") or {}).get("regular")
-                out[p["productId"]] = (level, price, p.get("description", ""), p.get("productPageURI", ""))
+                ful = item.get("fulfillment") or {}
+                orderable = bool(ful.get("curbside") or ful.get("delivery")) if ful else None   # None = Kroger sent no pickup/delivery info
+                out[p["productId"]] = (level, price, p.get("description", ""), p.get("productPageURI", ""), orderable)
         return out
 
 
@@ -434,6 +436,7 @@ def main():
 
     # 3. Check every store
     hits = []
+    not_orderable = no_ful_info = 0
     if products:
         from concurrent.futures import ThreadPoolExecutor
 
@@ -447,8 +450,12 @@ def main():
         with ThreadPoolExecutor(8) as pool:
             checked = list(pool.map(check, stores.values()))
         for s, res in checked:
-            for pid, (level, price, desc, uri) in res.items():
-                if level in IN_STOCK_LEVELS:
+            for pid, (level, price, desc, uri, orderable) in res.items():
+                if orderable is None:
+                    no_ful_info += 1
+                if level in IN_STOCK_LEVELS and not orderable:
+                    not_orderable += 1   # Kroger lists stock but the site says "Unavailable": not a real drop
+                if level in IN_STOCK_LEVELS and orderable:
                     site = BANNER_SITES[s["chain"]]
                     hits.append({"key": f"{pid}@{s['id']}", "bottle": products[pid]["bottle"],
                                  "description": desc, "price": price, "level": level,
@@ -506,7 +513,8 @@ def main():
     state["last_run"] = stamp
     state["last_hits"] = hits
 
-    log(f"Done. {len(hits)} in-stock listing(s). Kroger API calls this run: {kr.calls}.")
+    log(f"Done. {len(hits)} orderable listing(s); {not_orderable} listed but not orderable online (ignored). "
+        f"No pickup/delivery info on {no_ful_info}. Kroger API calls this run: {kr.calls}.")
     if not dry:
         build_site(state, cfg, bottles)
         try:

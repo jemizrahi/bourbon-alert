@@ -2,7 +2,7 @@
 """
 Bourbon Drop Alert
 Checks Fred Meyer and QFC stores (via Kroger's official API) in King, Pierce and
-Snohomish counties for allocated bourbons, and sends a phone push (ntfy) the
+Snohomish (plus Thurston and Skagit) counties for allocated bourbons, and sends a phone push (ntfy) the
 moment one shows as in stock. Safeway support is experimental and off by default.
 
 Uses only the Python standard library, so it runs on GitHub Actions as-is.
@@ -33,6 +33,7 @@ KROGER_BASE = "https://api.kroger.com/v1"
 IN_STOCK_LEVELS = {"HIGH", "LOW"}
 BANNER_SITES = {"QFC": "https://www.qfc.com", "FRED": "https://www.fredmeyer.com"}
 SWEEP_RUNS = 6             # search every store for new arrivals once per this many runs
+NATIONAL_HOURS = 24        # look up your bottles in Kroger's national catalog this often
 RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
 REALERT_HOURS = 12         # if a bottle stays in stock, remind at most this often
 MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
@@ -126,8 +127,10 @@ class Kroger:
         def search(job):
             sid, term = job
             try:
-                return job, self.get("/products", {"filter.term": term, "filter.locationId": sid,
-                                                   "filter.limit": 50}).get("data", [])
+                params = {"filter.term": term, "filter.limit": 50}
+                if sid:   # sid None = Kroger's whole national catalog
+                    params["filter.locationId"] = sid
+                return job, self.get("/products", params).get("data", [])
             except urllib.error.HTTPError as e:
                 log(f"  search '{term}' failed: {e.code}")
                 return job, []
@@ -316,6 +319,7 @@ def build_site(state, cfg, bottles):
         "in_stock": state.get("last_hits", []),
         "history": state.get("history", []),
         "bottles": [b["name"] for b in bottles],
+        "counties": [c.title() for c in cfg.get("kroger", {}).get("counties", [])],
         "stores": {"fred_meyer": sum(s["chain"] == "FRED" for s in stores),
                    "qfc": sum(s["chain"] == "QFC" for s in stores),
                    "albertsons_family": len([s for s in cfg.get("albertsons_family", {}).get("stores", []) if s.get("id")])
@@ -364,7 +368,10 @@ def main():
     bottles = cfg["bottles"]
 
     # 1. Stores (refreshed weekly)
-    if "--list-stores" in args or now() - state.get("stores_at", 0) > RELOCATE_HOURS * 3600 or not state.get("stores"):
+    area = json.dumps(cfg["kroger"], sort_keys=True)   # re-find stores right away if the area changes
+    if ("--list-stores" in args or now() - state.get("stores_at", 0) > RELOCATE_HOURS * 3600
+            or not state.get("stores") or state.get("stores_area") != area):
+        state["stores_area"] = area
         log("Finding Fred Meyer / QFC stores...")
         state["stores"] = kr.find_stores(cfg["kroger"])
         state["stores_at"] = now()
@@ -387,6 +394,12 @@ def main():
     state["sweep_pos"] = pos + per_run
     log(f"Searching {len(sweep)} stores for new arrivals (full sweep every {SWEEP_RUNS} runs)...")
     found = kr.discover_products(bottles, sweep)
+    # Product IDs (UPCs) are the same at every store, so once a bottle is known from Kroger's
+    # national catalog it gets checked at every local store, every run.
+    if now() - state.get("national_at", 0) > NATIONAL_HOURS * 3600:
+        log("Searching Kroger's national catalog for your bottles...")
+        found.update(kr.discover_products(bottles, [None]))
+        state["national_at"] = now()
     new = [pid for pid in found if pid not in state.get("products", {})]
     if new:
         log(f"  {len(new)} new listing(s) added to the hourly check.")

@@ -34,7 +34,8 @@ IN_STOCK_LEVELS = {"HIGH", "LOW"}
 BANNER_SITES = {"QFC": "https://www.qfc.com", "FRED": "https://www.fredmeyer.com"}
 SWEEP_RUNS = 6             # search every store for new arrivals once per this many runs
 RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
-REALERT_HOURS = 12         # if a bottle stays in stock, remind at most this often
+REALERT_HOURS = 12         # if a bottle stays orderable, remind at most this often
+NEW_LISTING_HOURS = 24     # a newly listed bottle stays on the web app's "in stock now" this long
 MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
 
 
@@ -436,7 +437,8 @@ def main():
 
     # 3. Check every store
     hits = []
-    not_orderable = no_ful_info = 0
+    not_orderable = no_ful_info = newly_listed = 0
+    level_counts = {}
     if products:
         from concurrent.futures import ThreadPoolExecutor
 
@@ -449,19 +451,39 @@ def main():
 
         with ThreadPoolExecutor(8) as pool:
             checked = list(pool.map(check, stores.values()))
+        stamp_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        prev_listed = state.get("listed")          # None on the very first run = set the baseline quietly
+        listed = {}
         for s, res in checked:
             for pid, (level, price, desc, uri, orderable) in res.items():
+                level_counts[level or "NONE"] = level_counts.get(level or "NONE", 0) + 1
                 if orderable is None:
                     no_ful_info += 1
-                if level in IN_STOCK_LEVELS and not orderable:
-                    not_orderable += 1   # Kroger lists stock but the site says "Unavailable": not a real drop
-                if level in IN_STOCK_LEVELS and orderable:
+                if level not in IN_STOCK_LEVELS:
+                    continue
+                key = f"{pid}@{s['id']}"
+                # baseline listings get an old date so they never count as "new"
+                first = (prev_listed or {}).get(key, stamp_now if prev_listed is not None else "2000-01-01T00:00:00+00:00")
+                listed[key] = first
+                is_new = prev_listed is not None and key not in prev_listed
+                recent = prev_listed is not None and (
+                    datetime.now(timezone.utc) - datetime.fromisoformat(first)).total_seconds() < NEW_LISTING_HOURS * 3600
+                if not orderable:
+                    not_orderable += 1
+                if orderable or recent:
                     site = BANNER_SITES[s["chain"]]
-                    hits.append({"key": f"{pid}@{s['id']}", "bottle": products[pid]["bottle"],
+                    hits.append({"key": key, "bottle": products[pid]["bottle"],
                                  "description": desc, "price": price, "level": level,
+                                 "kind": "orderable" if orderable else "new",
                                  "store": f'{s["name"]} ({s["address"]})',
                                  "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
                                  "url": site + uri.split("?")[0] if uri else site})
+                if is_new:
+                    newly_listed += 1
+        # a listing that disappears (or goes out of stock) is forgotten, so its return counts as new
+        state["listed"] = listed
+        if prev_listed is None:
+            log(f"  Baseline set: {len(listed)} current store listings will not alert.")
 
     # 4. Safeway / Albertsons / Haggen (experimental)
     if cfg.get("albertsons_family", {}).get("enabled"):
@@ -488,8 +510,11 @@ def main():
         price = f' ${first["price"]:.2f}' if isinstance(first.get("price"), (int, float)) else ""
         lines = [f'{g["store"]}{" (LOW)" if g.get("level") == "LOW" else ""}' for g in group[:3]]
         more = f"\n+{len(group) - 3} more stores" if len(group) > 3 else ""
+        orderable_now = any(g.get("kind") == "orderable" for g in group)
+        title = f"{bottle} orderable now!{price}" if orderable_now else f"{bottle} newly listed{price}"
+        note = "" if orderable_now else "\nNot orderable online - call the store."
         try:
-            push(topic, f"{bottle} in stock!{price}", "\n".join(lines) + more, first["url"], dry)
+            push(topic, title, "\n".join(lines) + more + note, first["url"], dry)
         except Exception as e:
             log(f"  push failed: {e}")
         send_texts(f"{bottle} in stock{price}: {lines[0]}" +
@@ -513,7 +538,8 @@ def main():
     state["last_run"] = stamp
     state["last_hits"] = hits
 
-    log(f"Done. {len(hits)} orderable listing(s); {not_orderable} listed but not orderable online (ignored). "
+    log(f"Done. {newly_listed} newly listed, {sum(h.get('kind') == 'orderable' for h in hits)} orderable. "
+        f"Stock levels: {level_counts}. Listed but not orderable: {not_orderable}. "
         f"No pickup/delivery info on {no_ful_info}. Kroger API calls this run: {kr.calls}.")
     if not dry:
         build_site(state, cfg, bottles)

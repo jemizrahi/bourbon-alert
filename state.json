@@ -4,7 +4,7 @@
  "codes_date": "2026-12-03",
  "history": [],
  "last_hits": [],
- "last_run": "2026-12-03T16:51:45+00:00",
+ "last_run": "2026-12-03T17:45:28+00:00",
  "listed": {
   "0008024400203@70500105": "2000-01-01T00:00:00+00:00",
   "0008024400203@70500803": "2000-01-01T00:00:00+00:00",
@@ -316,570 +316,818 @@
    "chain": "FRED",
    "county": "King",
    "id": "70100013",
-   "name": "Fred Meyer - Shoreline"
+   "lat": 47.7621166,
+   "lng": -122.3477418,
+   "name": "Fred Meyer - Shoreline",
+   "phone": "2065460720"
   },
   "70100019": {
    "address": "801 Auburn Way N, Auburn",
    "chain": "FRED",
    "county": "King",
    "id": "70100019",
-   "name": "Fred Meyer - Auburn"
+   "lat": 47.3153441,
+   "lng": -122.2263041,
+   "name": "Fred Meyer - Auburn",
+   "phone": "2539315550"
   },
   "70100023": {
    "address": "2041 148Th Ave Ne, Bellevue",
    "chain": "FRED",
    "county": "King",
    "id": "70100023",
-   "name": "Fred Meyer - Bellevue"
+   "lat": 47.6288277,
+   "lng": -122.1446464,
+   "name": "Fred Meyer - Bellevue",
+   "phone": "4258658560"
   },
   "70100024": {
    "address": "920 S Burlington Blvd, Burlington",
    "chain": "FRED",
    "county": "Skagit",
    "id": "70100024",
-   "name": "Fred Meyer - Burlington"
+   "lat": 48.4667448,
+   "lng": -122.33350659999999,
+   "name": "Fred Meyer - Burlington",
+   "phone": "3607579100"
   },
   "70100028": {
    "address": "14300 1St Ave S, Burien",
    "chain": "FRED",
    "county": "King",
    "id": "70100028",
-   "name": "Fred Meyer - Burien"
+   "lat": 47.4752714,
+   "lng": -122.3315918,
+   "name": "Fred Meyer - Burien",
+   "phone": "2064336411"
   },
   "70100031": {
    "address": "17801 108Th Ave Se, Renton",
    "chain": "FRED",
    "county": "King",
    "id": "70100031",
-   "name": "Fred Meyer - Benson Plaza"
+   "lat": 47.4429452,
+   "lng": -122.1993985,
+   "name": "Fred Meyer - Benson Plaza",
+   "phone": "4252355350"
   },
   "70100041": {
    "address": "20904 State Route 410 E, Bonney Lake",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100041",
-   "name": "Fred Meyer - Bonney Lake"
+   "lat": 47.1664465,
+   "lng": -122.1509565,
+   "name": "Fred Meyer - Bonney Lake",
+   "phone": "2538917300"
   },
   "70100053": {
    "address": "16735 Se 272Nd St, Covington",
    "chain": "FRED",
    "county": "King",
    "id": "70100053",
-   "name": "Fred Meyer - Covington"
+   "lat": 47.3563794,
+   "lng": -122.11849910000001,
+   "name": "Fred Meyer - Covington",
+   "phone": "2536397400"
   },
   "70100061": {
    "address": "4402 Bridgeport Way W, University Place",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100061",
-   "name": "Fred Meyer - University Place Fuel"
+   "lat": 47.216889,
+   "lng": -122.53766,
+   "name": "Fred Meyer - University Place Fuel",
+   "phone": "2535650120"
   },
   "70100111": {
    "address": "33702 21St Ave Sw, Federal Way",
    "chain": "FRED",
    "county": "King",
    "id": "70100111",
-   "name": "Fred Meyer - Federal Way"
+   "lat": 47.2979032,
+   "lng": -122.3588638,
+   "name": "Fred Meyer - Federal Way",
+   "phone": "2539520100"
   },
   "70100122": {
    "address": "100 NW 85th St, Seattle",
    "chain": "FRED",
    "county": "King",
    "id": "70100122",
-   "name": "Fred Meyer - Greenwood"
+   "lat": 47.691887,
+   "lng": -122.359195,
+   "name": "Fred Meyer - Greenwood",
+   "phone": "2067849600"
   },
   "70100180": {
    "address": "4615 196Th St Sw Ste 175, Lynnwood",
    "chain": "FRED",
    "county": "Snohomish",
    "id": "70100180",
-   "name": "Fred Meyer - Lynnwood"
+   "lat": 47.8221703,
+   "lng": -122.2955091,
+   "name": "Fred Meyer - Lynnwood",
+   "phone": "4256700200"
   },
   "70100186": {
    "address": "700 Sleater Kinney Rd Se, Lacey",
    "chain": "FRED",
    "county": "Thurston",
    "id": "70100186",
-   "name": "Fred Meyer - Lacey"
+   "lat": 47.0410766,
+   "lng": -122.8308983,
+   "name": "Fred Meyer - Lacey",
+   "phone": "3604386450"
   },
   "70100209": {
    "address": "9925 State Ave, Marysville",
    "chain": "FRED",
    "county": "Snohomish",
    "id": "70100209",
-   "name": "Fred Meyer - Marysville"
+   "lat": 48.0853027,
+   "lng": -122.1696979,
+   "name": "Fred Meyer - Marysville",
+   "phone": "3606530700"
   },
   "70100210": {
    "address": "18805 State Route 2, Monroe",
    "chain": "FRED",
    "county": "Snohomish",
    "id": "70100210",
-   "name": "Fred Meyer - Monroe"
+   "lat": 47.8629936,
+   "lng": -121.9785773,
+   "name": "Fred Meyer - Monroe",
+   "phone": "3608051996"
   },
   "70100215": {
    "address": "25250 Pacific Hwy S, Kent",
    "chain": "FRED",
    "county": "King",
    "id": "70100215",
-   "name": "Fred Meyer - Redondo"
+   "lat": 47.3742246,
+   "lng": -122.2981516,
+   "name": "Fred Meyer - Redondo",
+   "phone": "2539467400"
   },
   "70100265": {
    "address": "1100 N Meridian, Puyallup",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100265",
-   "name": "Fred Meyer - Puyallup"
+   "lat": 47.201305,
+   "lng": -122.296414,
+   "name": "Fred Meyer - Puyallup",
+   "phone": "2538408150"
   },
   "70100390": {
    "address": "4505 S 19Th St, Tacoma",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100390",
-   "name": "Fred Meyer - Tacoma-Stevens"
+   "lat": 47.2440486,
+   "lng": -122.4972644,
+   "name": "Fred Meyer - Tacoma-Stevens",
+   "phone": "2537569280"
   },
   "70100391": {
    "address": "12221 120th Ave NE, Kirkland",
    "chain": "FRED",
    "county": "King",
    "id": "70100391",
-   "name": "Fred Meyer - Fred Meyer Kirkland"
+   "lat": 47.7078712,
+   "lng": -122.1841547,
+   "name": "Fred Meyer - Fred Meyer Kirkland",
+   "phone": "4258203200"
   },
   "70100424": {
    "address": "17404 MERIDIAN E, Puyallup",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100424",
-   "name": "Fred Meyer - South Hill"
+   "lat": 47.0992143,
+   "lng": -122.2968621,
+   "name": "Fred Meyer - South Hill",
+   "phone": "2534457840"
   },
   "70100457": {
    "address": "21045 Bothell Everett Hwy, Bothell",
    "chain": "FRED",
    "county": "King",
    "id": "70100457",
-   "name": "Fred Meyer - Bothell"
+   "lat": 47.807305,
+   "lng": -122.205946,
+   "name": "Fred Meyer - Bothell",
+   "phone": "4253987000"
   },
   "70100458": {
    "address": "12906 Bothell Everett Hwy, Everett",
    "chain": "FRED",
    "county": "Snohomish",
    "id": "70100458",
-   "name": "Fred Meyer - Mill Creek"
+   "lat": 47.8799113,
+   "lng": -122.2092576,
+   "name": "Fred Meyer - Mill Creek",
+   "phone": "4253572000"
   },
   "70100459": {
    "address": "365 Renton Center Way Sw, Renton",
    "chain": "FRED",
    "county": "King",
    "id": "70100459",
-   "name": "Fred Meyer - Renton"
+   "lat": 47.4775586,
+   "lng": -122.2192897,
+   "name": "Fred Meyer - Renton",
+   "phone": "4252045200"
   },
   "70100604": {
    "address": "22303 Mountain Hwy E, Spanaway",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100604",
-   "name": "Fred Meyer - Bethel Station"
+   "lat": 47.055248,
+   "lng": -122.3973026,
+   "name": "Fred Meyer - Bethel Station",
+   "phone": "2538759282"
   },
   "70100605": {
    "address": "6901 S 19Th St, Tacoma",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100605",
-   "name": "Fred Meyer - James Center"
+   "lat": 47.2442399,
+   "lng": -122.5290968,
+   "name": "Fred Meyer - James Center",
+   "phone": "2535647477"
   },
   "70100608": {
    "address": "915 Nw 45Th St, Seattle",
    "chain": "FRED",
    "county": "King",
    "id": "70100608",
-   "name": "Fred Meyer - Ballard"
+   "lat": 47.6602885,
+   "lng": -122.3684231,
+   "name": "Fred Meyer - Ballard",
+   "phone": "2062974300"
   },
   "70100615": {
    "address": "6305 Bridgeport Way W, University Place",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100615",
-   "name": "Fred Meyer - University Place"
+   "lat": 47.2006877,
+   "lng": -122.5288898,
+   "name": "Fred Meyer - University Place",
+   "phone": "2534604000"
   },
   "70100658": {
    "address": "6100 E Lake Sammamish Pkwy Se, Issaquah",
    "chain": "FRED",
    "county": "King",
    "id": "70100658",
-   "name": "Fred Meyer - Issaquah"
+   "lat": 47.548743,
+   "lng": -122.0388627,
+   "name": "Fred Meyer - Issaquah",
+   "phone": "4254161100"
   },
   "70100659": {
    "address": "555 Trosper Rd Sw, Tumwater",
    "chain": "FRED",
    "county": "Thurston",
    "id": "70100659",
-   "name": "Fred Meyer - Tumwater"
+   "lat": 46.998181,
+   "lng": -122.9146539,
+   "name": "Fred Meyer - Tumwater",
+   "phone": "3607537900"
   },
   "70100665": {
    "address": "1201 Valley Ave E, Sumner",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100665",
-   "name": "Fred Meyer - Sumner"
+   "lat": 47.2044963,
+   "lng": -122.2278548,
+   "name": "Fred Meyer - Sumner",
+   "phone": "2538268400"
   },
   "70100681": {
    "address": "2801 Bickford Ave, Snohomish",
    "chain": "FRED",
    "county": "Snohomish",
    "id": "70100681",
-   "name": "Fred Meyer - Snohomish"
+   "lat": 47.9439153,
+   "lng": -122.10519550000001,
+   "name": "Fred Meyer - Snohomish",
+   "phone": "3605633700"
   },
   "70100682": {
    "address": "26520 Maple Valley Black Diamond Rd SE, Maple Valley",
    "chain": "FRED",
    "county": "King",
    "id": "70100682",
-   "name": "Fred Meyer - Maple Valley"
+   "lat": 47.363933,
+   "lng": -122.01886400000001,
+   "name": "Fred Meyer - Maple Valley",
+   "phone": "4254332300"
   },
   "70100688": {
    "address": "2902 164Th St Sw, Lynnwood",
    "chain": "FRED",
    "county": "Snohomish",
    "id": "70100688",
-   "name": "Fred Meyer - Alderwood"
+   "lat": 47.8475416,
+   "lng": -122.2729081,
+   "name": "Fred Meyer - Alderwood",
+   "phone": "4257874900"
   },
   "70100691": {
    "address": "5502 Point Fosdick Dr, Gig Harbor",
    "chain": "FRED",
    "county": "Pierce",
    "id": "70100691",
-   "name": "Fred Meyer - Gig Harbor"
+   "lat": 47.307272,
+   "lng": -122.581157,
+   "name": "Fred Meyer - Gig Harbor",
+   "phone": "2534328800"
   },
   "70500105": {
    "address": "11104 Pacific Ave S, Tacoma",
    "chain": "QFC",
    "county": "Pierce",
    "id": "70500105",
-   "name": "Quality Food Center - Parkland"
+   "lat": 47.1563941,
+   "lng": -122.4361644,
+   "name": "Quality Food Center - Parkland",
+   "phone": "2535354477"
   },
   "70500126": {
    "address": "4775 Whitman Ln SE, Lacey",
    "chain": "QFC",
    "county": "Thurston",
    "id": "70500126",
-   "name": "Quality Food Center - Lacey"
+   "lat": 46.9947927,
+   "lng": -122.8239382,
+   "name": "Quality Food Center - Lacey",
+   "phone": "3604383392"
   },
   "70500803": {
    "address": "13310 SE 240th St, Kent",
    "chain": "QFC",
    "county": "King",
    "id": "70500803",
-   "name": "Quality Food Center - Meridian"
+   "lat": 47.3874533,
+   "lng": -122.163015,
+   "name": "Quality Food Center - Meridian",
+   "phone": "2536303560"
   },
   "70500805": {
    "address": "17847 1st Ave S, Normandy Park",
    "chain": "QFC",
    "county": "King",
    "id": "70500805",
-   "name": "Quality Food Center - Manhattan"
+   "lat": 47.4418197,
+   "lng": -122.3357475,
+   "name": "Quality Food Center - Manhattan",
+   "phone": "2062439340"
   },
   "70500806": {
    "address": "8421 SE 68th St, Mercer Island",
    "chain": "QFC",
    "county": "King",
    "id": "70500806",
-   "name": "Quality Food Center - South Mercer Island"
+   "lat": 47.5410886,
+   "lng": -122.2259352,
+   "name": "Quality Food Center - South Mercer Island",
+   "phone": "2062320102"
   },
   "70500807": {
    "address": "2746 NE 45th St, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500807",
-   "name": "Quality Food Center - University Village"
+   "lat": 47.6622899,
+   "lng": -122.2964227,
+   "name": "Quality Food Center - University Village",
+   "phone": "2065235160"
   },
   "70500808": {
    "address": "10116 NE 8th St STE 1, Bellevue",
    "chain": "QFC",
    "county": "King",
    "id": "70500808",
-   "name": "Quality Food Center - Bellevue"
+   "lat": 47.618564,
+   "lng": -122.205617,
+   "name": "Quality Food Center - Bellevue",
+   "phone": "4254550870"
   },
   "70500811": {
    "address": "1600 W Dravus St, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500811",
-   "name": "Quality Food Center - Interbay"
+   "lat": 47.6495001,
+   "lng": -122.3778646,
+   "name": "Quality Food Center - Interbay",
+   "phone": "2062833600"
   },
   "70500816": {
    "address": "600 NW Richmond Beach Rd, Shoreline",
    "chain": "QFC",
    "county": "King",
    "id": "70500816",
-   "name": "Quality Food Center - Richmond Beach"
+   "lat": 47.7659314,
+   "lng": -122.3641832,
+   "name": "Quality Food Center - Richmond Beach",
+   "phone": "2065465129"
   },
   "70500819": {
    "address": "18921 Bothell Way NE, Bothell",
    "chain": "QFC",
    "county": "King",
    "id": "70500819",
-   "name": "Quality Food Center - Bothell"
+   "lat": 47.7652079,
+   "lng": -122.2116418,
+   "name": "Quality Food Center - Bothell",
+   "phone": "4254857548"
   },
   "70500820": {
    "address": "15800 Redmond Way, Redmond",
    "chain": "QFC",
    "county": "King",
    "id": "70500820",
-   "name": "Quality Food Center - Redmond"
+   "lat": 47.6758651,
+   "lng": -122.1286755,
+   "name": "Quality Food Center - Redmond",
+   "phone": "4258852311"
   },
   "70500821": {
    "address": "1540 NW Gilman Blvd, Issaquah",
    "chain": "QFC",
    "county": "King",
    "id": "70500821",
-   "name": "Quality Food Center - Issaquah"
+   "lat": 47.546589,
+   "lng": -122.060371,
+   "name": "Quality Food Center - Issaquah",
+   "phone": "4253924475"
   },
   "70500822": {
    "address": "3550 Factoria Blvd SE, Bellevue",
    "chain": "QFC",
    "county": "King",
    "id": "70500822",
-   "name": "Quality Food Center - Factoria"
+   "lat": 47.5786777,
+   "lng": -122.1671929,
+   "name": "Quality Food Center - Factoria",
+   "phone": "4256437110"
   },
   "70500824": {
    "address": "2902 228th Ave SE, Sammamish",
    "chain": "QFC",
    "county": "King",
    "id": "70500824",
-   "name": "Quality Food Center - Pine Lake"
+   "lat": 47.5833448,
+   "lng": -122.0329196,
+   "name": "Quality Food Center - Pine Lake",
+   "phone": "4253914680"
   },
   "70500825": {
    "address": "2500 SW Barton St, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500825",
-   "name": "Quality Food Center - Westwood Village"
+   "lat": 47.5220681,
+   "lng": -122.3661628,
+   "name": "Quality Food Center - Westwood Village",
+   "phone": "2069350585"
   },
   "70500826": {
    "address": "15600 NE 8th St Ste K1, Bellevue",
    "chain": "QFC",
    "county": "King",
    "id": "70500826",
-   "name": "Quality Food Center - Crossroads"
+   "lat": 47.620207,
+   "lng": -122.130879,
+   "name": "Quality Food Center - Crossroads",
+   "phone": "4258650282"
   },
   "70500827": {
    "address": "6940 Coal Creek Pkwy SE, Newcastle",
    "chain": "QFC",
    "county": "King",
    "id": "70500827",
-   "name": "Quality Food Center - Coal Creek"
+   "lat": 47.5388022,
+   "lng": -122.1647198,
+   "name": "Quality Food Center - Coal Creek",
+   "phone": "4257479599"
   },
   "70500828": {
    "address": "11224 NE 124th St, Kirkland",
    "chain": "QFC",
    "county": "King",
    "id": "70500828",
-   "name": "Quality Food Center - QFC Totem Lake"
+   "lat": 47.7124033,
+   "lng": -122.1911728,
+   "name": "Quality Food Center - QFC Totem Lake",
+   "phone": "4258218502"
   },
   "70500831": {
    "address": "4101 49th Ave NE, Tacoma",
    "chain": "QFC",
    "county": "Pierce",
    "id": "70500831",
-   "name": "Quality Food Center - Northshore"
+   "lat": 47.2938756,
+   "lng": -122.380214,
+   "name": "Quality Food Center - Northshore",
+   "phone": "2539255040"
   },
   "70500832": {
    "address": "11700 Mukilteo Speedway, Mukilteo",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500832",
-   "name": "Quality Food Center - Harbour Pointe"
+   "lat": 47.891189,
+   "lng": -122.2878855,
+   "name": "Quality Food Center - Harbour Pointe",
+   "phone": "4252906166"
   },
   "70500835": {
    "address": "7500 196th St SW Ste B, Lynnwood",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500835",
-   "name": "Quality Food Center - West Lynnwood"
+   "lat": 47.820303,
+   "lng": -122.3346375,
+   "name": "Quality Food Center - West Lynnwood",
+   "phone": "4257745109"
   },
   "70500837": {
    "address": "22131 SE 237th St, Maple Valley",
    "chain": "QFC",
    "county": "King",
    "id": "70500837",
-   "name": "Quality Food Center - Wilderness Village"
+   "lat": 47.388026,
+   "lng": -122.045004,
+   "name": "Quality Food Center - Wilderness Village",
+   "phone": "4254329961"
   },
   "70500838": {
    "address": "14130 Juanita Dr NE, Kirkland",
    "chain": "QFC",
    "county": "King",
    "id": "70500838",
-   "name": "Quality Food Center - Inglewood"
+   "lat": 47.728966,
+   "lng": -122.243138,
+   "name": "Quality Food Center - Inglewood",
+   "phone": "4258214885"
   },
   "70500839": {
    "address": "7823 SE 28th St, Mercer Island",
    "chain": "QFC",
    "county": "King",
    "id": "70500839",
-   "name": "Quality Food Center - North Mercer Island"
+   "lat": 47.5849307,
+   "lng": -122.2326383,
+   "name": "Quality Food Center - North Mercer Island",
+   "phone": "2062300745"
   },
   "70500840": {
    "address": "4570 Klahanie Dr SE, Sammamish",
    "chain": "QFC",
    "county": "King",
    "id": "70500840",
-   "name": "Quality Food Center - Klahanie"
+   "lat": 47.5656963,
+   "lng": -122.0033746,
+   "name": "Quality Food Center - Klahanie",
+   "phone": "4253922776"
   },
   "70500847": {
    "address": "1401 Broadway, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500847",
-   "name": "Quality Food Center - Harvard Market"
+   "lat": 47.6137629,
+   "lng": -122.3211541,
+   "name": "Quality Food Center - Harvard Market",
+   "phone": "2068603818"
   },
   "70500849": {
    "address": "2707 Rainier Ave S, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500849",
-   "name": "Quality Food Center - Rainier"
+   "lat": 47.579119,
+   "lng": -122.299829,
+   "name": "Quality Food Center - Rainier",
+   "phone": "2067252418"
   },
   "70500850": {
    "address": "22833 Bothell Everett Hwy, Bothell",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500850",
-   "name": "Quality Food Center - Canyon Park"
+   "lat": 47.789832,
+   "lng": -122.21610989999999,
+   "name": "Quality Food Center - Canyon Park",
+   "phone": "4254851991"
   },
   "70500851": {
    "address": "22828 100th Ave W, Edmonds",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500851",
-   "name": "Quality Food Center - Edmonds"
+   "lat": 47.7913701,
+   "lng": -122.367671,
+   "name": "Quality Food Center - Edmonds",
+   "phone": "4257750542"
   },
   "70500852": {
    "address": "4919 Evergreen Way, Everett",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500852",
-   "name": "Quality Food Center - Claremont"
+   "lat": 47.9525261,
+   "lng": -122.2120286,
+   "name": "Quality Food Center - Claremont",
+   "phone": "4252599262"
   },
   "70500853": {
    "address": "2615 Broadway, Everett",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500853",
-   "name": "Quality Food Center - Everett-Broadway"
+   "lat": 47.9828865,
+   "lng": -122.2005469,
+   "name": "Quality Food Center - Everett-Broadway",
+   "phone": "4252596061"
   },
   "70500857": {
    "address": "22803 44th Ave W, Mountlake Terrace",
    "chain": "QFC",
    "county": "Snohomish",
    "id": "70500857",
-   "name": "Quality Food Center - Mountlake Terrace"
+   "lat": 47.790644,
+   "lng": -122.2904381,
+   "name": "Quality Food Center - Mountlake Terrace",
+   "phone": "4257713962"
   },
   "70500858": {
    "address": "1531 NE 145th St, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500858",
-   "name": "Quality Food Center - North Seattle"
+   "lat": 47.7333475,
+   "lng": -122.3105715,
+   "name": "Quality Food Center - North Seattle",
+   "phone": "2063635717"
   },
   "70500859": {
    "address": "2636 Bellevue Way NE, Bellevue",
    "chain": "QFC",
    "county": "King",
    "id": "70500859",
-   "name": "Quality Food Center - Northtown Bellevue"
+   "lat": 47.6347518,
+   "lng": -122.2007629,
+   "name": "Quality Food Center - Northtown Bellevue",
+   "phone": "4258224154"
   },
   "70500860": {
    "address": "8867 161st Ave NE, Redmond",
    "chain": "QFC",
    "county": "King",
    "id": "70500860",
-   "name": "Quality Food Center - Bella Bottega"
+   "lat": 47.6808243,
+   "lng": -122.1263752,
+   "name": "Quality Food Center - Bella Bottega",
+   "phone": "4258698006"
   },
   "70500863": {
    "address": "1009 Monroe Ave, Enumclaw",
    "chain": "QFC",
    "county": "King",
    "id": "70500863",
-   "name": "Quality Food Center - Enumclaw"
+   "lat": 47.200494,
+   "lng": -121.99063100000001,
+   "name": "Quality Food Center - Enumclaw",
+   "phone": "3608255155"
   },
   "70500866": {
    "address": "11100 Roosevelt Way NE, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500866",
-   "name": "Quality Food Center - Northgate"
+   "lat": 47.7093761,
+   "lng": -122.3172319,
+   "name": "Quality Food Center - Northgate",
+   "phone": "2063614849"
   },
   "70500869": {
    "address": "4500 Wallingford Ave N, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500869",
-   "name": "Quality Food Center - Wallingford"
+   "lat": 47.6618635,
+   "lng": -122.3359107,
+   "name": "Quality Food Center - Wallingford",
+   "phone": "2066329253"
   },
   "70500871": {
    "address": "4800 NE 4th St, Renton",
    "chain": "QFC",
    "county": "King",
    "id": "70500871",
-   "name": "Quality Food Center - Renton"
+   "lat": 47.489919,
+   "lng": -122.1549546,
+   "name": "Quality Food Center - Renton",
+   "phone": "4252267086"
   },
   "70500872": {
    "address": "9999 Holman Rd NW, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500872",
-   "name": "Quality Food Center - Holman Road"
+   "lat": 47.701923,
+   "lng": -122.363693,
+   "name": "Quality Food Center - Holman Road",
+   "phone": "2067838888"
   },
   "70500874": {
    "address": "1510 145th Pl SE, Bellevue",
    "chain": "QFC",
    "county": "King",
    "id": "70500874",
-   "name": "Quality Food Center - Bellevue East"
+   "lat": 47.5968803,
+   "lng": -122.1484722,
+   "name": "Quality Food Center - Bellevue East",
+   "phone": "4256532162"
   },
   "70500878": {
    "address": "23475 NE Novelty Hill Rd, Redmond",
    "chain": "QFC",
    "county": "King",
    "id": "70500878",
-   "name": "Quality Food Center - Redmond Ridge"
+   "lat": 47.6986213,
+   "lng": -122.025925,
+   "name": "Quality Food Center - Redmond Ridge",
+   "phone": "4256360420"
   },
   "70500881": {
    "address": "500 Mercer St, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500881",
-   "name": "Quality Food Center - Uptown"
+   "lat": 47.6250038,
+   "lng": -122.346878,
+   "name": "Quality Food Center - Uptown",
+   "phone": "2063524020"
   },
   "70500883": {
    "address": "4550 42nd Ave SW, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500883",
-   "name": "Quality Food Center - West Seattle"
+   "lat": 47.561348,
+   "lng": -122.385198,
+   "name": "Quality Food Center - West Seattle",
+   "phone": "2069236390"
   },
   "70500887": {
    "address": "417 Broadway E # 2, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500887",
-   "name": "Quality Food Center - Broadway Market"
+   "lat": 47.6225757,
+   "lng": -122.32143669999999,
+   "name": "Quality Food Center - Broadway Market",
+   "phone": "2063286920"
   },
   "70500891": {
    "address": "5700 24th Ave NW, Seattle",
    "chain": "QFC",
    "county": "King",
    "id": "70500891",
-   "name": "Quality Food Center - Ballard"
+   "lat": 47.670655,
+   "lng": -122.387191,
+   "name": "Quality Food Center - Ballard",
+   "phone": "2062972150"
   },
   "70500894": {
    "address": "425 Urban Plz Ste 100, Kirkland",
    "chain": "QFC",
    "county": "King",
    "id": "70500894",
-   "name": "Quality Food Center - Kirkland Urban"
+   "lat": 47.67774,
+   "lng": -122.19894,
+   "name": "Quality Food Center - Kirkland Urban",
+   "phone": "4258272205"
   }
  },
- "stores_area": "{\"_comment\": \"Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.\", \"_known_comment\": \"Kroger product codes found on kroger.com / fredmeyer.com / qfc.com product pages (the 13 digits at the end of the web address). Same code at every Kroger store.\", \"_lookup_comment\": \"Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.\", \"chains\": [\"FRED MEYER\", \"FRED\", \"QFC\"], \"counties\": [\"KING\", \"PIERCE\", \"SNOHOMISH\", \"THURSTON\", \"SKAGIT\"], \"known_codes\": {\"0008024400203\": \"Blanton's Original\", \"0008024400207\": \"Blanton's Original\", \"0008024400209\": \"Blanton's Original\", \"0008024400773\": \"Elmer T. Lee\", \"0008800400549\": \"E.H. Taylor Small Batch\", \"0008800400551\": \"E.H. Taylor Single Barrel\", \"0008800401858\": \"Stagg Jr. (Stagg)\", \"0008800402134\": \"Eagle Rare 10\", \"0008800402136\": \"Eagle Rare 10\", \"0008800402564\": \"Weller Antique 107\", \"0008800402574\": \"Weller Special Reserve\", \"0008800402774\": \"Weller 12 Year\", \"0008800403149\": \"Weller Full Proof\", \"0009674900265\": \"Larceny Barrel Proof\", \"0009674947221\": \"Elijah Craig Barrel Proof\"}, \"lookup_zips\": [\"40202\", \"40507\", \"45202\", \"43215\", \"46204\", \"48226\", \"60607\", \"90012\", \"92101\", \"85004\", \"85701\", \"89101\"], \"radius_miles\": 12, \"search_zips\": [\"98101\", \"98125\", \"98004\", \"98052\", \"98027\", \"98032\", \"98003\", \"98002\", \"98070\", \"98201\", \"98036\", \"98270\", \"98272\", \"98290\", \"98012\", \"98402\", \"98444\", \"98371\", \"98335\", \"98390\", \"98391\", \"98338\", \"98501\", \"98503\", \"98512\", \"98597\", \"98273\", \"98233\", \"98221\", \"98284\"]}",
- "stores_at": 1796315764.3841355,
- "sweep_pos": 69
+ "stores_area": "{\"_comment\": \"Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.\", \"_known_comment\": \"Kroger product codes found on kroger.com / fredmeyer.com / qfc.com product pages (the 13 digits at the end of the web address). Same code at every Kroger store.\", \"_lookup_comment\": \"Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.\", \"chains\": [\"FRED MEYER\", \"FRED\", \"QFC\"], \"counties\": [\"KING\", \"PIERCE\", \"SNOHOMISH\", \"THURSTON\", \"SKAGIT\"], \"known_codes\": {\"0008024400203\": \"Blanton's Original\", \"0008024400207\": \"Blanton's Original\", \"0008024400209\": \"Blanton's Original\", \"0008024400773\": \"Elmer T. Lee\", \"0008800400549\": \"E.H. Taylor Small Batch\", \"0008800400551\": \"E.H. Taylor Single Barrel\", \"0008800401858\": \"Stagg Jr. (Stagg)\", \"0008800402134\": \"Eagle Rare 10\", \"0008800402136\": \"Eagle Rare 10\", \"0008800402564\": \"Weller Antique 107\", \"0008800402574\": \"Weller Special Reserve\", \"0008800402774\": \"Weller 12 Year\", \"0008800403149\": \"Weller Full Proof\", \"0009674900265\": \"Larceny Barrel Proof\", \"0009674947221\": \"Elijah Craig Barrel Proof\"}, \"lookup_zips\": [\"40202\", \"40507\", \"45202\", \"43215\", \"46204\", \"48226\", \"60607\", \"90012\", \"92101\", \"85004\", \"85701\", \"89101\"], \"radius_miles\": 12, \"search_zips\": [\"98101\", \"98125\", \"98004\", \"98052\", \"98027\", \"98032\", \"98003\", \"98002\", \"98070\", \"98201\", \"98036\", \"98270\", \"98272\", \"98290\", \"98012\", \"98402\", \"98444\", \"98371\", \"98335\", \"98390\", \"98391\", \"98338\", \"98501\", \"98503\", \"98512\", \"98597\", \"98273\", \"98233\", \"98221\", \"98284\"]}|v2",
+ "stores_at": 1796319900.9050536,
+ "sweep_pos": 83,
+ "trivia": {
+  "counted": {},
+  "players": {},
+  "since": 0
+ }
 }

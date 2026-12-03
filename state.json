@@ -2,7 +2,8 @@
  "alerted": {},
  "history": [],
  "last_hits": [],
- "last_run": "2026-12-03T03:38:21+00:00",
+ "last_run": "2026-12-03T05:25:44+00:00",
+ "national_at": 1796275544.7443724,
  "netlify_site_id": "20be7251-2f79-462a-98c0-3296a315ddad",
  "netlify_url": "https://bourbon-drops-f662b9.netlify.app",
  "products": {},
@@ -27,6 +28,13 @@
    "county": "King",
    "id": "70100023",
    "name": "Fred Meyer - Bellevue"
+  },
+  "70100024": {
+   "address": "920 S Burlington Blvd, Burlington",
+   "chain": "FRED",
+   "county": "Skagit",
+   "id": "70100024",
+   "name": "Fred Meyer - Burlington"
   },
   "70100028": {
    "address": "14300 1St Ave S, Burien",
@@ -83,6 +91,13 @@
    "county": "Snohomish",
    "id": "70100180",
    "name": "Fred Meyer - Lynnwood"
+  },
+  "70100186": {
+   "address": "700 Sleater Kinney Rd Se, Lacey",
+   "chain": "FRED",
+   "county": "Thurston",
+   "id": "70100186",
+   "name": "Fred Meyer - Lacey"
   },
   "70100209": {
    "address": "9925 State Ave, Marysville",
@@ -189,6 +204,13 @@
    "id": "70100658",
    "name": "Fred Meyer - Issaquah"
   },
+  "70100659": {
+   "address": "555 Trosper Rd Sw, Tumwater",
+   "chain": "FRED",
+   "county": "Thurston",
+   "id": "70100659",
+   "name": "Fred Meyer - Tumwater"
+  },
   "70100665": {
    "address": "1201 Valley Ave E, Sumner",
    "chain": "FRED",
@@ -230,6 +252,13 @@
    "county": "Pierce",
    "id": "70500105",
    "name": "Quality Food Center - Parkland"
+  },
+  "70500126": {
+   "address": "4775 Whitman Ln SE, Lacey",
+   "chain": "QFC",
+   "county": "Thurston",
+   "id": "70500126",
+   "name": "Quality Food Center - Lacey"
   },
   "70500803": {
    "address": "13310 SE 240th St, Kent",
@@ -547,6 +576,7 @@
    "name": "Quality Food Center - Kirkland Urban"
   }
  },
- "stores_at": 1796252344.993493,
- "sweep_pos": 52
+ "stores_area": "{\"_comment\": \"Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.\", \"chains\": [\"FRED MEYER\", \"FRED\", \"QFC\"], \"counties\": [\"KING\", \"PIERCE\", \"SNOHOMISH\", \"THURSTON\", \"SKAGIT\"], \"radius_miles\": 12, \"search_zips\": [\"98101\", \"98125\", \"98004\", \"98052\", \"98027\", \"98032\", \"98003\", \"98002\", \"98070\", \"98201\", \"98036\", \"98270\", \"98272\", \"98290\", \"98012\", \"98402\", \"98444\", \"98371\", \"98335\", \"98390\", \"98391\", \"98338\", \"98501\", \"98503\", \"98512\", \"98597\", \"98273\", \"98233\", \"98221\", \"98284\"]}",
+ "stores_at": 1796275523.8586512,
+ "sweep_pos": 66
 }

@@ -164,11 +164,18 @@ function shortWhen(iso) {
   return d.toLocaleDateString([], {month: "short", day: "numeric"}) + "<br>" +
          d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
 }
+// live data is read from GitHub (updated every hourly check); the copy deployed with the page is the fallback
+const DATA_URL = "https://raw.githubusercontent.com/jemizrahi/bourbon-alert/main/data.json";
+async function getData() {
+  for (const u of [DATA_URL + "?t=" + Date.now(), "data.json?t=" + Date.now()]) {
+    try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  throw new Error("no data");
+}
 async function load() {
   const st = document.getElementById("status");
   try {
-    const r = await fetch("data.json?t=" + Date.now(), {cache: "no-store"});
-    const d = await r.json();
+    const d = await getData();
     const staleHrs = (Date.now() - new Date(d.last_run)) / 3.6e6;
     st.innerHTML = "Last checked " + ago(d.last_run) + (staleHrs > 3 ? ' <span class="stale">(checker may be stalled)</span>' : "");
 
@@ -326,7 +333,7 @@ async function answer(i) {
 }
 async function loadTrivia() {
   try {
-    if (!DATA) DATA = await (await fetch("data.json?t=" + Date.now(), {cache: "no-store"})).json();
+    if (!DATA) DATA = await getData();
     if (!TRIVIA) TRIVIA = await (await fetch("trivia.json")).json();
   } catch (e) { return; }
   const name = LS.get("trivia_name");

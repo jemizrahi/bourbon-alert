@@ -2,7 +2,9 @@
  "alerted": {},
  "history": [],
  "last_hits": [],
- "last_run": "2026-12-02T23:11:46+00:00",
+ "last_run": "2026-12-03T00:03:39+00:00",
+ "netlify_site_id": "20be7251-2f79-462a-98c0-3296a315ddad",
+ "netlify_url": "https://bourbon-drops-f662b9.netlify.app",
  "products": {},
  "stores": {
   "70100013": {
@@ -545,5 +547,6 @@
    "name": "Quality Food Center - Kirkland Urban"
   }
  },
- "stores_at": 1796252344.993493
+ "stores_at": 1796252344.993493,
+ "sweep_pos": 13
 }

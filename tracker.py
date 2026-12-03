@@ -320,6 +320,51 @@ def make_icon(path, size):
         f.write(png)
 
 
+def tally_trivia(state, cfg):
+    """Add up daily trivia answers posted to the ntfy trivia channel into all-time scores."""
+    topic = (cfg.get("trivia") or {}).get("topic")
+    if not topic:
+        return
+    tv = state.setdefault("trivia", {"players": {}, "counted": {}, "since": 0})
+    since = max(int(tv.get("since", 0)), int(now()) - 12 * 3600)   # ntfy keeps messages ~12 hours
+    try:
+        req = urllib.request.Request(f"https://ntfy.sh/{topic}/json?poll=1&since={since}")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            lines = r.read().decode("utf-8").splitlines()
+    except Exception as e:
+        log(f"  trivia tally failed: {e}")
+        return
+    added = 0
+    for line in lines:
+        try:
+            ev = json.loads(line)
+            if ev.get("event") != "message":
+                continue
+            msg = json.loads(ev.get("message", "{}"))
+            name = " ".join(str(msg.get("name", "")).split())[:24]
+            day = str(msg.get("day", ""))[:10]
+            if not name or len(day) != 10:
+                continue
+            key = f"{name.lower()}|{day}"
+            tv["since"] = max(tv.get("since", 0), int(ev.get("time", 0)))
+            if key in tv["counted"]:
+                continue   # one answer per player per day
+            correct = bool(msg.get("correct"))
+            tv["counted"][key] = correct
+            pl = tv["players"].setdefault(name.lower(), {"name": name, "tramways": 0, "played": 0})
+            pl["name"] = name
+            pl["played"] += 1
+            pl["tramways"] += 1 if correct else 0
+            added += 1
+        except Exception:
+            continue
+    # keep only recent per-day keys (older days can no longer arrive)
+    keep = (datetime.now(timezone.utc) - timedelta(days=3)).date().isoformat()
+    tv["counted"] = {k: v for k, v in tv["counted"].items() if k.split("|")[1] >= keep}
+    if added:
+        log(f"  trivia: counted {added} new answer(s)")
+
+
 def build_site(state, cfg, bottles):
     """Copy web/ to site/, draw the icons, and write data.json for the phone web app."""
     import shutil
@@ -335,6 +380,11 @@ def build_site(state, cfg, bottles):
         "bottles": [b["name"] for b in bottles],
         "counties": [c.title() for c in cfg.get("kroger", {}).get("counties", [])],
         "home": (cfg.get("home") or {}).get("label", ""),
+        "trivia": {"topic": (cfg.get("trivia") or {}).get("topic", ""),
+                   "start": (cfg.get("trivia") or {}).get("start", "2026-12-03"),
+                   "players": sorted((state.get("trivia") or {}).get("players", {}).values(),
+                                     key=lambda p: (-p["tramways"], p["name"].lower())),
+                   "counted": sorted((state.get("trivia") or {}).get("counted", {}).keys())},
         "stores": {"fred_meyer": sum(s["chain"] == "FRED" for s in stores),
                    "qfc": sum(s["chain"] == "QFC" for s in stores),
                    "albertsons_family": len([s for s in cfg.get("albertsons_family", {}).get("stores", []) if s.get("id")])
@@ -552,6 +602,7 @@ def main():
                         if datetime.fromisoformat(f["last_seen"]).timestamp() > cutoff][-200:]
     # forget items that sold out, so the next restock alerts right away
     state["alerted"] = {k: v for k, v in seen.items() if k in current}
+    tally_trivia(state, cfg)
     state["last_run"] = stamp
     state["last_hits"] = hits
 

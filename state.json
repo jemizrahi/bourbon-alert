@@ -3,7 +3,7 @@
  "codes_at": 1796275734.9816954,
  "history": [],
  "last_hits": [],
- "last_run": "2026-12-03T05:28:54+00:00",
+ "last_run": "2026-12-03T08:30:16+00:00",
  "lookup_at": 1796275705.0243979,
  "lookup_stores": [
   "02400753",
@@ -606,5 +606,5 @@
  },
  "stores_area": "{\"_comment\": \"Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.\", \"_lookup_comment\": \"Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.\", \"chains\": [\"FRED MEYER\", \"FRED\", \"QFC\"], \"counties\": [\"KING\", \"PIERCE\", \"SNOHOMISH\", \"THURSTON\", \"SKAGIT\"], \"lookup_zips\": [\"40202\", \"40507\", \"45202\", \"43215\", \"46204\", \"48226\", \"60607\", \"90012\", \"92101\", \"85004\", \"85701\", \"89101\"], \"radius_miles\": 12, \"search_zips\": [\"98101\", \"98125\", \"98004\", \"98052\", \"98027\", \"98032\", \"98003\", \"98002\", \"98070\", \"98201\", \"98036\", \"98270\", \"98272\", \"98290\", \"98012\", \"98402\", \"98444\", \"98371\", \"98335\", \"98390\", \"98391\", \"98338\", \"98501\", \"98503\", \"98512\", \"98597\", \"98273\", \"98233\", \"98221\", \"98284\"]}",
  "stores_at": 1796275684.4343626,
- "sweep_pos": 80
+ "sweep_pos": 94
 }

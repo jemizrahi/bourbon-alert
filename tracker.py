@@ -394,12 +394,22 @@ def main():
     state["sweep_pos"] = pos + per_run
     log(f"Searching {len(sweep)} stores for new arrivals (full sweep every {SWEEP_RUNS} runs)...")
     found = kr.discover_products(bottles, sweep)
-    # Product IDs (UPCs) are the same at every store, so once a bottle is known from Kroger's
-    # national catalog it gets checked at every local store, every run.
-    if now() - state.get("national_at", 0) > NATIONAL_HOURS * 3600:
-        log("Searching Kroger's national catalog for your bottles...")
-        found.update(kr.discover_products(bottles, [None]))
-        state["national_at"] = now()
+    # Product IDs (UPCs) are the same at every store, so once a bottle is learned from a Kroger
+    # store anywhere in the country, it gets checked at every local store, every run.
+    # (Kroger's store-less national search leaves out alcohol, so we use real stores elsewhere.)
+    if now() - state.get("codes_at", 0) > NATIONAL_HOURS * 3600:
+        if not state.get("lookup_stores") or now() - state.get("lookup_at", 0) > RELOCATE_HOURS * 3600:
+            lookup = []
+            for z in cfg["kroger"].get("lookup_zips", []):
+                try:
+                    res = kr.get("/locations", {"filter.zipCode.near": z, "filter.limit": 2})
+                    lookup += [loc["locationId"] for loc in res.get("data", [])]
+                except urllib.error.HTTPError as e:
+                    log(f"  store lookup near {z} failed: {e.code}")
+            state["lookup_stores"], state["lookup_at"] = lookup, now()
+        log(f"Learning product codes at {len(state['lookup_stores'])} Kroger stores in other states...")
+        found.update(kr.discover_products(bottles, state["lookup_stores"]))
+        state["codes_at"] = now()
     new = [pid for pid in found if pid not in state.get("products", {})]
     if new:
         log(f"  {len(new)} new listing(s) added to the hourly check.")

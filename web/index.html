@@ -67,7 +67,7 @@
   <button class="refresh" onclick="load()">Refresh</button>
 </header>
 
-<h2>In stock now <span class="count" id="n">0</span></h2>
+<h2>New drops <span class="count" id="n">0</span></h2>
 <div id="hits"></div>
 
 <h2>Recent finds</h2>
@@ -110,7 +110,7 @@ async function load() {
         <div class="bottle">${esc(h.bottle)}</div>
         <div class="store">${esc(h.store)}</div>
         <div class="row">
-          ${h.level ? `<span class="pill ${h.level === "LOW" ? "low" : "high"}">${h.level === "LOW" ? "Low stock" : "In stock"}</span>` : `<span class="pill high">In stock</span>`}
+          ${h.kind === "new" ? `<span class="pill low">Newly listed · call ahead</span>` : h.level ? `<span class="pill ${h.level === "LOW" ? "low" : "high"}">${h.level === "LOW" ? "Low stock · orderable" : "Orderable now"}</span>` : `<span class="pill high">Orderable now</span>`}
           ${h.chain ? `<span class="pill">${esc(h.chain)}</span>` : ""}
           <span class="price">${money(h.price)}</span>
         </div>

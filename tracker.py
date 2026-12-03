@@ -108,8 +108,11 @@ class Kroger:
                     continue
                 if county and county not in counties:
                     continue
+                geo = loc.get("geolocation") or {}
                 stores[loc["locationId"]] = {
                     "id": loc["locationId"],
+                    "phone": loc.get("phone", ""),
+                    "lat": geo.get("latitude"), "lng": geo.get("longitude"),
                     "chain": "QFC" if chain.startswith("QFC") else "FRED",
                     "name": loc.get("name", chain.title()),
                     "address": f'{addr.get("addressLine1", "")}, {addr.get("city", "")}',
@@ -173,6 +176,17 @@ class Kroger:
 
 
 SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts
+
+
+def miles_from_home(store, cfg):
+    """Straight-line miles from the home ZIP in config to a store (None if unknown)."""
+    import math
+    home = cfg.get("home") or {}
+    if store.get("lat") is None or home.get("lat") is None:
+        return None
+    la1, lo1, la2, lo2 = map(math.radians, (home["lat"], home["lng"], store["lat"], store["lng"]))
+    a = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return round(3958.8 * 2 * math.asin(math.sqrt(a)), 1)
 
 
 def match_bottle(description, bottles):
@@ -312,8 +326,6 @@ def build_site(state, cfg, bottles):
     src, out = os.path.join(HERE, "web"), os.path.join(HERE, "site")
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(src, out)
-    for s in (180, 192, 512):
-        make_icon(os.path.join(out, f"icon-{s}.png"), s)
     stores = state.get("stores", {}).values()
     data = {
         "title": cfg.get("web_app", {}).get("title", "Bourbon Drop Alert"),
@@ -322,6 +334,7 @@ def build_site(state, cfg, bottles):
         "history": state.get("history", []),
         "bottles": [b["name"] for b in bottles],
         "counties": [c.title() for c in cfg.get("kroger", {}).get("counties", [])],
+        "home": (cfg.get("home") or {}).get("label", ""),
         "stores": {"fred_meyer": sum(s["chain"] == "FRED" for s in stores),
                    "qfc": sum(s["chain"] == "QFC" for s in stores),
                    "albertsons_family": len([s for s in cfg.get("albertsons_family", {}).get("stores", []) if s.get("id")])
@@ -370,7 +383,7 @@ def main():
     bottles = cfg["bottles"]
 
     # 1. Stores (refreshed weekly)
-    area = json.dumps(cfg["kroger"], sort_keys=True)   # re-find stores right away if the area changes
+    area = json.dumps(cfg["kroger"], sort_keys=True) + "|v2"   # re-find stores right away if the area changes
     if ("--list-stores" in args or now() - state.get("stores_at", 0) > RELOCATE_HOURS * 3600
             or not state.get("stores") or state.get("stores_area") != area):
         state["stores_area"] = area
@@ -475,6 +488,7 @@ def main():
                     hits.append({"key": key, "bottle": products[pid]["bottle"],
                                  "description": desc, "price": price, "level": level,
                                  "kind": "orderable" if orderable else "new",
+                                 "phone": s.get("phone", ""), "miles": miles_from_home(s, cfg),
                                  "store": f'{s["name"]} ({s["address"]})',
                                  "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
                                  "url": site + uri.split("?")[0] if uri else site})
@@ -484,6 +498,8 @@ def main():
         state["listed"] = listed
         if prev_listed is None:
             log(f"  Baseline set: {len(listed)} current store listings will not alert.")
+
+    hits.sort(key=lambda h: (h.get("miles") is None, h.get("miles") or 0))
 
     # 4. Safeway / Albertsons / Haggen (experimental)
     if cfg.get("albertsons_family", {}).get("enabled"):
@@ -525,6 +541,7 @@ def main():
         else:
             history.append({"key": h["key"], "bottle": h["bottle"], "store": h["store"],
                             "chain": h.get("chain", ""), "price": h.get("price"), "url": h["url"],
+                            "phone": h.get("phone", ""), "miles": h.get("miles"), "kind": h.get("kind", ""),
                             "first_seen": stamp, "last_seen": stamp, "open": True})
     for f in history:  # mark sold-out finds as closed
         if f.get("open") and f["key"] not in current:

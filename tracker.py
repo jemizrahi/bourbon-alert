@@ -320,12 +320,22 @@ def make_icon(path, size):
         f.write(png)
 
 
+def pacific_today():
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+
 def tally_trivia(state, cfg):
-    """Add up daily trivia answers posted to the ntfy trivia channel into all-time scores."""
+    """Add up daily trivia answers (and shot-paid marks) posted to the ntfy trivia channel."""
     topic = (cfg.get("trivia") or {}).get("topic")
     if not topic:
         return
     tv = state.setdefault("trivia", {"players": {}, "counted": {}, "since": 0})
+    if "months" not in tv:
+        # monthly scores started in December 2026, when every answer so far was given
+        tv["months"] = {"2026-12": {k: {"name": p["name"], "t": p["tramways"], "played": p["played"]}
+                                    for k, p in tv.get("players", {}).items()}}
+    tv.setdefault("paid", {})
     since = max(int(tv.get("since", 0)), int(now()) - 12 * 3600)   # ntfy keeps messages ~12 hours
     try:
         req = urllib.request.Request(f"https://ntfy.sh/{topic}/json?poll=1&since={since}")
@@ -341,12 +351,18 @@ def tally_trivia(state, cfg):
             if ev.get("event") != "message":
                 continue
             msg = json.loads(ev.get("message", "{}"))
+            tv["since"] = max(tv.get("since", 0), int(ev.get("time", 0)))
+            if msg.get("type") in ("paid", "unpaid"):
+                month = str(msg.get("month", ""))[:7]
+                debtor = " ".join(str(msg.get("debtor", "")).split())[:24].lower()
+                if len(month) == 7 and debtor:
+                    tv["paid"][f"{month}|{debtor}"] = msg["type"] == "paid"
+                continue
             name = " ".join(str(msg.get("name", "")).split())[:24]
             day = str(msg.get("day", ""))[:10]
             if not name or len(day) != 10:
                 continue
             key = f"{name.lower()}|{day}"
-            tv["since"] = max(tv.get("since", 0), int(ev.get("time", 0)))
             if key in tv["counted"]:
                 continue   # one answer per player per day
             correct = bool(msg.get("correct"))
@@ -355,6 +371,10 @@ def tally_trivia(state, cfg):
             pl["name"] = name
             pl["played"] += 1
             pl["tramways"] += 1 if correct else 0
+            mo = tv["months"].setdefault(day[:7], {}).setdefault(name.lower(), {"name": name, "t": 0, "played": 0})
+            mo["name"] = name
+            mo["played"] += 1
+            mo["t"] += 1 if correct else 0
             added += 1
         except Exception:
             continue
@@ -363,6 +383,24 @@ def tally_trivia(state, cfg):
     tv["counted"] = {k: v for k, v in tv["counted"].items() if k.split("|")[1] >= keep}
     if added:
         log(f"  trivia: counted {added} new answer(s)")
+
+
+def trivia_debts(tv):
+    """After each month ends, its Aerial Tramway leader is owed a shot by everyone else who played. Ties: no shots."""
+    current = pacific_today()[:7]
+    debts = []
+    for month, scores in sorted((tv.get("months") or {}).items()):
+        if month >= current or len(scores) < 2:
+            continue
+        top = max(p["t"] for p in scores.values())
+        leaders = [k for k, p in scores.items() if p["t"] == top]
+        if top == 0 or len(leaders) != 1:
+            continue
+        for k, p in scores.items():
+            if k != leaders[0]:
+                debts.append({"month": month, "winner": scores[leaders[0]]["name"], "debtor": p["name"],
+                              "paid": bool((tv.get("paid") or {}).get(f"{month}|{k}"))})
+    return debts
 
 
 def build_site(state, cfg, bottles):
@@ -385,7 +423,9 @@ def build_site(state, cfg, bottles):
                    "start": (cfg.get("trivia") or {}).get("start", "2026-12-03"),
                    "players": sorted((state.get("trivia") or {}).get("players", {}).values(),
                                      key=lambda p: (-p["tramways"], p["name"].lower())),
-                   "counted": sorted((state.get("trivia") or {}).get("counted", {}).keys())},
+                   "counted": sorted((state.get("trivia") or {}).get("counted", {}).keys()),
+                   "months": (state.get("trivia") or {}).get("months", {}),
+                   "debts": trivia_debts(state.get("trivia") or {})},
         "stores": {"fred_meyer": sum(s["chain"] == "FRED" for s in stores),
                    "qfc": sum(s["chain"] == "QFC" for s in stores),
                    "albertsons_family": len([s for s in cfg.get("albertsons_family", {}).get("stores", []) if s.get("id")])

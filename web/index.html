@@ -141,9 +141,14 @@
     </div>
     <div id="tv-result" class="card tv-result" hidden></div>
   </div>
-  <h2>Aerial Tramway standings 🚡</h2>
+  <h2 id="tv-month-title">This month's shot race 🥃</h2>
   <div id="tv-board" class="hist"></div>
-  <div class="stores">One question a day for everyone. A right answer earns one Aerial Tramway 🚡. Today's answers show up right away; all-time totals update with the next hourly check.</div>
+  <div class="stores" id="tv-race-note"></div>
+  <h2>Shots owed 🥃</h2>
+  <div id="tv-debts" class="hist"></div>
+  <h2>All-time 🚡</h2>
+  <div id="tv-alltime" class="hist"></div>
+  <div class="stores">One question a day for everyone. A right answer earns one Aerial Tramway 🚡. Today's answers show up right away; totals update with the next hourly check.</div>
 </div>
 
 
@@ -268,24 +273,38 @@ function saveName() {
   LS.set("trivia_name", v); loadTrivia();
 }
 function changeName() { document.getElementById("tv-name-input").value = LS.get("trivia_name") || ""; LS.set("trivia_name", ""); loadTrivia(); }
-async function liveAnswers(topic) {
+// today's answers and recent "shot paid" marks from the shared feed (the tracker files them for good every hour)
+async function liveFeed(topic) {
+  const answers = {}, paid = {};
   try {
     const r = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
-    const out = {};
     for (const line of (await r.text()).split("\n")) {
       if (!line.trim()) continue;
       const ev = JSON.parse(line); if (ev.event !== "message") continue;
       let m; try { m = JSON.parse(ev.message); } catch (e) { continue; }
+      if (m.type === "paid" || m.type === "unpaid") {
+        if (m.month && m.debtor) paid[m.month + "|" + String(m.debtor).trim().toLowerCase()] = m.type === "paid";
+        continue;
+      }
       if (!m.name || m.day !== today()) continue;
       const k = m.name.trim().toLowerCase() + "|" + m.day;
-      if (!(k in out)) out[k] = {name: m.name.trim(), correct: !!m.correct};
+      if (!(k in answers)) answers[k] = {name: m.name.trim(), correct: !!m.correct};
     }
-    return out;
-  } catch (e) { return {}; }
+  } catch (e) {}
+  return {answers, paid};
+}
+const monthName = m => new Date(m + "-15T12:00:00").toLocaleDateString("en-US", {month: "long"});
+let DEBTS = [];
+function boardRows(players, withToday) {
+  const rows = Object.values(players).sort((a, b) => b.t - a.t || a.name.localeCompare(b.name));
+  return rows.length ? rows.map(p => `
+    <div class="board-row"><span><b>${esc(p.name)}</b> ${withToday ? `<span class="miles">${p.today === true ? "✅ right today" : p.today === false ? "❌ missed today" : "not played today"}</span>` : ""}</span>
+    <span><b>${p.t}</b> 🚡</span></div>`).join("")
+    : `<div class="board-row"><span>No players yet. Be the first!</span></div>`;
 }
 async function renderBoard() {
   const topic = DATA.trivia.topic, counted = new Set(DATA.trivia.counted || []);
-  const live = await liveAnswers(topic);
+  const feed = await liveFeed(topic), live = feed.answers;
   // always include this phone's own answer for today, even if the shared feed is slow or unreachable
   const me = LS.get("trivia_name"), mine = LS.get("trivia_done_" + today());
   if (me && mine != null && TRIVIA) {
@@ -297,19 +316,48 @@ async function renderBoard() {
       fetch(`https://ntfy.sh/${topic}`, {method: "POST", body: JSON.stringify({name: me, day: today(), qi, correct})}).catch(() => {});
     }
   }
-  const players = {};
-  for (const p of DATA.trivia.players || []) players[p.name.toLowerCase()] = {name: p.name, t: p.tramways, today: null};
+  const month = today().slice(0, 7);
+  const monthly = {}, allTime = {};
+  for (const p of DATA.trivia.players || []) allTime[p.name.toLowerCase()] = {name: p.name, t: p.tramways};
+  const ms = (DATA.trivia.months || {})[month] || {};
+  for (const [id, p] of Object.entries(ms)) monthly[id] = {name: p.name, t: p.t, today: null};
   for (const [k, a] of Object.entries(live)) {
     const id = a.name.toLowerCase();
-    players[id] ||= {name: a.name, t: 0, today: null};
-    players[id].today = a.correct;
-    if (!counted.has(k) && a.correct) players[id].t += 1;
+    monthly[id] ||= {name: a.name, t: 0, today: null};
+    allTime[id] ||= {name: a.name, t: 0};
+    monthly[id].today = a.correct;
+    if (!counted.has(k) && a.correct) { monthly[id].t += 1; allTime[id].t += 1; }
   }
-  const rows = Object.values(players).sort((a, b) => b.t - a.t || a.name.localeCompare(b.name));
-  document.getElementById("tv-board").innerHTML = rows.length ? rows.map(p => `
-    <div class="board-row"><span><b>${esc(p.name)}</b> <span class="miles">${p.today === true ? "✅ right today" : p.today === false ? "❌ missed today" : "not played today"}</span></span>
-    <span><b>${p.t}</b> 🚡</span></div>`).join("")
-    : `<div class="board-row"><span>No players yet. Be the first!</span></div>`;
+  document.getElementById("tv-month-title").textContent = `${monthName(month)} shot race 🥃`;
+  document.getElementById("tv-board").innerHTML = boardRows(monthly, true);
+  document.getElementById("tv-alltime").innerHTML = boardRows(allTime, false);
+  const ranked = Object.values(monthly).sort((a, b) => b.t - a.t);
+  const top = ranked.length ? ranked[0].t : 0, leaders = ranked.filter(p => p.t === top);
+  const [y, mo] = month.split("-").map(Number), daysLeft = new Date(y, mo, 0).getDate() - +today().slice(8, 10);
+  document.getElementById("tv-race-note").innerHTML =
+    (top === 0 ? "Nobody's on the board yet this month. " : leaders.length === 1 ? `<b>${esc(leaders[0].name)}</b> leads with ${top} 🚡. ` : `Tied at the top: ${leaders.map(p => `<b>${esc(p.name)}</b>`).join(" & ")} with ${top} 🚡. `) +
+    `When ${monthName(month)} ends${daysLeft > 0 ? ` (${daysLeft} day${daysLeft === 1 ? "" : "s"} left)` : " (tonight)"}, whoever has the most is owed a shot at a bar by everyone else who played this month. A tie at the top means no shots.`;
+  DEBTS = (DATA.trivia.debts || []).map(d => {
+    const k = d.month + "|" + d.debtor.toLowerCase();
+    let paid = d.paid;
+    if (k in feed.paid) paid = feed.paid[k];
+    const mineMark = LS.get("paid_" + k);
+    if (mineMark != null) paid = mineMark === "1";
+    return {...d, paid};
+  }).sort((a, b) => a.paid - b.paid || b.month.localeCompare(a.month));
+  document.getElementById("tv-debts").innerHTML = DEBTS.length ? DEBTS.map((d, i) => `
+    <div class="board-row"><span>${d.paid ? "✅" : "🥃"} <b>${esc(d.debtor)}</b> owes <b>${esc(d.winner)}</b> a shot <span class="miles">· ${monthName(d.month)}</span></span>
+    <span>${d.paid ? `<a href="#" class="miles" style="white-space:nowrap" onclick="markPaid(${i}, false);return false">Paid · undo</a>`
+                   : `<button class="sbtn" onclick="markPaid(${i}, true)">Mark paid</button>`}</span></div>`).join("")
+    : `<div class="board-row"><span>Nobody owes anybody yet. The first shot is settled when ${monthName(month)} ends.</span></div>`;
+}
+function markPaid(i, paid) {
+  const d = DEBTS[i]; if (!d) return;
+  const k = d.month + "|" + d.debtor.toLowerCase();
+  LS.set("paid_" + k, paid ? "1" : "0");
+  fetch(`https://ntfy.sh/${DATA.trivia.topic}`, {method: "POST",
+    body: JSON.stringify({type: paid ? "paid" : "unpaid", month: d.month, debtor: d.debtor, by: LS.get("trivia_name") || ""})}).catch(() => {});
+  renderBoard();
 }
 function showResult(correct, qi) {
   const q = TRIVIA[qi];

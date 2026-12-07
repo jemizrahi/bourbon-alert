@@ -169,7 +169,7 @@
    "first_seen": "2026-12-07T13:08:07+00:00",
    "key": "0008024400773@70500859",
    "kind": "new",
-   "last_seen": "2026-12-07T16:07:41+00:00",
+   "last_seen": "2026-12-07T17:07:36+00:00",
    "miles": 7.1,
    "open": true,
    "phone": "4258224154",
@@ -194,7 +194,7 @@
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
   }
  ],
- "last_run": "2026-12-07T16:07:41+00:00",
+ "last_run": "2026-12-07T17:07:36+00:00",
  "maybes": [
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -287,16 +287,6 @@
    "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2062974300",
-   "price": 81.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 1.5,
@@ -305,6 +295,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2062974300",
+   "price": 81.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Stagg Jr. (Stagg)",
@@ -487,16 +487,6 @@
    "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 2.8,
-   "phone": "2063614849",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 2.8,
@@ -505,6 +495,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 62.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -1047,16 +1047,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4258852311",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 10.0,
@@ -1065,6 +1055,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -1097,16 +1097,6 @@
    "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 10.1,
-   "phone": "4258698006",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 10.1,
@@ -1115,6 +1105,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -1917,16 +1917,6 @@
    "url": "https://www.fredmeyer.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 27.6,
-   "phone": "2534328800",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "Fred Meyer",
    "miles": 27.6,
@@ -1935,6 +1925,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
    "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 27.6,
+   "phone": "2534328800",
+   "price": 49.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "E.H. Taylor Small Batch",

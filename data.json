@@ -169,7 +169,7 @@
    "first_seen": "2026-12-07T13:08:07+00:00",
    "key": "0008024400773@70500859",
    "kind": "new",
-   "last_seen": "2026-12-07T20:03:45+00:00",
+   "last_seen": "2026-12-07T20:07:43+00:00",
    "miles": 7.1,
    "open": true,
    "phone": "4258224154",
@@ -194,7 +194,7 @@
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
   }
  ],
- "last_run": "2026-12-07T20:03:45+00:00",
+ "last_run": "2026-12-07T20:07:43+00:00",
  "maybes": [
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -227,16 +227,6 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "Weller 12 Year",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2067849600",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "Fred Meyer",
    "miles": 1.5,
@@ -245,6 +235,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller Full Proof",
@@ -417,16 +417,6 @@
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 2.3,
@@ -435,6 +425,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 62.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -487,16 +487,6 @@
    "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 2.8,
-   "phone": "2063614849",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 2.8,
@@ -505,6 +495,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -777,16 +777,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 7.1,
-   "phone": "4258224154",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 7.1,
@@ -795,6 +785,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 7.1,
+   "phone": "4258224154",
+   "price": 62.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -1047,16 +1047,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4258852311",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 10.0,
@@ -1065,6 +1055,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 62.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -1097,16 +1097,6 @@
    "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 10.1,
-   "phone": "4258698006",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 10.1,
@@ -1115,6 +1105,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 62.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -1427,16 +1427,6 @@
    "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 15.4,
@@ -1445,6 +1435,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -1467,16 +1467,6 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "Weller 12 Year",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "Fred Meyer",
    "miles": 15.6,
@@ -1485,6 +1475,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller Full Proof",
@@ -2179,7 +2179,8 @@
    "james|2026-12-06",
    "joe!|2026-12-04",
    "joe!|2026-12-05",
-   "joe!|2026-12-06"
+   "joe!|2026-12-06",
+   "joe!|2026-12-07"
   ],
   "debts": [],
   "months": {
@@ -2191,20 +2192,20 @@
     },
     "joe!": {
      "name": "Joe!",
-     "played": 4,
-     "t": 2
+     "played": 5,
+     "t": 3
     }
    }
   },
   "players": [
    {
-    "name": "James",
-    "played": 3,
-    "tramways": 2
+    "name": "Joe!",
+    "played": 5,
+    "tramways": 3
    },
    {
-    "name": "Joe!",
-    "played": 4,
+    "name": "James",
+    "played": 3,
     "tramways": 2
    }
   ],

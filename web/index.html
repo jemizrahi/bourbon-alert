@@ -85,6 +85,17 @@
   .mb:first-child { border-top: 0; }
   .mb .what { flex: 1; min-width: 0; font-size: 14px; }
   .mb .acts { display: flex; gap: 6px; }
+  .search { margin-top: 14px; }
+  .mb, .hrow { flex-wrap: wrap; }
+  .mb .what { flex-basis: 100%; }
+  .mb .acts, .hrow .acts { flex-basis: 100%; justify-content: flex-start !important; margin-top: 8px; }
+  .hrow .acts { padding-left: 74px; }
+  .mb .what div:last-child, .hrow .what div:last-child { white-space: normal; }
+  .hrow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .hrow:first-child { border-top: 0; }
+  .hrow .what { flex: 1; min-width: 0; }
+  .hrow .acts, .mb .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .hrow .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: #fff; white-space: nowrap; }
   .mb .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: #fff; white-space: nowrap; }
   .sbtn.on { background: var(--text); border-color: var(--text); color: #fff; }
 </style>
@@ -104,6 +115,8 @@
 </nav>
 
 <div id="tab-drops">
+<input id="q" class="mb-filter search" type="search" placeholder="🔍 Search a bottle or city (e.g. Weller, Kirkland)" autocomplete="off" oninput="load(true)">
+<div id="q-note" class="stores" hidden></div>
 <div class="sortbar"><span>Sort</span>
   <button id="sort-near" class="sbtn" onclick="setSort('near')">📍 Nearest</button>
   <button id="sort-new" class="sbtn" onclick="setSort('new')">🕒 Newest</button>
@@ -177,10 +190,23 @@ async function getData() {
   }
   throw new Error("no data");
 }
-async function load() {
+// Apple Maps directions to a store ("Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)")
+function dirUrl(x) {
+  const m = String(x.store || "").match(/\(([^()]*)\)\s*$/);
+  const name = x.chain || String(x.store || "").split(" - ")[0];
+  return "https://maps.apple.com/?daddr=" + encodeURIComponent(m ? `${name}, ${m[1]}, WA` : String(x.store || ""));
+}
+const dirBtn = (x, cls) => `<a class="${cls || ""}" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">🧭 Directions</a>`;
+let LASTD = null;
+async function load(useCache) {
   const st = document.getElementById("status");
   try {
-    const d = await getData();
+    const d = useCache && LASTD ? JSON.parse(JSON.stringify(LASTD)) : await getData();
+    LASTD = JSON.parse(JSON.stringify(d));
+    // search: every word must appear in the bottle name or the store's name/address (so a city works)
+    const words = (document.getElementById("q").value || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const match = x => words.every(w => `${x.bottle} ${x.store} ${x.chain || ""}`.toLowerCase().includes(w));
+    if (words.length) { d.in_stock = d.in_stock.filter(match); d.maybes = (d.maybes || []).filter(match); d.history = d.history.filter(match); }
     const staleHrs = (Date.now() - new Date(d.last_run)) / 3.6e6;
     st.innerHTML = "Last checked " + ago(d.last_run) + (staleHrs > 3 ? ' <span class="stale">(checker may be stalled)</span>' : "");
 
@@ -207,9 +233,10 @@ async function load() {
         <div class="btns">
           ${h.phone ? `<a class="btn ${h.kind === "new" ? "primary" : ""}" href="tel:${esc(h.phone.replace(/[^0-9+]/g, ""))}">📞 Call store</a>` : ""}
           <a class="btn ${h.kind === "new" ? "" : "primary"}" href="${esc(h.url)}" target="_blank" rel="noopener">${h.kind === "new" ? "View product" : "Order now →"}</a>
+          ${dirBtn(h, "btn")}
         </div>
       </div>`).join("") :
-      `<div class="empty"><b>Nothing on the shelves right now</b>You'll get an alert the moment something shows up.</div>`;
+      (words.length ? `<div class="empty">No new drops match your search.</div>` : `<div class="empty"><b>Nothing on the shelves right now</b>You'll get an alert the moment something shows up.</div>`);
 
     MAYBES = [...(d.maybes || [])].sort(sorter);
     const sel = document.getElementById("mb-filter"), cur = sel.value;
@@ -218,13 +245,17 @@ async function load() {
     document.getElementById("nm").textContent = MAYBES.length;
     renderMaybes();
 
-    const hist = [...d.history].reverse().slice(0, 25).sort(sorter);
+    const hist = [...d.history].reverse().slice(0, words.length ? 200 : 25).sort(sorter);
     document.getElementById("history").innerHTML = hist.length ? `<div class="hist">${hist.map(f => `
-      <a href="${esc(f.url)}" target="_blank" rel="noopener">
+      <div class="hrow">
         <div class="when">${shortWhen(f.first_seen)}</div>
         <div class="what"><div><b>${esc(f.bottle)}</b> ${money(f.price)} ${f.open ? '<span class="pill high">now</span>' : ""}</div>
         <div>${esc(f.store)}${f.miles != null ? ` · ${f.miles} mi` : ""}</div></div>
-      </a>`).join("")}</div>` : `<div class="empty">No finds yet. History of every drop will show up here.</div>`;
+        <div class="acts"><a href="${esc(f.url)}" target="_blank" rel="noopener">View</a>${dirBtn(f)}</div>
+      </div>`).join("")}</div>` : `<div class="empty">${words.length ? "No past finds match your search." : "No finds yet. History of every drop will show up here."}</div>`;
+    const note = document.getElementById("q-note");
+    note.hidden = !words.length;
+    note.textContent = words.length ? `Showing matches for "${document.getElementById("q").value.trim()}": ${d.in_stock.length} new, ${d.maybes.length} maybes, ${d.history.length} past finds.` : "";
 
     document.getElementById("bottles").innerHTML = d.bottles.map(b => `<span class="chip">${esc(b)}</span>`).join("");
     const s = d.stores, parts = [];
@@ -244,13 +275,13 @@ let MAYBES = [], MB_ALL = false;
 function renderMaybes() {
   const f = document.getElementById("mb-filter").value;
   const list = MAYBES.filter(m => !f || m.bottle === f);
-  const shown = MB_ALL ? list : list.slice(0, 20);
+  const shown = MB_ALL || (document.getElementById("q").value || "").trim() ? list : list.slice(0, 20);
   document.getElementById("maybes").innerHTML = list.length ? `<div class="hist">${shown.map(m => `
     <div class="mb"><div class="what"><div><b>${esc(m.bottle)}</b> ${money(m.price)}</div>
       <div>${esc(m.store)}${m.miles != null ? ` · ${m.miles} mi` : ""}</div></div>
-      <div class="acts">${m.phone ? `<a href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(m.url)}" target="_blank" rel="noopener">View</a></div>
+      <div class="acts">${m.phone ? `<a href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(m.url)}" target="_blank" rel="noopener">View</a>${dirBtn(m)}</div>
     </div>`).join("")}</div>` + (list.length > shown.length ? `<button class="btn" style="width:100%;margin-top:8px" onclick="MB_ALL=true;renderMaybes()">Show all ${list.length}</button>` : "")
-    : `<div class="empty">No maybes right now. They show up after the next hourly check.</div>`;
+    : `<div class="empty">${(document.getElementById("q").value || "").trim() ? "No maybes match your search." : "No maybes right now. They show up after the next hourly check."}</div>`;
 }
 function setSort(s) { LS.set("sort", s); load(); }
 function showTab(t) {

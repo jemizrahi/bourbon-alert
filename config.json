@@ -75,6 +75,8 @@
     ]
   },
 
+  "rare": ["Weller 12 Year", "Weller Full Proof", "Weller Single Barrel", "Weller C.Y.P.B.", "Blanton's Gold", "E.H. Taylor Single Barrel", "E.H. Taylor Barrel Proof", "Eagle Rare 12", "Rock Hill Farms", "Elijah Craig 18", "Old Forester Birthday Bourbon", "Four Roses Limited Edition", "Michter's 10 Year", "BTAC: George T. Stagg", "BTAC: William Larue Weller", "BTAC: Eagle Rare 17", "BTAC: Sazerac Rye 18", "BTAC: Thomas H. Handy"],
+
   "home": {"label": "98103", "lat": 47.6733, "lng": -122.3426},
 
   "trivia": {"topic": "joe-bourbon-trivia-hvk1gc3e", "start": "2026-12-03"},

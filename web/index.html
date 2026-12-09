@@ -62,7 +62,7 @@
   .tip b { color: var(--text); }
   .stale { color: var(--red); }
   .tabs { display: flex; gap: 8px; margin: 4px 0 4px; }
-  .tab { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 15px Inter, sans-serif; color: var(--muted); }
+  .tab { flex: 1; padding: 10px 4px; white-space: nowrap; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 15px Inter, sans-serif; color: var(--muted); }
   .tab.on { background: var(--amber); border-color: var(--amber); color: #fff; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
   .tv-label { font: 600 17px Fraunces, Georgia, serif; margin-bottom: 10px; }
@@ -86,6 +86,15 @@
   .mb .what { flex: 1; min-width: 0; font-size: 14px; }
   .mb .acts { display: flex; gap: 6px; }
   .search { margin-top: 14px; }
+  .omg-banner { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #fff4d6; border: 2px solid #e0a100; }
+  .omg-banner b.big { font: 800 18px Fraunces, Georgia, serif; display: block; margin-bottom: 4px; }
+  .omg-banner div { font-size: 14px; margin-top: 4px; }
+  .omg { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .02em; color: #fff; background: #d93a1f; border-radius: 999px; padding: 2px 8px; margin-right: 4px; vertical-align: 2px; }
+  .hit.rare { border: 2px solid #e0a100; background: #fff8e6; box-shadow: 0 0 0 4px rgba(224,161,0,.15); }
+  .mb.rare, .hrow.rare { background: #fff4d6; box-shadow: inset 4px 0 0 #e0a100; }
+  .nb-row { display: flex; gap: 8px; margin-top: 12px; }
+  #nb-zip { flex: 1; min-width: 0; font: 16px Inter, sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
+  #nb-miles { font: 16px Inter, sans-serif; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); }
   .mb, .hrow { flex-wrap: wrap; }
   .mb .what { flex-basis: 100%; }
   .mb .acts, .hrow .acts { flex-basis: 100%; justify-content: flex-start !important; margin-top: 8px; }
@@ -112,11 +121,13 @@
 <nav class="tabs">
   <button id="tabbtn-drops" class="tab on" onclick="showTab('drops')">🥃 Drops</button>
   <button id="tabbtn-trivia" class="tab" onclick="showTab('trivia')">🚡 Daily Trivia</button>
+  <button id="tabbtn-nearby" class="tab" onclick="showTab('nearby')">📍 Nearby</button>
 </nav>
 
 <div id="tab-drops">
 <input id="q" class="mb-filter search" type="search" placeholder="🔍 Search a bottle or city (e.g. Weller, Kirkland)" autocomplete="off" oninput="load(true)">
 <div id="q-note" class="stores" hidden></div>
+<div id="omg" class="omg-banner" hidden></div>
 <div class="sortbar"><span>Sort</span>
   <button id="sort-near" class="sbtn" onclick="setSort('near')">📍 Nearest</button>
   <button id="sort-new" class="sbtn" onclick="setSort('new')">🕒 Newest</button>
@@ -138,6 +149,20 @@
 <div class="stores" id="stores"></div>
 
 <div class="tip"><b>Keep it on your phone:</b> in Safari tap Share, then <b>Add to Home Screen</b>. On Android, use the Chrome menu, then <b>Add to Home screen</b>. Stock comes from the stores' own websites, which can lag the shelf, so call ahead or move fast on "Low".</div>
+</div>
+
+<div id="tab-nearby" hidden>
+  <div class="card">
+    <div class="tv-label">Traveling? Check stores near you</div>
+    <div class="stores" style="margin-top:0">A one-time check of every Kroger-family store (Fred Meyer, QFC, Kroger, Ralphs, King Soopers, Smith's and more) for the bottles on your list. It doesn't change your alerts.</div>
+    <div class="nb-row">
+      <input id="nb-zip" inputmode="numeric" maxlength="5" placeholder="Zip code" autocomplete="postal-code" onkeydown="if(event.key==='Enter')nearbySearch()">
+      <select id="nb-miles"><option value="25">25 mi</option><option value="40" selected>40 mi</option><option value="60">60 mi</option><option value="100">100 mi</option></select>
+    </div>
+    <button class="btn primary" style="width:100%;margin-top:10px" id="nb-go" onclick="nearbySearch()">Search</button>
+  </div>
+  <div id="nb-status" class="stores"></div>
+  <div id="nb-results"></div>
 </div>
 
 <div id="tab-trivia" hidden>
@@ -190,6 +215,10 @@ async function getData() {
   }
   throw new Error("no data");
 }
+// "OMG" bottles: the rare ones on the list (config "rare"), which get a siren badge and go to the top
+let RARE = new Set();
+const isRare = name => RARE.has(name);
+const omgTag = name => isRare(name) ? `<span class="omg">🚨 OMG</span>` : "";
 // Apple Maps directions to a store ("Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)")
 function dirUrl(x) {
   const m = String(x.store || "").match(/\(([^()]*)\)\s*$/);
@@ -217,13 +246,15 @@ async function load(useCache) {
     for (const f of d.history) seen[f.bottle + "|" + f.store] = f.first_seen;
     const byMiles = (a, b) => (a.miles ?? 1e9) - (b.miles ?? 1e9);
     const byNew = (a, b) => String(b.first_seen || seen[b.bottle + "|" + b.store] || "").localeCompare(String(a.first_seen || seen[a.bottle + "|" + a.store] || ""));
-    const sorter = SORT === "near" ? (a, b) => byMiles(a, b) || byNew(a, b) : (a, b) => byNew(a, b) || byMiles(a, b);
+    RARE = new Set(d.rare || []);
+    const byRare = (a, b) => isRare(b.bottle) - isRare(a.bottle);   // OMG bottles always float to the top
+    const sorter = SORT === "near" ? (a, b) => byRare(a, b) || byMiles(a, b) || byNew(a, b) : (a, b) => byRare(a, b) || byNew(a, b) || byMiles(a, b);
     d.in_stock = [...d.in_stock].sort(sorter);
 
     document.getElementById("n").textContent = d.in_stock.length;
     document.getElementById("hits").innerHTML = d.in_stock.length ? d.in_stock.map(h => `
-      <div class="hit">
-        <div class="bottle">${esc(h.bottle)}</div>
+      <div class="hit${isRare(h.bottle) ? " rare" : ""}">
+        <div class="bottle">${omgTag(h.bottle)}${esc(h.bottle)}</div>
         <div class="store">${esc(h.store)}${h.miles != null ? ` <span class="miles">· ${h.miles} mi from ${esc(d.home || "home")}</span>` : ""}</div>
         <div class="row">
           ${h.kind === "new" ? `<span class="pill low">Newly listed · call ahead</span>` : h.level ? `<span class="pill ${h.level === "LOW" ? "low" : "high"}">${h.level === "LOW" ? "Low stock · orderable" : "Orderable now"}</span>` : `<span class="pill high">Orderable now</span>`}
@@ -245,11 +276,24 @@ async function load(useCache) {
     document.getElementById("nm").textContent = MAYBES.length;
     renderMaybes();
 
+    // OMG banner: rare bottles showing anywhere right now (new drops first, then maybes), nearest first
+    const omgList = [...d.in_stock, ...(d.maybes || [])].filter(x => isRare(x.bottle));
+    const omg = document.getElementById("omg");
+    omg.hidden = !omgList.length;
+    if (omgList.length) {
+      const byBottle = {};
+      for (const x of omgList.sort((a, b) => (a.miles ?? 1e9) - (b.miles ?? 1e9))) (byBottle[x.bottle] ||= []).push(x);
+      const names = Object.keys(byBottle);
+      omg.innerHTML = `<b class="big">🚨 OMG: ${names.length} rare bottle${names.length === 1 ? "" : "s"} showing</b>` +
+        names.slice(0, 5).map(n => { const x = byBottle[n][0]; return `<div><b>${esc(n)}</b> · ${esc(String(x.store).replace(/\s*\(.*$/, ""))}${x.miles != null ? ` · ${x.miles} mi` : ""}${byBottle[n].length > 1 ? ` (+${byBottle[n].length - 1} more)` : ""}</div>`; }).join("") +
+        (names.length > 5 ? `<div>+${names.length - 5} more below</div>` : "");
+    }
+
     const hist = [...d.history].reverse().slice(0, words.length ? 200 : 25).sort(sorter);
     document.getElementById("history").innerHTML = hist.length ? `<div class="hist">${hist.map(f => `
-      <div class="hrow">
+      <div class="hrow${isRare(f.bottle) ? " rare" : ""}">
         <div class="when">${shortWhen(f.first_seen)}</div>
-        <div class="what"><div><b>${esc(f.bottle)}</b> ${money(f.price)} ${f.open ? '<span class="pill high">now</span>' : ""}</div>
+        <div class="what"><div>${omgTag(f.bottle)}<b>${esc(f.bottle)}</b> ${money(f.price)} ${f.open ? '<span class="pill high">now</span>' : ""}</div>
         <div>${esc(f.store)}${f.miles != null ? ` · ${f.miles} mi` : ""}</div></div>
         <div class="acts"><a href="${esc(f.url)}" target="_blank" rel="noopener">View</a>${dirBtn(f)}</div>
       </div>`).join("")}</div>` : `<div class="empty">${words.length ? "No past finds match your search." : "No finds yet. History of every drop will show up here."}</div>`;
@@ -277,18 +321,48 @@ function renderMaybes() {
   const list = MAYBES.filter(m => !f || m.bottle === f);
   const shown = MB_ALL || (document.getElementById("q").value || "").trim() ? list : list.slice(0, 20);
   document.getElementById("maybes").innerHTML = list.length ? `<div class="hist">${shown.map(m => `
-    <div class="mb"><div class="what"><div><b>${esc(m.bottle)}</b> ${money(m.price)}</div>
+    <div class="mb${isRare(m.bottle) ? " rare" : ""}"><div class="what"><div>${omgTag(m.bottle)}<b>${esc(m.bottle)}</b> ${money(m.price)}</div>
       <div>${esc(m.store)}${m.miles != null ? ` · ${m.miles} mi` : ""}</div></div>
       <div class="acts">${m.phone ? `<a href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(m.url)}" target="_blank" rel="noopener">View</a>${dirBtn(m)}</div>
     </div>`).join("")}</div>` + (list.length > shown.length ? `<button class="btn" style="width:100%;margin-top:8px" onclick="MB_ALL=true;renderMaybes()">Show all ${list.length}</button>` : "")
     : `<div class="empty">${(document.getElementById("q").value || "").trim() ? "No maybes match your search." : "No maybes right now. They show up after the next hourly check."}</div>`;
 }
+// ---------------- Nearby (one-time search around a zip code) ----------------
+async function nearbySearch() {
+  const zip = document.getElementById("nb-zip").value.trim(), miles = document.getElementById("nb-miles").value;
+  const st = document.getElementById("nb-status"), out = document.getElementById("nb-results"), go = document.getElementById("nb-go");
+  if (!/^\d{5}$/.test(zip)) { st.textContent = "Enter a 5-digit zip code."; return; }
+  LS.set("nb_zip", zip);
+  go.disabled = true; go.textContent = "Checking stores…"; out.innerHTML = "";
+  st.textContent = `Checking every store within ${miles} miles of ${zip}. This takes about 10–20 seconds.`;
+  try {
+    const r = await fetch(`/.netlify/functions/nearby?zip=${zip}&miles=${miles}`);
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Search failed.");
+    if (!RARE.size && LASTD) RARE = new Set(LASTD.rare || []);
+    const hits = (d.results || []).sort((a, b) => isRare(b.bottle) - isRare(a.bottle));
+    st.innerHTML = `Checked ${d.stores_checked} store${d.stores_checked === 1 ? "" : "s"} within ${d.miles} miles of ${esc(d.zip)}${d.partial ? " (a few didn't answer)" : ""}. ` +
+      (hits.length ? `Found ${hits.length} listing${hits.length === 1 ? "" : "s"}, nearest stores first.` : "None of your bottles show up there right now.") +
+      (d.stores_checked ? ` <a href="#" onclick="document.getElementById('nb-stores').hidden=!document.getElementById('nb-stores').hidden;return false">Which stores?</a><span id="nb-stores" hidden><br>${d.store_names.map(esc).join(" · ")}</span>` : "");
+    out.innerHTML = hits.length ? `<div class="hist">${hits.map(h => `
+      <div class="mb${isRare(h.bottle) ? " rare" : ""}"><div class="what"><div>${omgTag(h.bottle)}<b>${esc(h.bottle)}</b> ${money(h.price)} ${h.orderable ? '<span class="pill high">orderable</span>' : '<span class="pill low">call first</span>'}</div>
+        <div>${esc(h.store)}${h.state ? ", " + esc(h.state) : ""}</div></div>
+        <div class="acts">${h.phone ? `<a href="tel:${esc(h.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(h.url)}" target="_blank" rel="noopener">View</a><a href="https://maps.apple.com/?daddr=${encodeURIComponent(`${h.chain}, ${h.store.replace(/^.*\(|\)$/g, "")}, ${h.state}`)}" target="_blank" rel="noopener">🧭 Directions</a></div>
+      </div>`).join("")}</div>` : "";
+  } catch (e) {
+    st.textContent = e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Couldn't run the search. Check your connection and try again.";
+  }
+  go.disabled = false; go.textContent = "Search";
+}
 function setSort(s) { LS.set("sort", s); load(); }
 function showTab(t) {
   document.getElementById("tab-drops").hidden = t !== "drops";
   document.getElementById("tab-trivia").hidden = t !== "trivia";
+  document.getElementById("tab-nearby").hidden = t !== "nearby";
   document.getElementById("tabbtn-drops").classList.toggle("on", t === "drops");
   document.getElementById("tabbtn-trivia").classList.toggle("on", t === "trivia");
+  document.getElementById("tabbtn-nearby").classList.toggle("on", t === "nearby");
+  if (t === "nearby" && !document.getElementById("nb-zip").value) document.getElementById("nb-zip").value = LS.get("nb_zip") || "";
   LS.set("tab", t);
   if (t === "trivia") loadTrivia();
 }
@@ -439,7 +513,7 @@ async function loadTrivia() {
 }
 
 load();
-if (LS.get("tab") === "trivia") showTab("trivia");
+if (LS.get("tab") === "trivia" || LS.get("tab") === "nearby") showTab(LS.get("tab"));
 setInterval(load, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>

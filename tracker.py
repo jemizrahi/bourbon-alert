@@ -692,6 +692,7 @@ def publish_site(state):
             hsh.update(f.encode())
             with open(os.path.join(root, f), "rb") as fh:
                 hsh.update(fh.read())
+    hsh.update(b"env-v2")   # bump to force a redeploy (e.g. after the search keys change)
     web_hash = hsh.hexdigest()
     if state.get("web_hash") == web_hash and state.get("netlify_site_id"):
         return
@@ -720,7 +721,7 @@ def publish_site(state):
             except urllib.error.HTTPError:
                 pass
             http("POST", f"{api}/accounts/{acct}/env?site_id={site_id}", headers={**auth, "Content-Type": "application/json"},
-                 data=json.dumps([{"key": key, "scopes": ["functions"], "values": [{"value": val, "context": "all"}]}]).encode())
+                 data=json.dumps([{"key": key, "values": [{"value": val, "context": "all"}]}]).encode())
     except urllib.error.HTTPError as e:
         log(f"  couldn't set search keys on Netlify: {e.code} {e.read()[:200]!r}")
     # file-digest deploy: the page files plus the zipped "nearby" function

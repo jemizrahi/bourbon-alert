@@ -194,7 +194,7 @@
  ],
  "home": "98103",
  "in_stock": [],
- "last_run": "2026-12-09T04:07:42+00:00",
+ "last_run": "2026-12-09T05:07:49+00:00",
  "maybes": [
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -305,66 +305,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 2.1,
-   "phone": "2062972150",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 2.1,
-   "phone": "2062972150",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 2.1,
-   "phone": "2062972150",
-   "price": 85.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Weller Antique 107",
-   "chain": "QFC",
-   "miles": 2.2,
-   "phone": "2067838888",
-   "price": 58.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
-   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
-  },
-  {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 2.2,
-   "phone": "2067838888",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 2.2,
-   "phone": "2067838888",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Weller Antique 107",
@@ -657,46 +597,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 78.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 85.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 6.1,
@@ -707,16 +607,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 6.5,
-   "phone": "2065465129",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 6.5,
@@ -725,6 +615,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 6.5,
+   "phone": "2065465129",
+   "price": 62.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -887,26 +787,6 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 7.7,
-   "phone": "4258203200",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Fred Meyer Kirkland (12221 120th Ave NE, Kirkland)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elijah Craig Barrel Proof",
-   "chain": "Fred Meyer",
-   "miles": 7.7,
-   "phone": "4258203200",
-   "price": 68.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Fred Meyer Kirkland (12221 120th Ave NE, Kirkland)",
-   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
    "bottle": "Weller Full Proof",
    "chain": "QFC",
    "miles": 8.0,
@@ -959,16 +839,6 @@
   {
    "bottle": "Blanton's Original",
    "chain": "QFC",
-   "miles": 8.0,
-   "phone": "2069236390",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - West Seattle (4550 42nd Ave SW, Seattle)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
    "miles": 8.2,
    "phone": "4257750542",
    "price": 77.99,
@@ -977,54 +847,14 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 78.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
+   "miles": 8.8,
+   "phone": "4254857548",
    "price": 56.99,
-   "since": "2026-12-03T21:07:36+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 85.99,
-   "since": "2026-12-03T21:07:36+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Elijah Craig Barrel Proof",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 65.99,
    "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Stagg Jr. (Stagg)",
@@ -1035,16 +865,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 8.8,
-   "phone": "4254857548",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -1067,16 +887,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4258852311",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 10.0,
@@ -1087,6 +897,16 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 56.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
    "bottle": "Elmer T. Lee",
    "chain": "QFC",
    "miles": 10.0,
@@ -1095,16 +915,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4254851991",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Canyon Park (22833 Bothell Everett Hwy, Bothell)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
    "bottle": "Weller Full Proof",
@@ -1165,36 +975,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Lynnwood (4615 196Th St Sw Ste 175, Lynnwood)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "4256437110",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Factoria (3550 Factoria Blvd SE, Bellevue)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "4256437110",
-   "price": 85.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Factoria (3550 Factoria Blvd SE, Bellevue)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "4256437110",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Factoria (3550 Factoria Blvd SE, Bellevue)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
    "bottle": "Blanton's Original",
@@ -1279,26 +1059,6 @@
   {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
-   "miles": 11.2,
-   "phone": "4253987000",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Bothell (21045 Bothell Everett Hwy, Bothell)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elijah Craig Barrel Proof",
-   "chain": "Fred Meyer",
-   "miles": 11.2,
-   "phone": "4253987000",
-   "price": 68.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Bothell (21045 Bothell Everett Hwy, Bothell)",
-   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
    "miles": 12.5,
    "phone": "4257874900",
    "price": 49.99,
@@ -1355,56 +1115,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Renton (365 Renton Center Way Sw, Renton)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Weller Special Reserve",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 36.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
-  },
-  {
-   "bottle": "Weller Antique 107",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 58.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 85.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -1547,46 +1257,6 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "Weller Special Reserve",
-   "chain": "QFC",
-   "miles": 15.8,
-   "phone": "4253924475",
-   "price": 36.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
-   "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 15.8,
-   "phone": "4253924475",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 15.8,
-   "phone": "4253924475",
-   "price": 85.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Elijah Craig Barrel Proof",
-   "chain": "QFC",
-   "miles": 15.8,
-   "phone": "4253924475",
-   "price": 71.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
-   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 16.0,
@@ -1684,76 +1354,6 @@
    "price": 77.99,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Klahanie (4570 Klahanie Dr SE, Sammamish)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
-   "bottle": "Weller 12 Year",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 47.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
-   "bottle": "Weller Full Proof",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 64.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
-  },
-  {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 62.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 85.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Elijah Craig Barrel Proof",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 65.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
@@ -1907,46 +1507,6 @@
    "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 26.3,
-   "phone": "2539255040",
-   "price": 77.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northshore (4101 49th Ave NE, Tacoma)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
-   "bottle": "Weller Antique 107",
-   "chain": "Fred Meyer",
-   "miles": 27.6,
-   "phone": "2534328800",
-   "price": 70.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
-   "url": "https://www.fredmeyer.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
-  },
-  {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "miles": 27.6,
-   "phone": "2534328800",
-   "price": 81.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 27.6,
-   "phone": "2534328800",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 29.6,
@@ -1969,16 +1529,6 @@
   {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
-   "miles": 30.9,
-   "phone": "2535647477",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - James Center (6901 S 19Th St, Tacoma)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
    "miles": 32.7,
    "phone": "2538408150",
    "price": 49.99,
@@ -1994,16 +1544,6 @@
    "price": 49.99,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 32.8,
-   "phone": "2538268400",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Sumner (1201 Valley Ave E, Sumner)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
@@ -2067,46 +1607,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "Weller 12 Year",
-   "chain": "Fred Meyer",
-   "miles": 42.8,
-   "phone": "2538759282",
-   "price": 56.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Bethel Station (22303 Mountain Hwy E, Spanaway)",
-   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
-   "bottle": "Weller Special Reserve",
-   "chain": "Fred Meyer",
-   "miles": 42.8,
-   "phone": "2538759282",
-   "price": 43.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Bethel Station (22303 Mountain Hwy E, Spanaway)",
-   "url": "https://www.fredmeyer.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
-  },
-  {
-   "bottle": "Weller Antique 107",
-   "chain": "Fred Meyer",
-   "miles": 42.8,
-   "phone": "2538759282",
-   "price": 70.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Bethel Station (22303 Mountain Hwy E, Spanaway)",
-   "url": "https://www.fredmeyer.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 42.8,
-   "phone": "2538759282",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Bethel Station (22303 Mountain Hwy E, Spanaway)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 49.3,
@@ -2157,16 +1657,6 @@
    "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 54.8,
-   "phone": "3607579100",
-   "price": 49.99,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "Fred Meyer",
    "miles": 54.8,
@@ -2175,6 +1665,16 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
    "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 49.99,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   }
  ],
  "stores": {

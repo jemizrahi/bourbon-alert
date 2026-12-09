@@ -240,12 +240,14 @@ def check_albertsons_family(cfg, bottles):
 
 
 # ---------------------------------------------------------------- alerts
-def push(topic, title, message, url=None, dry=False):
+def push(topic, title, message, url=None, dry=False, rare=False):
     if dry or not topic:
-        log(f"  [push] {title} | {message} | {url or ''}")
+        log(f"  [push] {'OMG ' if rare else ''}{title} | {message} | {url or ''}")
         return
-    headers = {"Title": title.encode("ascii", "ignore").decode(), "Tags": "tumbler_glass",
-               "Priority": "high"}
+    # rare ("OMG") bottles go out at urgent priority with a siren, so they stand out from everyday finds
+    headers = {"Title": ("OMG! " if rare else "") + title.encode("ascii", "ignore").decode(),
+               "Tags": "rotating_light,tumbler_glass" if rare else "tumbler_glass",
+               "Priority": "urgent" if rare else "high"}
     if url:
         headers["Click"] = url
     http("POST", f"https://ntfy.sh/{topic}", headers=headers, data=message.encode("utf-8"))
@@ -419,6 +421,10 @@ def build_site(state, cfg, bottles):
         "counties": [c.title() for c in cfg.get("kroger", {}).get("counties", [])],
         "home": (cfg.get("home") or {}).get("label", ""),
         "maybes": state.get("maybes", []),
+        "rare": cfg.get("rare", []),
+        # every product code being watched, for the one-time "Nearby" search in the app
+        "product_ids": {**{pid: p.get("bottle", "") for pid, p in state.get("products", {}).items() if p.get("bottle")},
+                        **cfg.get("kroger", {}).get("known_codes", {})},
         "trivia": {"topic": (cfg.get("trivia") or {}).get("topic", ""),
                    "start": (cfg.get("trivia") or {}).get("start", "2026-12-03"),
                    "players": sorted((state.get("trivia") or {}).get("players", {}).values(),
@@ -621,7 +627,8 @@ def main():
             new_by_bottle.setdefault(h["bottle"], []).append(h)
             seen[h["key"]] = now()
     # one alert per bottle (listing up to 3 stores), at most MAX_ALERTS per run
-    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items())):
+    rare = set(cfg.get("rare", []))
+    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items(), key=lambda kv: (kv[0] not in rare, kv[0]))):
         if i >= MAX_ALERTS:
             log(f"  {len(new_by_bottle) - MAX_ALERTS} more bottle(s) found; see the web app.")
             break
@@ -633,7 +640,7 @@ def main():
         title = f"{bottle} orderable now!{price}" if orderable_now else f"{bottle} newly listed{price}"
         note = "" if orderable_now else "\nNot orderable online - call the store."
         try:
-            push(topic, title, "\n".join(lines) + more + note, first["url"], dry)
+            push(topic, title, "\n".join(lines) + more + note, first["url"], dry, rare=bottle in rare)
         except Exception as e:
             log(f"  push failed: {e}")
         send_texts(f"{bottle} in stock{price}: {lines[0]}" +
@@ -673,14 +680,14 @@ def main():
 
 def publish_site(state):
     """Upload site/ to Netlify. Creates the site the first time and remembers its ID."""
-    import io, zipfile, secrets
+    import io, zipfile, secrets, hashlib
     token = os.environ.get("NETLIFY_AUTH_TOKEN", "").strip()
     if not token:
         return
     # only redeploy when the page itself changes (each Netlify deploy costs credits); data comes from GitHub
     import hashlib
     hsh = hashlib.sha256()
-    for root, _, files in sorted(os.walk(os.path.join(HERE, "web"))):
+    for root, _, files in sorted(list(os.walk(os.path.join(HERE, "web"))) + list(os.walk(os.path.join(HERE, "netlify")))):
         for f in sorted(files):
             hsh.update(f.encode())
             with open(os.path.join(root, f), "rb") as fh:
@@ -699,15 +706,61 @@ def publish_site(state):
         state["netlify_site_id"] = site_id
         state["netlify_url"] = site.get("ssl_url") or site.get("url")
         log(f"  Created your web app: {state['netlify_url']}")
-    buf = io.BytesIO()
+    api = "https://api.netlify.com/api/v1"
+    # the Nearby search function needs the Kroger keys; hand them to Netlify (functions only) from this run's secrets
+    try:
+        site = http("GET", f"{api}/sites/{site_id}", headers=auth)
+        acct = site.get("account_id") or site.get("account_slug")
+        for key in ("KROGER_CLIENT_ID", "KROGER_CLIENT_SECRET"):
+            val = os.environ.get(key, "")
+            if not (acct and val):
+                continue
+            try:
+                http("DELETE", f"{api}/accounts/{acct}/env/{key}?site_id={site_id}", headers=auth)
+            except urllib.error.HTTPError:
+                pass
+            http("POST", f"{api}/accounts/{acct}/env?site_id={site_id}", headers={**auth, "Content-Type": "application/json"},
+                 data=json.dumps([{"key": key, "scopes": ["functions"], "values": [{"value": val, "context": "all"}]}]).encode())
+    except urllib.error.HTTPError as e:
+        log(f"  couldn't set search keys on Netlify: {e.code} {e.read()[:200]!r}")
+    # file-digest deploy: the page files plus the zipped "nearby" function
     out = os.path.join(HERE, "site")
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for root, _, files in os.walk(out):
-            for f in files:
-                full = os.path.join(root, f)
-                z.write(full, os.path.relpath(full, out))
-    http("POST", f"https://api.netlify.com/api/v1/sites/{site_id}/deploys",
-         headers={**auth, "Content-Type": "application/zip"}, data=buf.getvalue())
+    files = {}
+    for root, _, names in os.walk(out):
+        for f in names:
+            full = os.path.join(root, f)
+            with open(full, "rb") as fh:
+                files["/" + os.path.relpath(full, out).replace(os.sep, "/")] = (hashlib.sha1(fh.read()).hexdigest(), full)
+    functions = {}
+    fdir = os.path.join(HERE, "netlify", "functions")
+    for f in sorted(os.listdir(fdir)) if os.path.isdir(fdir) else []:
+        if f.endswith(".js"):
+            zbuf = io.BytesIO()
+            with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
+                info = zipfile.ZipInfo(f, date_time=(2020, 1, 1, 0, 0, 0))   # fixed date so the zip only changes with the code
+                with open(os.path.join(fdir, f), "rb") as fh:
+                    z.writestr(info, fh.read())
+            zb = zbuf.getvalue()
+            functions[f[:-3]] = (hashlib.sha256(zb).hexdigest(), zb)
+    try:
+        dep = http("POST", f"{api}/sites/{site_id}/deploys", headers={**auth, "Content-Type": "application/json"},
+                   data=json.dumps({"files": {p: h for p, (h, _) in files.items()},
+                                    "functions": {n: h for n, (h, _) in functions.items()}}).encode())
+        need = set(dep.get("required") or [])
+        for p, (h, full) in files.items():
+            if h in need:
+                with open(full, "rb") as fh:
+                    http("PUT", f"{api}/deploys/{dep['id']}/files{urllib.parse.quote(p)}",
+                         headers={**auth, "Content-Type": "application/octet-stream"}, data=fh.read())
+                need.discard(h)
+        need_fn = set(dep.get("required_functions") or [])
+        for n, (h, zb) in functions.items():
+            if h in need_fn:
+                http("PUT", f"{api}/deploys/{dep['id']}/functions/{n}?runtime=js",
+                     headers={**auth, "Content-Type": "application/octet-stream"}, data=zb)
+        log(f"  deployed {len(files)} files and {len(functions)} function(s)")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Netlify deploy failed: {e.code} {e.read()[:300]!r}")
     state["web_hash"] = web_hash
     log(f"  Web app updated: {state.get('netlify_url') or site_id}")
 

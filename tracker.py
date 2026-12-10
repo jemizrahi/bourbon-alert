@@ -240,14 +240,15 @@ def check_albertsons_family(cfg, bottles):
 
 
 # ---------------------------------------------------------------- alerts
-def push(topic, title, message, url=None, dry=False, rare=False):
+def push(topic, title, message, url=None, dry=False, rare=False, golden=False):
+    tag = "GOLDEN GOOSE! " if golden else "OMG! " if rare else ""
     if dry or not topic:
-        log(f"  [push] {'OMG ' if rare else ''}{title} | {message} | {url or ''}")
+        log(f"  [push] {tag}{title} | {message} | {url or ''}")
         return
-    # rare ("OMG") bottles go out at urgent priority with a siren, so they stand out from everyday finds
-    headers = {"Title": ("OMG! " if rare else "") + title.encode("ascii", "ignore").decode(),
-               "Tags": "rotating_light,tumbler_glass" if rare else "tumbler_glass",
-               "Priority": "urgent" if rare else "high"}
+    # Golden Goose (the hardest to find) and OMG (rare) bottles go out at urgent priority, so they stand out
+    headers = {"Title": tag + title.encode("ascii", "ignore").decode(),
+               "Tags": "trophy,rotating_light,tumbler_glass" if golden else "rotating_light,tumbler_glass" if rare else "tumbler_glass",
+               "Priority": "urgent" if (rare or golden) else "high"}
     if url:
         headers["Click"] = url
     http("POST", f"https://ntfy.sh/{topic}", headers=headers, data=message.encode("utf-8"))
@@ -429,6 +430,7 @@ def build_site(state, cfg, bottles):
         "home": (cfg.get("home") or {}).get("label", ""),
         "maybes": state.get("maybes", []),
         "rare": cfg.get("rare", []),
+        "golden": cfg.get("golden", []),
         # every product code being watched, for the one-time "Nearby" search in the app
         "product_ids": {**{pid: p.get("bottle", "") for pid, p in state.get("products", {}).items() if p.get("bottle")},
                         **cfg.get("kroger", {}).get("known_codes", {})},
@@ -573,6 +575,19 @@ def main():
             checked = list(pool.map(check, stores.values()))
         stamp_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         prev_listed = state.get("listed")          # None on the very first run = set the baseline quietly
+        # memory of every listing seen in the last 3 days, so a listing that blinks out for a run or two
+        # (a Kroger hiccup) isn't treated as brand new when it comes back
+        BASE = "2000-01-01T00:00:00+00:00"
+        mem = state.get("listing_mem")
+        if mem is None:
+            # first run with memory: today's mass re-listing (Dec 9) was a hiccup, so treat what's listed now as baseline
+            mem = {k: [BASE, stamp_now] for k in (prev_listed or {})}
+            if prev_listed is not None:
+                import collections
+                mass = [s for s, n in collections.Counter(prev_listed.values()).items() if n > 50]
+                state["history"] = [h for h in state.get("history", []) if h.get("first_seen") not in mass]
+                prev_listed = {k: BASE for k in prev_listed}
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat(timespec="seconds")
         listed = {}
         maybes = []
         for s, res in checked:
@@ -584,9 +599,11 @@ def main():
                     continue
                 key = f"{pid}@{s['id']}"
                 # baseline listings get an old date so they never count as "new"
-                first = (prev_listed or {}).get(key, stamp_now if prev_listed is not None else "2000-01-01T00:00:00+00:00")
+                remembered = key in mem and mem[key][1] >= cutoff
+                first = (prev_listed or {}).get(key) or (mem[key][0] if remembered else (stamp_now if prev_listed is not None else BASE))
                 listed[key] = first
-                is_new = prev_listed is not None and key not in prev_listed
+                mem[key] = [first, stamp_now]
+                is_new = prev_listed is not None and key not in prev_listed and not remembered
                 recent = prev_listed is not None and (
                     datetime.now(timezone.utc) - datetime.fromisoformat(first)).total_seconds() < NEW_LISTING_HOURS * 3600
                 if not orderable:
@@ -612,6 +629,7 @@ def main():
                     newly_listed += 1
         # a listing that disappears (or goes out of stock) is forgotten, so its return counts as new
         state["listed"] = listed
+        state["listing_mem"] = {k: v for k, v in mem.items() if v[1] >= cutoff}
         maybes.sort(key=lambda m: (m["miles"] is None, m["miles"] or 0))
         state["maybes"] = maybes
         if prev_listed is None:
@@ -636,8 +654,8 @@ def main():
             new_by_bottle.setdefault(h["bottle"], []).append(h)
             seen[h["key"]] = now()
     # one alert per bottle (listing up to 3 stores), at most MAX_ALERTS per run
-    rare = set(cfg.get("rare", []))
-    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items(), key=lambda kv: (kv[0] not in rare, kv[0]))):
+    rare, golden = set(cfg.get("rare", [])), set(cfg.get("golden", []))
+    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items(), key=lambda kv: (kv[0] not in golden, kv[0] not in rare, kv[0]))):
         if i >= MAX_ALERTS:
             log(f"  {len(new_by_bottle) - MAX_ALERTS} more bottle(s) found; see the web app.")
             break
@@ -649,7 +667,7 @@ def main():
         title = f"{bottle} orderable now!{price}" if orderable_now else f"{bottle} newly listed{price}"
         note = "" if orderable_now else "\nNot orderable online - call the store."
         try:
-            push(topic, title, "\n".join(lines) + more + note, first["url"], dry, rare=bottle in rare)
+            push(topic, title, "\n".join(lines) + more + note, first["url"], dry, rare=bottle in rare, golden=bottle in golden)
         except Exception as e:
             log(f"  push failed: {e}")
         send_texts(f"{bottle} in stock{price}: {lines[0]}" +

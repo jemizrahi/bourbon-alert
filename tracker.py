@@ -360,6 +360,13 @@ def tally_trivia(state, cfg):
                 if len(month) == 7 and debtor:
                     tv["paid"][f"{month}|{debtor}"] = msg["type"] == "paid"
                 continue
+            if msg.get("type") == "bar":
+                # "Our Bar": who has a bottle open at home (checked when bought, unchecked when finished)
+                who = str(msg.get("who", "")).lower()
+                bottle = str(msg.get("bottle", ""))[:80]
+                if who in ("joe", "james") and bottle:
+                    tv.setdefault("bar", {}).setdefault(who, {})[bottle] = bool(msg.get("has"))
+                continue
             name = " ".join(str(msg.get("name", "")).split())[:24]
             day = str(msg.get("day", ""))[:10]
             if not name or len(day) != 10:
@@ -431,7 +438,9 @@ def build_site(state, cfg, bottles):
                                      key=lambda p: (-p["tramways"], p["name"].lower())),
                    "counted": sorted((state.get("trivia") or {}).get("counted", {}).keys()),
                    "months": (state.get("trivia") or {}).get("months", {}),
-                   "debts": trivia_debts(state.get("trivia") or {})},
+                   "debts": trivia_debts(state.get("trivia") or {}),
+                   "bar": {w: sorted(b for b, has in bs.items() if has)
+                           for w, bs in ((state.get("trivia") or {}).get("bar") or {}).items()}},
         "stores": {"fred_meyer": sum(s["chain"] == "FRED" for s in stores),
                    "qfc": sum(s["chain"] == "QFC" for s in stores),
                    "albertsons_family": len([s for s in cfg.get("albertsons_family", {}).get("stores", []) if s.get("id")])

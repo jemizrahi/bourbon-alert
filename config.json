@@ -2,6 +2,12 @@
   "_comment": "Edit this file to change what the tracker watches. Bottle 'match' words must ALL appear in the store's product name (case-insensitive); 'exclude' words must not.",
 
   "bottles": [
+    {"name": "Pappy Van Winkle 23 Year", "search": "Pappy Van Winkle Bourbon", "match": ["pappy", "23"]},
+    {"name": "Pappy Van Winkle 20 Year", "search": "Pappy Van Winkle Bourbon", "match": ["pappy", "20"]},
+    {"name": "Pappy Van Winkle 15 Year", "search": "Pappy Van Winkle Bourbon", "match": ["pappy", "15"]},
+    {"name": "Van Winkle Family Reserve Rye 13 Year", "search": "Van Winkle Rye", "match": ["van winkle", "rye"]},
+    {"name": "Van Winkle Special Reserve 12 Year", "search": "Van Winkle Special Reserve Bourbon", "match": ["van winkle", "12"], "exclude": ["pappy", "old rip"]},
+    {"name": "Old Rip Van Winkle 10 Year", "search": "Old Rip Van Winkle Bourbon", "match": ["old rip"]},
     {"name": "Stagg Jr. (Stagg)",               "search": "Stagg Bourbon",          "match": ["stagg"],                 "exclude": ["george t"]},
     {"name": "Weller 12 Year",                  "search": "Weller Bourbon",         "match": ["weller", "12"]},
     {"name": "Weller Full Proof",               "search": "Weller Bourbon",         "match": ["weller", "full proof"]},
@@ -46,6 +52,12 @@
     "lookup_zips": ["40202", "40507", "45202", "43215", "46204", "48226", "60607", "90012", "92101", "85004", "85701", "89101"],
     "_known_comment": "Kroger product codes found on kroger.com / fredmeyer.com / qfc.com product pages (the 13 digits at the end of the web address). Same code at every Kroger store.",
     "known_codes": {
+      "0008931912378": "Pappy Van Winkle 23 Year",
+      "0008931912374": "Pappy Van Winkle 20 Year",
+      "0008931912372": "Pappy Van Winkle 15 Year",
+      "0008931912377": "Van Winkle Family Reserve Rye 13 Year",
+      "0008931912373": "Van Winkle Special Reserve 12 Year",
+      "0008931912367": "Old Rip Van Winkle 10 Year",
       "0008800401858": "Stagg Jr. (Stagg)",
       "0008800402774": "Weller 12 Year",
       "0008800403149": "Weller Full Proof",
@@ -74,6 +86,8 @@
       {"banner": "haggen",     "id": "", "label": "Haggen - example"}
     ]
   },
+
+  "golden": ["Pappy Van Winkle 23 Year", "Pappy Van Winkle 20 Year", "Pappy Van Winkle 15 Year", "Van Winkle Family Reserve Rye 13 Year", "Van Winkle Special Reserve 12 Year", "Old Rip Van Winkle 10 Year"],
 
   "rare": ["Weller 12 Year", "Weller Full Proof", "Weller Single Barrel", "Weller C.Y.P.B.", "Blanton's Gold", "E.H. Taylor Single Barrel", "E.H. Taylor Barrel Proof", "Eagle Rare 12", "Rock Hill Farms", "Elijah Craig 18", "Old Forester Birthday Bourbon", "Four Roses Limited Edition", "Michter's 10 Year", "BTAC: George T. Stagg", "BTAC: William Larue Weller", "BTAC: Eagle Rare 17", "BTAC: Sazerac Rye 18", "BTAC: Thomas H. Handy"],
 

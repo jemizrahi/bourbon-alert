@@ -62,7 +62,7 @@
   .tip b { color: var(--text); }
   .stale { color: var(--red); }
   .tabs { display: flex; gap: 8px; margin: 4px 0 4px; }
-  .tab { flex: 1; padding: 10px 4px; white-space: nowrap; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 15px Inter, sans-serif; color: var(--muted); }
+  .tab { flex: 1; padding: 10px 2px; white-space: nowrap; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 14px Inter, sans-serif; color: var(--muted); }
   .tab.on { background: var(--amber); border-color: var(--amber); color: #fff; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; }
   .tv-label { font: 600 17px Fraunces, Georgia, serif; margin-bottom: 10px; }
@@ -86,6 +86,20 @@
   .mb .what { flex: 1; min-width: 0; font-size: 14px; }
   .mb .acts { display: flex; gap: 6px; }
   .search { margin-top: 14px; }
+  .head { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; vertical-align: -5px; margin-left: 4px; border: 1.5px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .heads { white-space: nowrap; }
+  .bar-who { display: flex; gap: 8px; }
+  .whobtn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 15px Inter, sans-serif; color: var(--text); }
+  .whobtn img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .whobtn.on { border: 2px solid var(--amber); background: #fff8ee; }
+  .barrow { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  .barrow:first-child { border-top: 0; }
+  .barrow .faces { display: flex; gap: 2px; min-width: 52px; }
+  .barrow .faces img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; opacity: .15; filter: grayscale(1); }
+  .barrow .faces img.has { opacity: 1; filter: none; }
+  .barrow .name { flex: 1; min-width: 0; font-size: 15px; }
+  .barrow button { font: 600 13px Inter, sans-serif; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); white-space: nowrap; }
+  .barrow button.got { background: var(--amber); border-color: var(--amber); color: #fff; }
   .omg-banner { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #fff4d6; border: 2px solid #e0a100; }
   .omg-banner b.big { font: 800 18px Fraunces, Georgia, serif; display: block; margin-bottom: 4px; }
   .omg-banner div { font-size: 14px; margin-top: 4px; }
@@ -120,8 +134,9 @@
 
 <nav class="tabs">
   <button id="tabbtn-drops" class="tab on" onclick="showTab('drops')">🥃 Drops</button>
-  <button id="tabbtn-trivia" class="tab" onclick="showTab('trivia')">🚡 Daily Trivia</button>
+  <button id="tabbtn-trivia" class="tab" onclick="showTab('trivia')">🚡 Trivia</button>
   <button id="tabbtn-nearby" class="tab" onclick="showTab('nearby')">📍 Nearby</button>
+  <button id="tabbtn-bar" class="tab" onclick="showTab('bar')">🍾 Our Bar</button>
 </nav>
 
 <div id="tab-drops">
@@ -163,6 +178,19 @@
   </div>
   <div id="nb-status" class="stores"></div>
   <div id="nb-results"></div>
+</div>
+
+<div id="tab-bar" hidden>
+  <div class="card">
+    <div class="tv-label">Who's checking bottles?</div>
+    <div class="bar-who">
+      <button id="who-joe" class="whobtn" onclick="setWho('joe')"><img src="head-joe.webp" alt=""> Joe</button>
+      <button id="who-james" class="whobtn" onclick="setWho('james')"><img src="head-james.webp" alt=""> James</button>
+    </div>
+    <div class="stores" style="margin-top:10px">Check a bottle when you buy it and uncheck it when it's finished. You'll both see each other's bar, and your faces show up next to that bottle on the Drops and Nearby tabs. Bottles stay on the tracker either way.</div>
+  </div>
+  <div id="bar-summary" class="stores"></div>
+  <div id="bar-list" class="hist"></div>
 </div>
 
 <div id="tab-trivia" hidden>
@@ -219,6 +247,62 @@ async function getData() {
 let RARE = new Set();
 const isRare = name => RARE.has(name);
 const omgTag = name => isRare(name) ? `<span class="omg">🚨 OMG</span>` : "";
+// ---------------- Our Bar: who has which bottle at home ----------------
+// Shared through the trivia feed (type "bar"); the hourly tracker files it for good in data.json.
+let BAR = {joe: new Set(), james: new Set()};
+const heads = name => {
+  const j = BAR.joe.has(name), m = BAR.james.has(name);
+  return j || m ? `<span class="heads">${j ? '<img class="head" src="head-joe.webp" alt="Joe has it" title="Joe has it">' : ""}${m ? '<img class="head" src="head-james.webp" alt="James has it" title="James has it">' : ""}</span>` : "";
+};
+async function loadBar(d) {
+  const base = (d.trivia || {}).bar || {}, topic = (d.trivia || {}).topic;
+  const bar = {joe: new Set(base.joe || []), james: new Set(base.james || [])};
+  try {
+    const r = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
+    for (const line of (await r.text()).split("\n")) {
+      if (!line.trim()) continue;
+      const ev = JSON.parse(line); if (ev.event !== "message") continue;
+      let m; try { m = JSON.parse(ev.message); } catch (e) { continue; }
+      if (m.type === "bar" && bar[m.who] && m.bottle) m.has ? bar[m.who].add(m.bottle) : bar[m.who].delete(m.bottle);
+    }
+  } catch (e) {}
+  // this phone's own taps from the last hour win, in case the feed hasn't caught up
+  let pend = {}; try { pend = JSON.parse(LS.get("bar_pending") || "{}"); } catch (e) {}
+  for (const [k, v] of Object.entries(pend)) {
+    if (Date.now() - v.t > 3600e3) { delete pend[k]; continue; }
+    const [who, ...b] = k.split("|"); const bottle = b.join("|");
+    if (bar[who]) v.has ? bar[who].add(bottle) : bar[who].delete(bottle);
+  }
+  LS.set("bar_pending", JSON.stringify(pend));
+  BAR = bar;
+}
+function setWho(w) { LS.set("bar_me", w); renderBar(); }
+function toggleBar(i) {
+  const me = LS.get("bar_me"), bottle = BAR_BOTTLES[i]; if (!me || !bottle) return;
+  const has = !BAR[me].has(bottle);
+  has ? BAR[me].add(bottle) : BAR[me].delete(bottle);
+  let pend = {}; try { pend = JSON.parse(LS.get("bar_pending") || "{}"); } catch (e) {}
+  pend[me + "|" + bottle] = {has, t: Date.now()}; LS.set("bar_pending", JSON.stringify(pend));
+  fetch(`https://ntfy.sh/${LASTD.trivia.topic}`, {method: "POST", body: JSON.stringify({type: "bar", who: me, bottle, has})}).catch(() => {});
+  renderBar(); load(true);
+}
+let BAR_BOTTLES = [];
+function renderBar() {
+  if (!LASTD) return;
+  const me = LS.get("bar_me");
+  document.getElementById("who-joe").classList.toggle("on", me === "joe");
+  document.getElementById("who-james").classList.toggle("on", me === "james");
+  const all = [...new Set([...(LASTD.bottles || []), ...BAR.joe, ...BAR.james])];
+  const owned = b => BAR.joe.has(b) || BAR.james.has(b);
+  BAR_BOTTLES = all.sort((a, b) => owned(b) - owned(a) || a.localeCompare(b));
+  const both = all.filter(b => BAR.joe.has(b) && BAR.james.has(b)).length;
+  document.getElementById("bar-summary").textContent = `Joe has ${BAR.joe.size} · James has ${BAR.james.size}${both ? ` · ${both} you both have` : ""}` + (me ? "" : " · Tap Joe or James above to start checking bottles.");
+  document.getElementById("bar-list").innerHTML = BAR_BOTTLES.map((b, i) => `
+    <div class="barrow"><div class="faces"><img src="head-joe.webp" class="${BAR.joe.has(b) ? "has" : ""}" alt=""><img src="head-james.webp" class="${BAR.james.has(b) ? "has" : ""}" alt=""></div>
+      <div class="name">${omgTag(b)}${esc(b)}</div>
+      ${me ? (BAR[me].has(b) ? `<button onclick="toggleBar(${i})">Finished it</button>` : `<button class="got" onclick="toggleBar(${i})">I bought it</button>`) : ""}
+    </div>`).join("");
+}
 // Apple Maps directions to a store ("Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)")
 function dirUrl(x) {
   const m = String(x.store || "").match(/\(([^()]*)\)\s*$/);
@@ -232,6 +316,7 @@ async function load(useCache) {
   try {
     const d = useCache && LASTD ? JSON.parse(JSON.stringify(LASTD)) : await getData();
     LASTD = JSON.parse(JSON.stringify(d));
+    if (!useCache) await loadBar(d);
     // search: every word must appear in the bottle name or the store's name/address (so a city works)
     const words = (document.getElementById("q").value || "").toLowerCase().split(/\s+/).filter(Boolean);
     const match = x => words.every(w => `${x.bottle} ${x.store} ${x.chain || ""}`.toLowerCase().includes(w));
@@ -254,7 +339,7 @@ async function load(useCache) {
     document.getElementById("n").textContent = d.in_stock.length;
     document.getElementById("hits").innerHTML = d.in_stock.length ? d.in_stock.map(h => `
       <div class="hit${isRare(h.bottle) ? " rare" : ""}">
-        <div class="bottle">${omgTag(h.bottle)}${esc(h.bottle)}</div>
+        <div class="bottle">${omgTag(h.bottle)}${esc(h.bottle)}${heads(h.bottle)}</div>
         <div class="store">${esc(h.store)}${h.miles != null ? ` <span class="miles">· ${h.miles} mi from ${esc(d.home || "home")}</span>` : ""}</div>
         <div class="row">
           ${h.kind === "new" ? `<span class="pill low">Newly listed · call ahead</span>` : h.level ? `<span class="pill ${h.level === "LOW" ? "low" : "high"}">${h.level === "LOW" ? "Low stock · orderable" : "Orderable now"}</span>` : `<span class="pill high">Orderable now</span>`}
@@ -293,13 +378,14 @@ async function load(useCache) {
     document.getElementById("history").innerHTML = hist.length ? `<div class="hist">${hist.map(f => `
       <div class="hrow${isRare(f.bottle) ? " rare" : ""}">
         <div class="when">${shortWhen(f.first_seen)}</div>
-        <div class="what"><div>${omgTag(f.bottle)}<b>${esc(f.bottle)}</b> ${money(f.price)} ${f.open ? '<span class="pill high">now</span>' : ""}</div>
+        <div class="what"><div>${omgTag(f.bottle)}<b>${esc(f.bottle)}</b>${heads(f.bottle)} ${money(f.price)} ${f.open ? '<span class="pill high">now</span>' : ""}</div>
         <div>${esc(f.store)}${f.miles != null ? ` · ${f.miles} mi` : ""}</div></div>
         <div class="acts"><a href="${esc(f.url)}" target="_blank" rel="noopener">View</a>${dirBtn(f)}</div>
       </div>`).join("")}</div>` : `<div class="empty">${words.length ? "No past finds match your search." : "No finds yet. History of every drop will show up here."}</div>`;
     const note = document.getElementById("q-note");
     note.hidden = !words.length;
     note.textContent = words.length ? `Showing matches for "${document.getElementById("q").value.trim()}": ${d.in_stock.length} new, ${d.maybes.length} maybes, ${d.history.length} past finds.` : "";
+    if (!document.getElementById("tab-bar").hidden) renderBar();
 
     document.getElementById("bottles").innerHTML = d.bottles.map(b => `<span class="chip">${esc(b)}</span>`).join("");
     const s = d.stores, parts = [];
@@ -321,7 +407,7 @@ function renderMaybes() {
   const list = MAYBES.filter(m => !f || m.bottle === f);
   const shown = MB_ALL || (document.getElementById("q").value || "").trim() ? list : list.slice(0, 20);
   document.getElementById("maybes").innerHTML = list.length ? `<div class="hist">${shown.map(m => `
-    <div class="mb${isRare(m.bottle) ? " rare" : ""}"><div class="what"><div>${omgTag(m.bottle)}<b>${esc(m.bottle)}</b> ${money(m.price)}</div>
+    <div class="mb${isRare(m.bottle) ? " rare" : ""}"><div class="what"><div>${omgTag(m.bottle)}<b>${esc(m.bottle)}</b>${heads(m.bottle)} ${money(m.price)}</div>
       <div>${esc(m.store)}${m.miles != null ? ` · ${m.miles} mi` : ""}</div></div>
       <div class="acts">${m.phone ? `<a href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(m.url)}" target="_blank" rel="noopener">View</a>${dirBtn(m)}</div>
     </div>`).join("")}</div>` + (list.length > shown.length ? `<button class="btn" style="width:100%;margin-top:8px" onclick="MB_ALL=true;renderMaybes()">Show all ${list.length}</button>` : "")
@@ -345,7 +431,7 @@ async function nearbySearch() {
       (hits.length ? `Found ${hits.length} listing${hits.length === 1 ? "" : "s"}, nearest stores first.` : "None of your bottles show up there right now.") +
       (d.stores_checked ? ` <a href="#" onclick="document.getElementById('nb-stores').hidden=!document.getElementById('nb-stores').hidden;return false">Which stores?</a><span id="nb-stores" hidden><br>${d.store_names.map(esc).join(" · ")}</span>` : "");
     out.innerHTML = hits.length ? `<div class="hist">${hits.map(h => `
-      <div class="mb${isRare(h.bottle) ? " rare" : ""}"><div class="what"><div>${omgTag(h.bottle)}<b>${esc(h.bottle)}</b> ${money(h.price)} ${h.orderable ? '<span class="pill high">orderable</span>' : '<span class="pill low">call first</span>'}</div>
+      <div class="mb${isRare(h.bottle) ? " rare" : ""}"><div class="what"><div>${omgTag(h.bottle)}<b>${esc(h.bottle)}</b>${heads(h.bottle)} ${money(h.price)} ${h.orderable ? '<span class="pill high">orderable</span>' : '<span class="pill low">call first</span>'}</div>
         <div>${esc(h.store)}${h.state ? ", " + esc(h.state) : ""}</div></div>
         <div class="acts">${h.phone ? `<a href="tel:${esc(h.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(h.url)}" target="_blank" rel="noopener">View</a><a href="https://maps.apple.com/?daddr=${encodeURIComponent(`${h.chain}, ${h.store.replace(/^.*\(|\)$/g, "")}, ${h.state}`)}" target="_blank" rel="noopener">🧭 Directions</a></div>
       </div>`).join("")}</div>` : "";
@@ -359,6 +445,9 @@ function showTab(t) {
   document.getElementById("tab-drops").hidden = t !== "drops";
   document.getElementById("tab-trivia").hidden = t !== "trivia";
   document.getElementById("tab-nearby").hidden = t !== "nearby";
+  document.getElementById("tab-bar").hidden = t !== "bar";
+  document.getElementById("tabbtn-bar").classList.toggle("on", t === "bar");
+  if (t === "bar") renderBar();
   document.getElementById("tabbtn-drops").classList.toggle("on", t === "drops");
   document.getElementById("tabbtn-trivia").classList.toggle("on", t === "trivia");
   document.getElementById("tabbtn-nearby").classList.toggle("on", t === "nearby");
@@ -513,7 +602,7 @@ async function loadTrivia() {
 }
 
 load();
-if (LS.get("tab") === "trivia" || LS.get("tab") === "nearby") showTab(LS.get("tab"));
+if (["trivia", "nearby", "bar"].includes(LS.get("tab"))) showTab(LS.get("tab"));
 setInterval(load, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>

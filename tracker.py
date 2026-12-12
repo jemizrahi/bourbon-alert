@@ -205,13 +205,22 @@ ALBERTSONS_SITES = {"safeway": "https://www.safeway.com", "albertsons": "https:/
                     "haggen": "https://www.haggen.com"}
 
 
-def check_albertsons_family(cfg, bottles):
-    """Best-effort. These sites' search isn't a public API; it may block or change at any time."""
+def check_albertsons_family(cfg, bottles, state):
+    """Best-effort. These sites' search isn't a public API; it may block or change at any time.
+    Checks a rotating slice of stores each run (stores_per_run) so a run stays short."""
     results = []
-    terms = sorted({b["search"] for b in bottles})
-    for store in cfg["stores"]:
-        if not store.get("id"):
-            continue
+    terms = cfg.get("terms") or sorted({b["search"] for b in bottles})
+    stores = [s for s in cfg["stores"] if s.get("id")]
+    if not stores:
+        return results
+    per_run = max(1, int(cfg.get("stores_per_run", 12)))
+    start = state.get("ab_offset", 0) % len(stores)
+    batch = (stores + stores)[start:start + min(per_run, len(stores))]
+    state["ab_offset"] = (start + len(batch)) % len(stores)
+    state["ab_checked"] = [s["id"] for s in batch]
+    log(f"  {len(batch)} of {len(stores)} stores this run, {len(terms)} searches each")
+    failures = 0
+    for store in batch:
         site = ALBERTSONS_SITES.get(store["banner"].lower(), ALBERTSONS_SITES["safeway"])
         label = store.get("label") or f'{store["banner"].title()} #{store["id"]}'
         for term in terms:
@@ -226,6 +235,10 @@ def check_albertsons_family(cfg, bottles):
                            retries=1)
             except Exception as e:
                 log(f"  {label} '{term}': blocked or failed ({e})")
+                failures += 1
+                if failures >= 3:
+                    log("  Safeway/Albertsons/Haggen look blocked; stopping for this run.")
+                    return results
                 break
             docs = (((res or {}).get("primaryProducts") or {}).get("response") or {}).get("docs", [])
             for d in docs:
@@ -640,7 +653,14 @@ def main():
     # 4. Safeway / Albertsons / Haggen (experimental)
     if cfg.get("albertsons_family", {}).get("enabled"):
         log("Checking Safeway / Albertsons / Haggen (experimental)...")
-        hits += check_albertsons_family(cfg["albertsons_family"], bottles)
+        hits += check_albertsons_family(cfg["albertsons_family"], bottles, state)
+        # stores not checked this run keep their last finds, so they don't flip to sold out
+        checked = set(state.get("ab_checked", []))
+        have = {h["key"] for h in hits}
+        for f in state.get("history", []):
+            k = f.get("key", "")
+            if f.get("open") and k.startswith("AB:") and k.rsplit("@", 1)[-1] not in checked and k not in have:
+                hits.append({x: f.get(x) for x in ("key", "bottle", "store", "chain", "price", "url")})
 
     # 5. Alert on new finds (push + texts) and keep a history for the web app
     seen = state.get("alerted", {})

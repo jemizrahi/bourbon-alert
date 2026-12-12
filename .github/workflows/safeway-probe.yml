@@ -6,11 +6,13 @@ jobs:
     steps:
       - name: Probe Safeway, Albertsons and Haggen search
         run: |
+          set +e
+          touch body.txt
           for site in www.safeway.com www.albertsons.com www.haggen.com; do
             echo "=== $site"
-            curl -s -m 20 -o body.txt -w "HTTP %{http_code}\n" -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" \
+            curl -s -m 30 -o body.txt -w "HTTP %{http_code}\n" -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" \
               -H "Accept: application/json" \
               "https://$site/abs/pub/xapi/pgmsearch/v1/search/products?request-id=1&url=https://$site&pageurl=https://$site&pagename=search&rows=5&start=0&search-type=keyword&storeid=1586&q=weller&channel=instore&banner=safeway" || echo "curl failed"
             head -c 300 body.txt; echo
-            curl -s -m 20 -o /dev/null -w "homepage HTTP %{http_code}\n" -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "https://$site/" || echo "homepage curl failed"
+            curl -s -m 30 -o /dev/null -w "homepage HTTP %{http_code}\n" -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "https://$site/" || echo "homepage curl failed"
           done

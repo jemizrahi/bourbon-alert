@@ -491,7 +491,7 @@ def save_json(path, data):
 #   - working code (and not a yearly release): one local name search a day, plus a weekly
 #     out-of-state search to catch label/code changes
 #   - in its release season: every run
-#   - Golden Goose / OMG out of season: twice a day (7am and 5pm)
+#   - Golden Goose / OMG out of season: every other run
 #   - everything else out of season: every third run
 def bottle_plan(b, cfg, local, code_ok):
     tier = ("golden" if b["name"] in cfg.get("golden", []) else
@@ -508,7 +508,7 @@ def bottle_plan(b, cfg, local, code_ok):
     elif in_season:
         local_due, lookup_due, why = True, True, "in season"
     elif tier in ("golden", "rare"):
-        local_due, lookup_due, why = local.hour in (7, 17), True, "rare, twice a day"
+        local_due, lookup_due, why = local.hour % 2 == 1, True, "rare, every other run"
     else:
         local_due, lookup_due, why = local.hour % 3 == 2, True, "every third run"
     return {"tier": tier, "local": local_due, "lookup": lookup_due, "why": why}
@@ -595,9 +595,17 @@ def main():
     if used + len(local_terms) * len(sweep) > CALL_BUDGET:
         log(f"Skipping name searches this run: {used} Kroger calls used today (budget {CALL_BUDGET}).")
         local_terms = []
+    # stores beyond common_alert_miles only matter for the rare stuff (nobody drives to
+    # Burlington for a Blanton's), so they only get the Golden Goose / OMG searches
+    far_miles = cfg.get("common_alert_miles", 50)
+    far = {sid for sid in sweep if (miles_from_home(stores[sid], cfg) or 0) > far_miles}
+    rare_terms = sorted({b["search"] for b in bottles if plans[b["name"]]["local"]
+                         and plans[b["name"]]["tier"] in ("golden", "rare")})
     log(f"Name-searching {len(local_terms)} of {len({b['search'] for b in bottles})} terms "
         f"at {len(sweep)} stores (calls used today so far: {used}).")
-    found = kr.discover_products(bottles, sweep, local_terms)
+    found = kr.discover_products(bottles, [sid for sid in sweep if sid not in far], local_terms)
+    if far and local_terms:
+        found.update(kr.discover_products(bottles, sorted(far), [t for t in rare_terms if t in local_terms]))
     # Product IDs (UPCs) are the same at every store, so once a bottle is learned from a Kroger
     # store anywhere in the country, it gets checked at every local store, every run.
     # (Kroger's store-less national search leaves out alcohol, so we use real stores elsewhere.)
@@ -789,12 +797,21 @@ def main():
     history = state.get("history", [])
     open_finds = {f["key"]: f for f in history if f.get("open")}
     new_by_bottle = {}
+    rare, golden = set(cfg.get("rare", [])), set(cfg.get("golden", []))
+    far_miles = cfg.get("common_alert_miles", 50)
+    quiet = 0
     for h in hits:
         if now() - seen.get(h["key"], 0) > REALERT_HOURS * 3600:
-            new_by_bottle.setdefault(h["bottle"], []).append(h)
             seen[h["key"]] = now()
+            store = stores.get(h["key"].rsplit("@", 1)[-1]) or {}
+            if (h["bottle"] not in rare and h["bottle"] not in golden
+                    and (miles_from_home(store, cfg) or 0) > far_miles):
+                quiet += 1          # common bottle far from home: in the app, but no push
+                continue
+            new_by_bottle.setdefault(h["bottle"], []).append(h)
+    if quiet:
+        log(f"  {quiet} find(s) of common bottles more than {far_miles} miles away: app only, no push.")
     # one alert per bottle (listing up to 3 stores), at most MAX_ALERTS per run
-    rare, golden = set(cfg.get("rare", [])), set(cfg.get("golden", []))
     for i, (bottle, group) in enumerate(sorted(new_by_bottle.items(), key=lambda kv: (kv[0] not in golden, kv[0] not in rare, kv[0]))):
         if i >= MAX_ALERTS:
             log(f"  {len(new_by_bottle) - MAX_ALERTS} more bottle(s) found; see the web app.")

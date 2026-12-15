@@ -1518,5 +1518,7 @@
     "title": "Bourbon Drop Alert",
     "history_days": 30
   },
-  "_schedule_comment": "Per-bottle 'season' = months (1-12) when that release usually hits shelves: name searches run every hour then. 'yearly' = the product code changes with each year's release, so keep name-searching even when a code is known."
+  "_schedule_comment": "Per-bottle 'season' = months (1-12) when that release usually hits shelves: name searches run every hour then. 'yearly' = the product code changes with each year's release, so keep name-searching even when a code is known.",
+  "common_alert_miles": 50,
+  "_common_alert_comment": "Bottles not on the Golden Goose or OMG lists only push an alert within this many miles of home; farther finds still show in the app."
 }

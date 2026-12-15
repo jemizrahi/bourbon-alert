@@ -812,7 +812,8 @@ def main():
     if quiet:
         log(f"  {quiet} find(s) of common bottles more than {far_miles} miles away: app only, no push.")
     # one alert per bottle (listing up to 3 stores), at most MAX_ALERTS per run
-    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items(), key=lambda kv: (kv[0] not in golden, kv[0] not in rare, kv[0]))):
+    favs = set(cfg.get("favorites", []))   # shared favorites: first in line after Golden Goose, with a star
+    for i, (bottle, group) in enumerate(sorted(new_by_bottle.items(), key=lambda kv: (kv[0] not in golden, kv[0] not in favs, kv[0] not in rare, kv[0]))):
         if i >= MAX_ALERTS:
             log(f"  {len(new_by_bottle) - MAX_ALERTS} more bottle(s) found; see the web app.")
             break
@@ -822,6 +823,8 @@ def main():
         more = f"\n+{len(group) - 3} more stores" if len(group) > 3 else ""
         orderable_now = any(g.get("kind") == "orderable" for g in group)
         title = f"{bottle} orderable now!{price}" if orderable_now else f"{bottle} newly listed{price}"
+        if bottle in favs:
+            title = "⭐ " + title
         note = "" if orderable_now else "\nNot orderable online - call the store."
         try:
             push(topic, title, "\n".join(lines) + more + note, first["url"], dry, rare=bottle in rare, golden=bottle in golden)

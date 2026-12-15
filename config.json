@@ -315,7 +315,8 @@
         2,
         3,
         4
-      ]
+      ],
+      "yearly": true
     },
     {
       "name": "Jack Daniel's 10 Year",
@@ -328,7 +329,8 @@
         2,
         3,
         4
-      ]
+      ],
+      "yearly": true
     },
     {
       "name": "Old Forester 1924",
@@ -626,7 +628,8 @@
         2,
         3,
         4
-      ]
+      ],
+      "yearly": true
     },
     {
       "name": "BTAC: George T. Stagg",
@@ -807,7 +810,8 @@
       "0008218400638": "Jack Daniel's 12 Year",
       "0008218400726": "Jack Daniel's 14 Year",
       "0008024400940": "Blanton's Straight From the Barrel",
-      "0008112800341": "Old Forester 1924"
+      "0008112800341": "Old Forester 1924",
+      "0008218400900": "Jack Daniel's 12 Year"
     }
   },
   "albertsons_family": {

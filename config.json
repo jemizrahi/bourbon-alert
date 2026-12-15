@@ -1,56 +1,781 @@
 {
   "_comment": "Edit this file to change what the tracker watches. Bottle 'match' words must ALL appear in the store's product name (case-insensitive); 'exclude' words must not.",
-
   "bottles": [
-    {"name": "Pappy Van Winkle 23 Year", "search": "Pappy Van Winkle Bourbon", "match": ["pappy", "23"]},
-    {"name": "Pappy Van Winkle 20 Year", "search": "Pappy Van Winkle Bourbon", "match": ["pappy", "20"]},
-    {"name": "Pappy Van Winkle 15 Year", "search": "Pappy Van Winkle Bourbon", "match": ["pappy", "15"]},
-    {"name": "Van Winkle Family Reserve Rye 13 Year", "search": "Van Winkle Rye", "match": ["van winkle", "rye"]},
-    {"name": "Van Winkle Special Reserve 12 Year", "search": "Van Winkle Special Reserve Bourbon", "match": ["van winkle", "12"], "exclude": ["pappy", "old rip"]},
-    {"name": "Old Rip Van Winkle 10 Year", "search": "Old Rip Van Winkle Bourbon", "match": ["old rip"]},
-    {"name": "Stagg Jr. (Stagg)",               "search": "Stagg Bourbon",          "match": ["stagg"],                 "exclude": ["george t"]},
-    {"name": "Weller 12 Year",                  "search": "Weller Bourbon",         "match": ["weller", "12"]},
-    {"name": "Weller Full Proof",               "search": "Weller Bourbon",         "match": ["weller", "full proof"]},
-    {"name": "Weller Single Barrel",            "search": "Weller Bourbon",         "match": ["weller", "single barrel"]},
-    {"name": "Weller C.Y.P.B.",                 "search": "Weller Bourbon",         "match": ["weller", "cypb"]},
-    {"name": "Weller Antique 107",              "search": "Weller Bourbon",         "match": ["weller", "antique"]},
-    {"name": "Weller Special Reserve",          "search": "Weller Bourbon",         "match": ["weller", "special reserve"]},
-    {"name": "Blanton's Gold",                  "search": "Blanton's Bourbon",        "match": ["blanton", "gold"]},
-    {"name": "Blanton's Original",              "search": "Blanton's Bourbon",        "match": ["blanton"],               "exclude": ["gold", "straight from", "special reserve"]},
-    {"name": "E.H. Taylor Small Batch",         "search": "E.H. Taylor Bourbon",    "match": ["taylor", "small batch"], "exclude": ["old taylor"]},
-    {"name": "E.H. Taylor Single Barrel",       "search": "E.H. Taylor Bourbon",    "match": ["taylor", "single barrel"], "exclude": ["old taylor"]},
-    {"name": "E.H. Taylor Barrel Proof",        "search": "E.H. Taylor Bourbon",    "match": ["taylor", "barrel proof"], "exclude": ["old taylor"]},
-    {"name": "Eagle Rare 12",                   "search": "Eagle Rare Bourbon",     "match": ["eagle rare", "12"]},
-    {"name": "Eagle Rare 10",                   "search": "Eagle Rare Bourbon",     "match": ["eagle rare"],            "exclude": ["12", "17"]},
-    {"name": "Elmer T. Lee",                    "search": "Elmer T Lee Bourbon",    "match": ["elmer"]},
-    {"name": "Rock Hill Farms",                 "search": "Rock Hill Farms Bourbon","match": ["rock hill"]},
-    {"name": "Elijah Craig 18",                 "search": "Elijah Craig Bourbon",   "match": ["elijah craig", "18"]},
-    {"name": "Elijah Craig Barrel Proof",       "search": "Elijah Craig Bourbon",   "match": ["elijah craig", "barrel proof"]},
-    {"name": "Larceny Barrel Proof",            "search": "Larceny Bourbon",        "match": ["larceny", "barrel proof"]},
-    {"name": "Old Forester Birthday Bourbon",   "search": "Old Forester Birthday Bourbon",   "match": ["old forester", "birthday"]},
-    {"name": "Four Roses Limited Edition",      "search": "Four Roses Limited Edition",     "match": ["four roses", "limited edition"]},
-    {"name": "Russell's Reserve 13",            "search": "Russell's Reserve Bourbon", "match": ["russell", "13"]},
-    {"name": "Michter's 10 Year",               "search": "Michter's 10",      "match": ["michter", "10"]},
-
-    {"name": "BTAC: George T. Stagg",           "search": "George T Stagg Bourbon", "match": ["george t", "stagg"]},
-    {"name": "BTAC: William Larue Weller",      "search": "William Larue Weller Bourbon", "match": ["larue"]},
-    {"name": "BTAC: Eagle Rare 17",             "search": "Eagle Rare Bourbon",     "match": ["eagle rare", "17"]},
-    {"name": "BTAC: Sazerac Rye 18",            "search": "Sazerac 18 Rye",     "match": ["sazerac", "18"]},
-    {"name": "BTAC: Thomas H. Handy",           "search": "Thomas H Handy Rye", "match": ["handy"]}
+    {
+      "name": "Pappy Van Winkle 23 Year",
+      "search": "Pappy Van Winkle Bourbon",
+      "match": [
+        "pappy",
+        "23"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Pappy Van Winkle 20 Year",
+      "search": "Pappy Van Winkle Bourbon",
+      "match": [
+        "pappy",
+        "20"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Pappy Van Winkle 15 Year",
+      "search": "Pappy Van Winkle Bourbon",
+      "match": [
+        "pappy",
+        "15"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Van Winkle Family Reserve Rye 13 Year",
+      "search": "Van Winkle Rye",
+      "match": [
+        "van winkle",
+        "rye"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Van Winkle Special Reserve 12 Year",
+      "search": "Van Winkle Special Reserve Bourbon",
+      "match": [
+        "van winkle",
+        "12"
+      ],
+      "exclude": [
+        "pappy",
+        "old rip"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Old Rip Van Winkle 10 Year",
+      "search": "Old Rip Van Winkle Bourbon",
+      "match": [
+        "old rip"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Stagg Jr. (Stagg)",
+      "search": "Stagg Bourbon",
+      "match": [
+        "stagg"
+      ],
+      "exclude": [
+        "george t"
+      ]
+    },
+    {
+      "name": "Weller Millennium",
+      "search": "Weller Millennium",
+      "match": [
+        "weller",
+        "millennium"
+      ]
+    },
+    {
+      "name": "Weller 12 Year",
+      "search": "Weller Bourbon",
+      "match": [
+        "weller",
+        "12"
+      ]
+    },
+    {
+      "name": "Weller Full Proof",
+      "search": "Weller Bourbon",
+      "match": [
+        "weller",
+        "full proof"
+      ]
+    },
+    {
+      "name": "Weller Single Barrel",
+      "search": "Weller Bourbon",
+      "match": [
+        "weller",
+        "single barrel"
+      ]
+    },
+    {
+      "name": "Weller C.Y.P.B.",
+      "search": "Weller Bourbon",
+      "match": [
+        "weller",
+        "cypb"
+      ]
+    },
+    {
+      "name": "Weller Antique 107",
+      "search": "Weller Bourbon",
+      "match": [
+        "weller",
+        "antique"
+      ]
+    },
+    {
+      "name": "Weller Special Reserve",
+      "search": "Weller Bourbon",
+      "match": [
+        "weller",
+        "special reserve"
+      ]
+    },
+    {
+      "name": "Blanton's Straight From the Barrel",
+      "search": "Blanton's Bourbon",
+      "match": [
+        "blanton",
+        "straight from"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Blanton's Gold",
+      "search": "Blanton's Bourbon",
+      "match": [
+        "blanton",
+        "gold"
+      ]
+    },
+    {
+      "name": "Blanton's Original",
+      "search": "Blanton's Bourbon",
+      "match": [
+        "blanton"
+      ],
+      "exclude": [
+        "gold",
+        "straight from",
+        "special reserve"
+      ]
+    },
+    {
+      "name": "E.H. Taylor Straight Rye",
+      "search": "E.H. Taylor Rye",
+      "match": [
+        "taylor",
+        "rye"
+      ],
+      "exclude": [
+        "old taylor",
+        "barrel proof"
+      ]
+    },
+    {
+      "name": "Russell's Reserve 15",
+      "search": "Russell's Reserve Bourbon",
+      "match": [
+        "russell",
+        "15"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Parker's Heritage Collection",
+      "search": "Parker's Heritage Collection",
+      "match": [
+        "parker",
+        "heritage"
+      ],
+      "season": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Heaven Hill Heritage Collection",
+      "search": "Heaven Hill Heritage Collection",
+      "match": [
+        "heaven hill",
+        "heritage"
+      ],
+      "season": [
+        3,
+        4,
+        5
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Old Fitzgerald Bottled-in-Bond",
+      "search": "Old Fitzgerald Bottled in Bond",
+      "match": [
+        "old fitzgerald"
+      ],
+      "season": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        1
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Maker's Mark Cellar Aged",
+      "search": "Maker's Mark Cellar Aged",
+      "match": [
+        "maker",
+        "cellar"
+      ],
+      "season": [
+        9,
+        10,
+        11
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Wild Turkey Master's Keep",
+      "search": "Wild Turkey Master's Keep",
+      "match": [
+        "master",
+        "keep"
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Knob Creek 18 Year",
+      "search": "Knob Creek 18 Year",
+      "match": [
+        "knob creek",
+        "18"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Jack Daniel's 12 Year",
+      "search": "Jack Daniel's 12 Year",
+      "match": [
+        "jack daniel",
+        "12 year"
+      ],
+      "season": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Jack Daniel's 10 Year",
+      "search": "Jack Daniel's 10 Year",
+      "match": [
+        "jack daniel",
+        "10 year"
+      ],
+      "season": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Booker's",
+      "search": "Booker's Bourbon",
+      "match": [
+        "booker"
+      ]
+    },
+    {
+      "name": "Henry McKenna 10 Year",
+      "search": "Henry McKenna 10 Year",
+      "match": [
+        "mckenna",
+        "10"
+      ]
+    },
+    {
+      "name": "Old Forester 1924",
+      "search": "Old Forester 1924",
+      "match": [
+        "old forester",
+        "1924"
+      ]
+    },
+    {
+      "name": "Hancock's President's Reserve",
+      "search": "Hancock's President's Reserve",
+      "match": [
+        "hancock"
+      ]
+    },
+    {
+      "name": "BTAC: E.H. Taylor Bottled-in-Bond",
+      "search": "E.H. Taylor Bourbon",
+      "match": [
+        "taylor",
+        "bottled in bond"
+      ],
+      "exclude": [
+        "old taylor",
+        "small batch",
+        "single barrel",
+        "barrel proof",
+        "rye"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "E.H. Taylor 18 Year Marriage",
+      "search": "E.H. Taylor Bourbon",
+      "match": [
+        "taylor",
+        "marriage"
+      ]
+    },
+    {
+      "name": "E.H. Taylor Small Batch",
+      "search": "E.H. Taylor Bourbon",
+      "match": [
+        "taylor",
+        "small batch"
+      ],
+      "exclude": [
+        "old taylor"
+      ]
+    },
+    {
+      "name": "E.H. Taylor Single Barrel",
+      "search": "E.H. Taylor Bourbon",
+      "match": [
+        "taylor",
+        "single barrel"
+      ],
+      "exclude": [
+        "old taylor"
+      ]
+    },
+    {
+      "name": "E.H. Taylor Barrel Proof Rye",
+      "search": "E.H. Taylor Rye",
+      "match": [
+        "taylor",
+        "barrel proof",
+        "rye"
+      ],
+      "exclude": [
+        "old taylor"
+      ]
+    },
+    {
+      "name": "E.H. Taylor Barrel Proof",
+      "search": "E.H. Taylor Bourbon",
+      "match": [
+        "taylor",
+        "barrel proof"
+      ],
+      "exclude": [
+        "old taylor",
+        "rye"
+      ]
+    },
+    {
+      "name": "Eagle Rare 25",
+      "search": "Eagle Rare Bourbon",
+      "match": [
+        "eagle rare",
+        "25"
+      ],
+      "season": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Double Eagle Very Rare",
+      "search": "Double Eagle Very Rare",
+      "match": [
+        "double eagle"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Eagle Rare 12",
+      "search": "Eagle Rare Bourbon",
+      "match": [
+        "eagle rare",
+        "12"
+      ]
+    },
+    {
+      "name": "Eagle Rare 10",
+      "search": "Eagle Rare Bourbon",
+      "match": [
+        "eagle rare"
+      ],
+      "exclude": [
+        "12",
+        "17",
+        "25",
+        "double"
+      ]
+    },
+    {
+      "name": "Elmer T. Lee",
+      "search": "Elmer T Lee Bourbon",
+      "match": [
+        "elmer"
+      ]
+    },
+    {
+      "name": "Rock Hill Farms",
+      "search": "Rock Hill Farms Bourbon",
+      "match": [
+        "rock hill"
+      ]
+    },
+    {
+      "name": "Elijah Craig 18",
+      "search": "Elijah Craig Bourbon",
+      "match": [
+        "elijah craig",
+        "18"
+      ]
+    },
+    {
+      "name": "Elijah Craig Barrel Proof",
+      "search": "Elijah Craig Bourbon",
+      "match": [
+        "elijah craig",
+        "barrel proof"
+      ]
+    },
+    {
+      "name": "Larceny Barrel Proof",
+      "search": "Larceny Bourbon",
+      "match": [
+        "larceny",
+        "barrel proof"
+      ]
+    },
+    {
+      "name": "Old Forester Birthday Bourbon",
+      "search": "Old Forester Birthday Bourbon",
+      "match": [
+        "old forester",
+        "birthday"
+      ],
+      "season": [
+        9,
+        10,
+        11
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Four Roses Limited Edition",
+      "search": "Four Roses Limited Edition",
+      "match": [
+        "four roses",
+        "limited edition"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Russell's Reserve 13",
+      "search": "Russell's Reserve Bourbon",
+      "match": [
+        "russell",
+        "13"
+      ],
+      "season": [
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Michter's 25 Year",
+      "search": "Michter's Bourbon",
+      "match": [
+        "michter",
+        "25"
+      ]
+    },
+    {
+      "name": "Michter's 20 Year",
+      "search": "Michter's Bourbon",
+      "match": [
+        "michter",
+        "20"
+      ]
+    },
+    {
+      "name": "Michter's Toasted Barrel",
+      "search": "Michter's Bourbon",
+      "match": [
+        "michter",
+        "toasted"
+      ]
+    },
+    {
+      "name": "Michter's 10 Year Rye",
+      "search": "Michter's Bourbon",
+      "match": [
+        "michter",
+        "10",
+        "rye"
+      ]
+    },
+    {
+      "name": "Michter's 10 Year",
+      "search": "Michter's Bourbon",
+      "match": [
+        "michter",
+        "10"
+      ],
+      "exclude": [
+        "rye",
+        "toasted",
+        "20",
+        "25"
+      ]
+    },
+    {
+      "name": "King of Kentucky",
+      "search": "King of Kentucky Bourbon",
+      "match": [
+        "king of kentucky"
+      ],
+      "season": [
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Jack Daniel's 14 Year",
+      "search": "Jack Daniel's 14 Year",
+      "match": [
+        "jack daniel",
+        "14 year"
+      ],
+      "season": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "BTAC: George T. Stagg",
+      "search": "George T Stagg Bourbon",
+      "match": [
+        "george t",
+        "stagg"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "BTAC: William Larue Weller",
+      "search": "William Larue Weller Bourbon",
+      "match": [
+        "larue"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "BTAC: Eagle Rare 17",
+      "search": "Eagle Rare Bourbon",
+      "match": [
+        "eagle rare",
+        "17"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "BTAC: Sazerac Rye 18",
+      "search": "Sazerac 18 Rye",
+      "match": [
+        "sazerac",
+        "18"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "BTAC: Thomas H. Handy",
+      "search": "Thomas H Handy Rye",
+      "match": [
+        "handy"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ]
+    }
   ],
-
   "kroger": {
     "_comment": "Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.",
-    "chains": ["FRED MEYER", "FRED", "QFC"],
-    "counties": ["KING", "PIERCE", "SNOHOMISH", "THURSTON", "SKAGIT"],
-    "search_zips": ["98101", "98125", "98004", "98052", "98027", "98032", "98003", "98002", "98070",
-                    "98201", "98036", "98270", "98272", "98290", "98012",
-                    "98402", "98444", "98371", "98335", "98390", "98391", "98338",
-                    "98501", "98503", "98512", "98597", "98273", "98233", "98221", "98284"],
+    "chains": [
+      "FRED MEYER",
+      "FRED",
+      "QFC"
+    ],
+    "counties": [
+      "KING",
+      "PIERCE",
+      "SNOHOMISH",
+      "THURSTON",
+      "SKAGIT"
+    ],
+    "search_zips": [
+      "98101",
+      "98125",
+      "98004",
+      "98052",
+      "98027",
+      "98032",
+      "98003",
+      "98002",
+      "98070",
+      "98201",
+      "98036",
+      "98270",
+      "98272",
+      "98290",
+      "98012",
+      "98402",
+      "98444",
+      "98371",
+      "98335",
+      "98390",
+      "98391",
+      "98338",
+      "98501",
+      "98503",
+      "98512",
+      "98597",
+      "98273",
+      "98233",
+      "98221",
+      "98284"
+    ],
     "radius_miles": 12,
     "_lookup_comment": "Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.",
-    "lookup_zips": ["40202", "40507", "45202", "43215", "46204", "48226", "60607", "90012", "92101", "85004", "85701", "89101"],
-    "_known_comment": "Kroger product codes found on kroger.com / fredmeyer.com / qfc.com product pages (the 13 digits at the end of the web address). Same code at every Kroger store.",
+    "lookup_zips": [
+      "40202",
+      "40507",
+      "45202",
+      "43215",
+      "46204",
+      "48226",
+      "60607",
+      "90012",
+      "92101",
+      "85004",
+      "85701",
+      "89101"
+    ],
+    "_known_comment": "Kroger product codes (UPC without its last check digit, 13 digits) from Kroger-family product pages (kroger.com, ralphs.com, marianos.com, qfc.com ...) and state liquor price lists. Same code at every Kroger store. Checked at every store every run; a code not seen anywhere for 60 days is re-verified automatically.",
     "known_codes": {
       "0008931912378": "Pappy Van Winkle 23 Year",
       "0008931912374": "Pappy Van Winkle 20 Year",
@@ -72,155 +797,743 @@
       "0008800402136": "Eagle Rare 10",
       "0008024400773": "Elmer T. Lee",
       "0009674947221": "Elijah Craig Barrel Proof",
-      "0009674900265": "Larceny Barrel Proof"
+      "0009674900265": "Larceny Barrel Proof",
+      "0008800402784": "BTAC: George T. Stagg",
+      "0008800402595": "BTAC: William Larue Weller",
+      "0008800402144": "BTAC: Eagle Rare 17",
+      "0008800414004": "BTAC: Sazerac Rye 18",
+      "0008800400003": "BTAC: Thomas H. Handy",
+      "0008800400552": "E.H. Taylor Barrel Proof",
+      "0008024400939": "Blanton's Gold",
+      "0008800403964": "Weller Single Barrel",
+      "0008800403148": "Weller C.Y.P.B.",
+      "0008024400683": "Rock Hill Farms",
+      "0009674901018": "Elijah Craig 18",
+      "0072105900390": "Russell's Reserve 13",
+      "0085007301202": "Four Roses Limited Edition",
+      "0003938300985": "Michter's Toasted Barrel",
+      "0003938300228": "Michter's 10 Year Rye",
+      "0003938300796": "Michter's 25 Year",
+      "0008800400550": "E.H. Taylor Straight Rye",
+      "0009674920056": "Henry McKenna 10 Year",
+      "0008218400638": "Jack Daniel's 12 Year",
+      "0008218400726": "Jack Daniel's 14 Year",
+      "0008068601140": "Booker's",
+      "0008024400940": "Blanton's Straight From the Barrel",
+      "0008112800341": "Old Forester 1924"
     }
   },
-
   "albertsons_family": {
     "_comment": "Safeway, Albertsons and Haggen (all Albertsons Companies) in King, Pierce, Snohomish, Thurston and Skagit. No public API; uses the stores' own website search, which may block automated checks. Off until tested. A few stores are checked each run, rotating through the list.",
     "enabled": false,
     "subscription_key": "",
     "stores_per_run": 12,
-    "terms": ["weller", "blanton", "taylor bourbon", "eagle rare", "elijah craig", "elmer t lee", "four roses limited", "stagg", "larceny", "michter", "old forester birthday", "van winkle", "rock hill farms", "russell's reserve", "sazerac 18", "thomas h handy"],
+    "terms": [
+      "weller",
+      "blanton",
+      "taylor bourbon",
+      "eagle rare",
+      "elijah craig",
+      "elmer t lee",
+      "four roses limited",
+      "stagg",
+      "larceny",
+      "michter",
+      "old forester birthday",
+      "van winkle",
+      "rock hill farms",
+      "russell's reserve",
+      "sazerac 18",
+      "thomas h handy"
+    ],
     "stores": [
-      {"banner": "safeway", "id": "1586", "label": "Safeway 15th Ave NE (12318 15th Ave NE, Seattle)"},
-      {"banner": "safeway", "id": "1551", "label": "Safeway John St (1410 E John St, Seattle)"},
-      {"banner": "safeway", "id": "1477", "label": "Safeway Market St (1423 NW Market St, Seattle)"},
-      {"banner": "safeway", "id": "3275", "label": "Safeway Upper Queen Anne (2100 Queen Anne Ave N, Seattle)"},
-      {"banner": "safeway", "id": "1993", "label": "Safeway Madison St (2201 E Madison St, Seattle)"},
-      {"banner": "safeway", "id": "2932", "label": "Safeway California Ave SW (2622 California Ave SW, Seattle)"},
-      {"banner": "safeway", "id": "1508", "label": "Safeway Rainier Ave (3820 Rainier Ave S, Seattle)"},
-      {"banner": "safeway", "id": "219", "label": "Safeway Othello St (3900 S Othello St, Seattle)"},
-      {"banner": "safeway", "id": "1493", "label": "Safeway S 164th (4011 S 164th, Seattle)"},
-      {"banner": "safeway", "id": "2980", "label": "Safeway Brooklyn Ave (4732 Brooklyn Ave NE, Seattle)"},
-      {"banner": "safeway", "id": "1062", "label": "Safeway 42nd Ave SW (4754 42nd Ave SW, Seattle)"},
-      {"banner": "safeway", "id": "1885", "label": "Safeway 1st Ave W (516 1st Ave W, Seattle)"},
-      {"banner": "safeway", "id": "1550", "label": "Safeway Roosevelt Way NE (7300 Roosevelt Way NE, Seattle)"},
-      {"banner": "safeway", "id": "423", "label": "Safeway 35th Ave NE (7340 35th Ave NE, Seattle)"},
-      {"banner": "safeway", "id": "1143", "label": "Safeway 15th Ave NW (8340 15th Ave NW, Seattle)"},
-      {"banner": "safeway", "id": "1965", "label": "Safeway Rainier Ave S (9262 Rainier Ave S, Seattle)"},
-      {"banner": "safeway", "id": "1923", "label": "Safeway 28th Ave SW (9620 28th Ave SW, Seattle)"},
-      {"banner": "safeway", "id": "531", "label": "Safeway Auburn Way S (101 Auburn Way S, Auburn)"},
-      {"banner": "safeway", "id": "4483", "label": "Safeway Auburn (4010 A St, Auburn)"},
-      {"banner": "safeway", "id": "1444", "label": "Safeway Eastgate (15100 SE 38th St, Bellevue)"},
-      {"banner": "safeway", "id": "490", "label": "Safeway 140th Ave NE (1645 140th Ave NE, Bellevue)"},
-      {"banner": "safeway", "id": "1600", "label": "Safeway Bellevue Way NE (300 Bellevue Way NE, Bellevue)"},
-      {"banner": "safeway", "id": "535", "label": "Safeway Bothell Hwy (20711 Bothell Hwy, Bothell)"},
-      {"banner": "safeway", "id": "1864", "label": "Safeway Bothell Everett Hwy (24040 Bothell Everett Hwy, Bothell)"},
-      {"banner": "safeway", "id": "3120", "label": "Safeway First Ave S (12725 1st Ave S, Burien)"},
-      {"banner": "safeway", "id": "1664", "label": "Safeway SW 148th St (138 SW 148th St, Burien)"},
-      {"banner": "safeway", "id": "3540", "label": "Safeway Pacific Hwy S (21401 Pacific Hwy S, Des Moines)"},
-      {"banner": "safeway", "id": "1186", "label": "Safeway Pacific Hwy S (27035 Pacific Hwy S, Des Moines)"},
-      {"banner": "safeway", "id": "1555", "label": "Safeway S 320th St (1207 S 320th St, Federal Way)"},
-      {"banner": "safeway", "id": "477", "label": "Safeway Military Rd S (28810 Military Rd S, Federal Way)"},
-      {"banner": "safeway", "id": "3006", "label": "Safeway Highlands Dr (1451 Highlands Dr, Issaquah)"},
-      {"banner": "safeway", "id": "1624", "label": "Safeway Gilman Blvd (735 NW Gilman Blvd, Issaquah)"},
-      {"banner": "safeway", "id": "1966", "label": "Safeway Kent-Kangley (13101 SE Kent-Kangley Rd, Kent)"},
-      {"banner": "safeway", "id": "459", "label": "Safeway 108th Ave SE (20830 108th Ave SE, Kent)"},
-      {"banner": "safeway", "id": "1294", "label": "Safeway Washington Ave S (210 Washington Ave S, Kent)"},
-      {"banner": "safeway", "id": "2734", "label": "Safeway NE 137th St (10020 NE 137th St, Kirkland)"},
-      {"banner": "safeway", "id": "1142", "label": "Safeway NE 85th St (12519 NE 85th St, Kirkland)"},
-      {"banner": "safeway", "id": "526", "label": "Safeway 124th Ave NE (14444 124th Ave NE, Kirkland)"},
-      {"banner": "safeway", "id": "496", "label": "Safeway NE 24th St (15000 NE 24th St, Redmond)"},
-      {"banner": "safeway", "id": "464", "label": "Safeway Redmond Way (17246 Redmond Way, Redmond)"},
-      {"banner": "safeway", "id": "519", "label": "Safeway 140th Ave SE (17230 140th Ave SE, Renton)"},
-      {"banner": "safeway", "id": "1563", "label": "Safeway S 3rd St (200 S 3rd St, Renton)"},
-      {"banner": "safeway", "id": "366", "label": "Safeway Sunset Blvd (2725 NE Sunset Blvd, Renton)"},
-      {"banner": "safeway", "id": "3319", "label": "Safeway NE 4th St (4300 NE 4th St, Renton)"},
-      {"banner": "safeway", "id": "3213", "label": "Safeway Aurora Ave N (15332 Aurora Ave N, Shoreline)"},
-      {"banner": "safeway", "id": "497", "label": "Safeway 15th Ave NE (17202 15th Ave NE, Shoreline)"},
-      {"banner": "safeway", "id": "233", "label": "Safeway Black Diamond"},
-      {"banner": "safeway", "id": "792", "label": "Safeway Covington"},
-      {"banner": "safeway", "id": "1572", "label": "Safeway Duvall"},
-      {"banner": "safeway", "id": "494", "label": "Safeway Enumclaw"},
-      {"banner": "safeway", "id": "3500", "label": "Safeway Kenmore"},
-      {"banner": "safeway", "id": "3416", "label": "Safeway Lake Forest Park"},
-      {"banner": "safeway", "id": "1471", "label": "Safeway Maple Valley"},
-      {"banner": "safeway", "id": "558", "label": "Safeway Newcastle"},
-      {"banner": "safeway", "id": "1528", "label": "Safeway North Bend"},
-      {"banner": "safeway", "id": "555", "label": "Safeway Sammamish"},
-      {"banner": "safeway", "id": "3613", "label": "Safeway Snoqualmie"},
-      {"banner": "safeway", "id": "533", "label": "Safeway Woodinville"},
-      {"banner": "safeway", "id": "544", "label": "Safeway Bonney Lake"},
-      {"banner": "safeway", "id": "4406", "label": "Safeway Gig Harbor (11330 NW 51st Ave, Gig Harbor)"},
-      {"banner": "safeway", "id": "3321", "label": "Safeway Point Fosdick (4831 Point Fosdick Dr NW, Gig Harbor)"},
-      {"banner": "safeway", "id": "547", "label": "Safeway Graham"},
-      {"banner": "safeway", "id": "1645", "label": "Safeway Lakewood"},
-      {"banner": "safeway", "id": "3545", "label": "Safeway Milton"},
-      {"banner": "safeway", "id": "1844", "label": "Safeway Orting"},
-      {"banner": "safeway", "id": "1798", "label": "Safeway Canyon Rd E (11501 Canyon Rd E, Puyallup)"},
-      {"banner": "safeway", "id": "2640", "label": "Safeway Meridian E (13308 Meridian E, Puyallup)"},
-      {"banner": "safeway", "id": "3228", "label": "Safeway 176th St E (5616 176th St E, Puyallup)"},
-      {"banner": "safeway", "id": "422", "label": "Safeway Meridian (611 S Meridian, Puyallup)"},
-      {"banner": "safeway", "id": "2729", "label": "Safeway Shaw Rd (708 Shaw Rd E, Puyallup)"},
-      {"banner": "safeway", "id": "329", "label": "Safeway M St (1112 S M St, Tacoma)"},
-      {"banner": "safeway", "id": "1437", "label": "Safeway S 38th St (1302 S 38th St, Tacoma)"},
-      {"banner": "safeway", "id": "3305", "label": "Safeway Pacific Ave S (15805 Pacific Ave S, Tacoma)"},
-      {"banner": "safeway", "id": "1436", "label": "Safeway 72nd St E (1624 72nd St E, Tacoma)"},
-      {"banner": "safeway", "id": "3424", "label": "Safeway Proctor St (2411 N Proctor St, Tacoma)"},
-      {"banner": "safeway", "id": "1978", "label": "Safeway N Pearl St (2637 N Pearl St, Tacoma)"},
-      {"banner": "safeway", "id": "486", "label": "Safeway Bridgeport Way (3842 Bridgeport Way, Tacoma)"},
-      {"banner": "safeway", "id": "1594", "label": "Safeway S 56th St (707 S 56th St, Tacoma)"},
-      {"banner": "safeway", "id": "3411", "label": "Safeway Steilacoom Blvd (8611 Steilacoom Blvd SW, Tacoma)"},
-      {"banner": "safeway", "id": "503", "label": "Safeway 19th Ave SE (11031 19th Ave SE, Everett)"},
-      {"banner": "safeway", "id": "474", "label": "Safeway Broadway (1715 Broadway Ave, Everett)"},
-      {"banner": "safeway", "id": "1484", "label": "Safeway Rucker (4128 Rucker Ave, Everett)"},
-      {"banner": "safeway", "id": "1461", "label": "Safeway 128th St SW (520 128th St SW, Everett)"},
-      {"banner": "safeway", "id": "2645", "label": "Safeway 134th Pl SE (5802 134th Place SE, Everett)"},
-      {"banner": "safeway", "id": "3298", "label": "Safeway Evergreen Way (7601 Evergreen Way, Everett)"},
-      {"banner": "safeway", "id": "469", "label": "Safeway Mukilteo (12811 Beverly Park Rd, Lynnwood)"},
-      {"banner": "safeway", "id": "3523", "label": "Safeway Hwy 99 N (14826 Hwy 99 N, Lynnwood)"},
-      {"banner": "safeway", "id": "485", "label": "Safeway Lynnwood (19500 Hwy 99, Lynnwood)"},
-      {"banner": "safeway", "id": "1485", "label": "Safeway State Ave (1258 State Ave, Marysville)"},
-      {"banner": "safeway", "id": "471", "label": "Safeway Marysville Mall (301 Marysville Mall, Marysville)"},
-      {"banner": "safeway", "id": "458", "label": "Safeway Mill Creek (16304 Bothell Everett Hwy, Mill Creek)"},
-      {"banner": "safeway", "id": "1413", "label": "Safeway Thomas Lake (3322 132nd St SE, Mill Creek)"},
-      {"banner": "safeway", "id": "1076", "label": "Safeway 13th St (1119 13th St, Snohomish)"},
-      {"banner": "safeway", "id": "3419", "label": "Safeway SR 9 (17520 SR 9 SE, Snohomish)"},
-      {"banner": "safeway", "id": "1522", "label": "Safeway Olympic Pl (20500 Olympic Pl, Arlington)"},
-      {"banner": "safeway", "id": "534", "label": "Safeway 172nd St (3532 172nd St NE, Arlington)"},
-      {"banner": "safeway", "id": "1297", "label": "Safeway Edmonds"},
-      {"banner": "safeway", "id": "1803", "label": "Safeway Lake Stevens"},
-      {"banner": "safeway", "id": "537", "label": "Safeway Monroe"},
-      {"banner": "safeway", "id": "414", "label": "Safeway Mountlake Terrace"},
-      {"banner": "safeway", "id": "1173", "label": "Safeway Marvin Rd NE (1243 Marvin Rd NE, Lacey)"},
-      {"banner": "safeway", "id": "543", "label": "Safeway Yelm Hwy SE (4700 Yelm Hwy SE, Lacey)"},
-      {"banner": "safeway", "id": "1977", "label": "Safeway Pacific Ave SE (6200 Pacific Ave SE, Lacey)"},
-      {"banner": "safeway", "id": "1464", "label": "Safeway Harrison Ave NW (3215 Harrison Ave NW, Olympia)"},
-      {"banner": "safeway", "id": "1952", "label": "Safeway Martin Way E (4280 Martin Way E, Olympia)"},
-      {"banner": "safeway", "id": "1503", "label": "Safeway Cleveland Ave SE (520 Cleveland Ave SE, Tumwater)"},
-      {"banner": "safeway", "id": "1407", "label": "Safeway Trosper Rd (705 Trosper Rd SW, Tumwater)"},
-      {"banner": "safeway", "id": "1619", "label": "Safeway Yelm"},
-      {"banner": "safeway", "id": "593", "label": "Safeway Anacortes"},
-      {"banner": "safeway", "id": "1472", "label": "Safeway Mount Vernon"},
-      {"banner": "albertsons", "id": "3408", "label": "Albertsons Magnolia (2550 32nd Ave W, Seattle)"},
-      {"banner": "albertsons", "id": "3418", "label": "Albertsons Redmond (3925 236th Ave NE, Redmond)"},
-      {"banner": "albertsons", "id": "453", "label": "Albertsons Sunset Blvd (4621 NE Sunset Blvd, Renton)"},
-      {"banner": "albertsons", "id": "3106", "label": "Albertsons Puyallup (11012 Canyon Rd E, Puyallup)"},
-      {"banner": "albertsons", "id": "493", "label": "Albertsons 152nd & Pacific (104 Military Rd, Tacoma)"},
-      {"banner": "albertsons", "id": "3417", "label": "Albertsons Olympia (3520 Pacific Ave SE, Olympia)"},
-      {"banner": "haggen", "id": "3438", "label": "Haggen Lake Tapps (1406 Lake Tapps Pkwy E, Auburn)"},
-      {"banner": "haggen", "id": "3498", "label": "Haggen Woodinville (17641 Garden Way NE, Woodinville)"},
-      {"banner": "haggen", "id": "3482", "label": "Haggen Snohomish (1301 Avenue D, Snohomish)"},
-      {"banner": "haggen", "id": "3600", "label": "Haggen Lake Stevens (8915 Market Place NE, Lake Stevens)"},
-      {"banner": "haggen", "id": "3604", "label": "Haggen Marysville (3711 88th St NE, Marysville)"},
-      {"banner": "haggen", "id": "3480", "label": "Haggen Stanwood (26603 72nd Ave NW, Stanwood)"},
-      {"banner": "haggen", "id": "3444", "label": "Haggen Olympia (1313 Cooper Point Rd SW, Olympia)"},
-      {"banner": "haggen", "id": "3450", "label": "Haggen Mount Vernon (2601 E Division St, Mount Vernon)"},
-      {"banner": "haggen", "id": "3436", "label": "Haggen Burlington (757 Haggen Dr, Burlington)"}
+      {
+        "banner": "safeway",
+        "id": "1586",
+        "label": "Safeway 15th Ave NE (12318 15th Ave NE, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1551",
+        "label": "Safeway John St (1410 E John St, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1477",
+        "label": "Safeway Market St (1423 NW Market St, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3275",
+        "label": "Safeway Upper Queen Anne (2100 Queen Anne Ave N, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1993",
+        "label": "Safeway Madison St (2201 E Madison St, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "2932",
+        "label": "Safeway California Ave SW (2622 California Ave SW, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1508",
+        "label": "Safeway Rainier Ave (3820 Rainier Ave S, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "219",
+        "label": "Safeway Othello St (3900 S Othello St, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1493",
+        "label": "Safeway S 164th (4011 S 164th, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "2980",
+        "label": "Safeway Brooklyn Ave (4732 Brooklyn Ave NE, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1062",
+        "label": "Safeway 42nd Ave SW (4754 42nd Ave SW, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1885",
+        "label": "Safeway 1st Ave W (516 1st Ave W, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1550",
+        "label": "Safeway Roosevelt Way NE (7300 Roosevelt Way NE, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "423",
+        "label": "Safeway 35th Ave NE (7340 35th Ave NE, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1143",
+        "label": "Safeway 15th Ave NW (8340 15th Ave NW, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1965",
+        "label": "Safeway Rainier Ave S (9262 Rainier Ave S, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1923",
+        "label": "Safeway 28th Ave SW (9620 28th Ave SW, Seattle)"
+      },
+      {
+        "banner": "safeway",
+        "id": "531",
+        "label": "Safeway Auburn Way S (101 Auburn Way S, Auburn)"
+      },
+      {
+        "banner": "safeway",
+        "id": "4483",
+        "label": "Safeway Auburn (4010 A St, Auburn)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1444",
+        "label": "Safeway Eastgate (15100 SE 38th St, Bellevue)"
+      },
+      {
+        "banner": "safeway",
+        "id": "490",
+        "label": "Safeway 140th Ave NE (1645 140th Ave NE, Bellevue)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1600",
+        "label": "Safeway Bellevue Way NE (300 Bellevue Way NE, Bellevue)"
+      },
+      {
+        "banner": "safeway",
+        "id": "535",
+        "label": "Safeway Bothell Hwy (20711 Bothell Hwy, Bothell)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1864",
+        "label": "Safeway Bothell Everett Hwy (24040 Bothell Everett Hwy, Bothell)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3120",
+        "label": "Safeway First Ave S (12725 1st Ave S, Burien)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1664",
+        "label": "Safeway SW 148th St (138 SW 148th St, Burien)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3540",
+        "label": "Safeway Pacific Hwy S (21401 Pacific Hwy S, Des Moines)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1186",
+        "label": "Safeway Pacific Hwy S (27035 Pacific Hwy S, Des Moines)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1555",
+        "label": "Safeway S 320th St (1207 S 320th St, Federal Way)"
+      },
+      {
+        "banner": "safeway",
+        "id": "477",
+        "label": "Safeway Military Rd S (28810 Military Rd S, Federal Way)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3006",
+        "label": "Safeway Highlands Dr (1451 Highlands Dr, Issaquah)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1624",
+        "label": "Safeway Gilman Blvd (735 NW Gilman Blvd, Issaquah)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1966",
+        "label": "Safeway Kent-Kangley (13101 SE Kent-Kangley Rd, Kent)"
+      },
+      {
+        "banner": "safeway",
+        "id": "459",
+        "label": "Safeway 108th Ave SE (20830 108th Ave SE, Kent)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1294",
+        "label": "Safeway Washington Ave S (210 Washington Ave S, Kent)"
+      },
+      {
+        "banner": "safeway",
+        "id": "2734",
+        "label": "Safeway NE 137th St (10020 NE 137th St, Kirkland)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1142",
+        "label": "Safeway NE 85th St (12519 NE 85th St, Kirkland)"
+      },
+      {
+        "banner": "safeway",
+        "id": "526",
+        "label": "Safeway 124th Ave NE (14444 124th Ave NE, Kirkland)"
+      },
+      {
+        "banner": "safeway",
+        "id": "496",
+        "label": "Safeway NE 24th St (15000 NE 24th St, Redmond)"
+      },
+      {
+        "banner": "safeway",
+        "id": "464",
+        "label": "Safeway Redmond Way (17246 Redmond Way, Redmond)"
+      },
+      {
+        "banner": "safeway",
+        "id": "519",
+        "label": "Safeway 140th Ave SE (17230 140th Ave SE, Renton)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1563",
+        "label": "Safeway S 3rd St (200 S 3rd St, Renton)"
+      },
+      {
+        "banner": "safeway",
+        "id": "366",
+        "label": "Safeway Sunset Blvd (2725 NE Sunset Blvd, Renton)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3319",
+        "label": "Safeway NE 4th St (4300 NE 4th St, Renton)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3213",
+        "label": "Safeway Aurora Ave N (15332 Aurora Ave N, Shoreline)"
+      },
+      {
+        "banner": "safeway",
+        "id": "497",
+        "label": "Safeway 15th Ave NE (17202 15th Ave NE, Shoreline)"
+      },
+      {
+        "banner": "safeway",
+        "id": "233",
+        "label": "Safeway Black Diamond"
+      },
+      {
+        "banner": "safeway",
+        "id": "792",
+        "label": "Safeway Covington"
+      },
+      {
+        "banner": "safeway",
+        "id": "1572",
+        "label": "Safeway Duvall"
+      },
+      {
+        "banner": "safeway",
+        "id": "494",
+        "label": "Safeway Enumclaw"
+      },
+      {
+        "banner": "safeway",
+        "id": "3500",
+        "label": "Safeway Kenmore"
+      },
+      {
+        "banner": "safeway",
+        "id": "3416",
+        "label": "Safeway Lake Forest Park"
+      },
+      {
+        "banner": "safeway",
+        "id": "1471",
+        "label": "Safeway Maple Valley"
+      },
+      {
+        "banner": "safeway",
+        "id": "558",
+        "label": "Safeway Newcastle"
+      },
+      {
+        "banner": "safeway",
+        "id": "1528",
+        "label": "Safeway North Bend"
+      },
+      {
+        "banner": "safeway",
+        "id": "555",
+        "label": "Safeway Sammamish"
+      },
+      {
+        "banner": "safeway",
+        "id": "3613",
+        "label": "Safeway Snoqualmie"
+      },
+      {
+        "banner": "safeway",
+        "id": "533",
+        "label": "Safeway Woodinville"
+      },
+      {
+        "banner": "safeway",
+        "id": "544",
+        "label": "Safeway Bonney Lake"
+      },
+      {
+        "banner": "safeway",
+        "id": "4406",
+        "label": "Safeway Gig Harbor (11330 NW 51st Ave, Gig Harbor)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3321",
+        "label": "Safeway Point Fosdick (4831 Point Fosdick Dr NW, Gig Harbor)"
+      },
+      {
+        "banner": "safeway",
+        "id": "547",
+        "label": "Safeway Graham"
+      },
+      {
+        "banner": "safeway",
+        "id": "1645",
+        "label": "Safeway Lakewood"
+      },
+      {
+        "banner": "safeway",
+        "id": "3545",
+        "label": "Safeway Milton"
+      },
+      {
+        "banner": "safeway",
+        "id": "1844",
+        "label": "Safeway Orting"
+      },
+      {
+        "banner": "safeway",
+        "id": "1798",
+        "label": "Safeway Canyon Rd E (11501 Canyon Rd E, Puyallup)"
+      },
+      {
+        "banner": "safeway",
+        "id": "2640",
+        "label": "Safeway Meridian E (13308 Meridian E, Puyallup)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3228",
+        "label": "Safeway 176th St E (5616 176th St E, Puyallup)"
+      },
+      {
+        "banner": "safeway",
+        "id": "422",
+        "label": "Safeway Meridian (611 S Meridian, Puyallup)"
+      },
+      {
+        "banner": "safeway",
+        "id": "2729",
+        "label": "Safeway Shaw Rd (708 Shaw Rd E, Puyallup)"
+      },
+      {
+        "banner": "safeway",
+        "id": "329",
+        "label": "Safeway M St (1112 S M St, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1437",
+        "label": "Safeway S 38th St (1302 S 38th St, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3305",
+        "label": "Safeway Pacific Ave S (15805 Pacific Ave S, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1436",
+        "label": "Safeway 72nd St E (1624 72nd St E, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3424",
+        "label": "Safeway Proctor St (2411 N Proctor St, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1978",
+        "label": "Safeway N Pearl St (2637 N Pearl St, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "486",
+        "label": "Safeway Bridgeport Way (3842 Bridgeport Way, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1594",
+        "label": "Safeway S 56th St (707 S 56th St, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3411",
+        "label": "Safeway Steilacoom Blvd (8611 Steilacoom Blvd SW, Tacoma)"
+      },
+      {
+        "banner": "safeway",
+        "id": "503",
+        "label": "Safeway 19th Ave SE (11031 19th Ave SE, Everett)"
+      },
+      {
+        "banner": "safeway",
+        "id": "474",
+        "label": "Safeway Broadway (1715 Broadway Ave, Everett)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1484",
+        "label": "Safeway Rucker (4128 Rucker Ave, Everett)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1461",
+        "label": "Safeway 128th St SW (520 128th St SW, Everett)"
+      },
+      {
+        "banner": "safeway",
+        "id": "2645",
+        "label": "Safeway 134th Pl SE (5802 134th Place SE, Everett)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3298",
+        "label": "Safeway Evergreen Way (7601 Evergreen Way, Everett)"
+      },
+      {
+        "banner": "safeway",
+        "id": "469",
+        "label": "Safeway Mukilteo (12811 Beverly Park Rd, Lynnwood)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3523",
+        "label": "Safeway Hwy 99 N (14826 Hwy 99 N, Lynnwood)"
+      },
+      {
+        "banner": "safeway",
+        "id": "485",
+        "label": "Safeway Lynnwood (19500 Hwy 99, Lynnwood)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1485",
+        "label": "Safeway State Ave (1258 State Ave, Marysville)"
+      },
+      {
+        "banner": "safeway",
+        "id": "471",
+        "label": "Safeway Marysville Mall (301 Marysville Mall, Marysville)"
+      },
+      {
+        "banner": "safeway",
+        "id": "458",
+        "label": "Safeway Mill Creek (16304 Bothell Everett Hwy, Mill Creek)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1413",
+        "label": "Safeway Thomas Lake (3322 132nd St SE, Mill Creek)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1076",
+        "label": "Safeway 13th St (1119 13th St, Snohomish)"
+      },
+      {
+        "banner": "safeway",
+        "id": "3419",
+        "label": "Safeway SR 9 (17520 SR 9 SE, Snohomish)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1522",
+        "label": "Safeway Olympic Pl (20500 Olympic Pl, Arlington)"
+      },
+      {
+        "banner": "safeway",
+        "id": "534",
+        "label": "Safeway 172nd St (3532 172nd St NE, Arlington)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1297",
+        "label": "Safeway Edmonds"
+      },
+      {
+        "banner": "safeway",
+        "id": "1803",
+        "label": "Safeway Lake Stevens"
+      },
+      {
+        "banner": "safeway",
+        "id": "537",
+        "label": "Safeway Monroe"
+      },
+      {
+        "banner": "safeway",
+        "id": "414",
+        "label": "Safeway Mountlake Terrace"
+      },
+      {
+        "banner": "safeway",
+        "id": "1173",
+        "label": "Safeway Marvin Rd NE (1243 Marvin Rd NE, Lacey)"
+      },
+      {
+        "banner": "safeway",
+        "id": "543",
+        "label": "Safeway Yelm Hwy SE (4700 Yelm Hwy SE, Lacey)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1977",
+        "label": "Safeway Pacific Ave SE (6200 Pacific Ave SE, Lacey)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1464",
+        "label": "Safeway Harrison Ave NW (3215 Harrison Ave NW, Olympia)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1952",
+        "label": "Safeway Martin Way E (4280 Martin Way E, Olympia)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1503",
+        "label": "Safeway Cleveland Ave SE (520 Cleveland Ave SE, Tumwater)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1407",
+        "label": "Safeway Trosper Rd (705 Trosper Rd SW, Tumwater)"
+      },
+      {
+        "banner": "safeway",
+        "id": "1619",
+        "label": "Safeway Yelm"
+      },
+      {
+        "banner": "safeway",
+        "id": "593",
+        "label": "Safeway Anacortes"
+      },
+      {
+        "banner": "safeway",
+        "id": "1472",
+        "label": "Safeway Mount Vernon"
+      },
+      {
+        "banner": "albertsons",
+        "id": "3408",
+        "label": "Albertsons Magnolia (2550 32nd Ave W, Seattle)"
+      },
+      {
+        "banner": "albertsons",
+        "id": "3418",
+        "label": "Albertsons Redmond (3925 236th Ave NE, Redmond)"
+      },
+      {
+        "banner": "albertsons",
+        "id": "453",
+        "label": "Albertsons Sunset Blvd (4621 NE Sunset Blvd, Renton)"
+      },
+      {
+        "banner": "albertsons",
+        "id": "3106",
+        "label": "Albertsons Puyallup (11012 Canyon Rd E, Puyallup)"
+      },
+      {
+        "banner": "albertsons",
+        "id": "493",
+        "label": "Albertsons 152nd & Pacific (104 Military Rd, Tacoma)"
+      },
+      {
+        "banner": "albertsons",
+        "id": "3417",
+        "label": "Albertsons Olympia (3520 Pacific Ave SE, Olympia)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3438",
+        "label": "Haggen Lake Tapps (1406 Lake Tapps Pkwy E, Auburn)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3498",
+        "label": "Haggen Woodinville (17641 Garden Way NE, Woodinville)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3482",
+        "label": "Haggen Snohomish (1301 Avenue D, Snohomish)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3600",
+        "label": "Haggen Lake Stevens (8915 Market Place NE, Lake Stevens)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3604",
+        "label": "Haggen Marysville (3711 88th St NE, Marysville)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3480",
+        "label": "Haggen Stanwood (26603 72nd Ave NW, Stanwood)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3444",
+        "label": "Haggen Olympia (1313 Cooper Point Rd SW, Olympia)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3450",
+        "label": "Haggen Mount Vernon (2601 E Division St, Mount Vernon)"
+      },
+      {
+        "banner": "haggen",
+        "id": "3436",
+        "label": "Haggen Burlington (757 Haggen Dr, Burlington)"
+      }
     ]
   },
-
-  "golden": ["Pappy Van Winkle 23 Year", "Pappy Van Winkle 20 Year", "Pappy Van Winkle 15 Year", "Van Winkle Family Reserve Rye 13 Year", "Van Winkle Special Reserve 12 Year", "Old Rip Van Winkle 10 Year"],
-
-  "rare": ["Weller 12 Year", "Weller Full Proof", "Weller Single Barrel", "Weller C.Y.P.B.", "Blanton's Gold", "E.H. Taylor Single Barrel", "E.H. Taylor Barrel Proof", "Eagle Rare 12", "Rock Hill Farms", "Elijah Craig 18", "Old Forester Birthday Bourbon", "Four Roses Limited Edition", "Michter's 10 Year", "BTAC: George T. Stagg", "BTAC: William Larue Weller", "BTAC: Eagle Rare 17", "BTAC: Sazerac Rye 18", "BTAC: Thomas H. Handy"],
-
-  "home": {"label": "98103", "lat": 47.6733, "lng": -122.3426},
-
-  "trivia": {"topic": "joe-bourbon-trivia-hvk1gc3e", "start": "2026-12-03"},
-
+  "golden": [
+    "Pappy Van Winkle 23 Year",
+    "Pappy Van Winkle 20 Year",
+    "Pappy Van Winkle 15 Year",
+    "Van Winkle Family Reserve Rye 13 Year",
+    "Van Winkle Special Reserve 12 Year",
+    "Old Rip Van Winkle 10 Year",
+    "Weller Millennium",
+    "King of Kentucky",
+    "Eagle Rare 25",
+    "Double Eagle Very Rare",
+    "Michter's 25 Year",
+    "Michter's 20 Year",
+    "Jack Daniel's 14 Year"
+  ],
+  "rare": [
+    "Weller 12 Year",
+    "Weller Full Proof",
+    "Weller Single Barrel",
+    "Weller C.Y.P.B.",
+    "Blanton's Gold",
+    "E.H. Taylor Single Barrel",
+    "E.H. Taylor Barrel Proof",
+    "Eagle Rare 12",
+    "Rock Hill Farms",
+    "Elijah Craig 18",
+    "Old Forester Birthday Bourbon",
+    "Four Roses Limited Edition",
+    "Michter's 10 Year",
+    "BTAC: George T. Stagg",
+    "BTAC: William Larue Weller",
+    "BTAC: Eagle Rare 17",
+    "BTAC: Sazerac Rye 18",
+    "BTAC: Thomas H. Handy",
+    "BTAC: E.H. Taylor Bottled-in-Bond",
+    "E.H. Taylor 18 Year Marriage",
+    "E.H. Taylor Barrel Proof Rye",
+    "Blanton's Straight From the Barrel",
+    "Russell's Reserve 15",
+    "Parker's Heritage Collection",
+    "Heaven Hill Heritage Collection",
+    "Old Fitzgerald Bottled-in-Bond",
+    "Maker's Mark Cellar Aged",
+    "Wild Turkey Master's Keep",
+    "Michter's Toasted Barrel",
+    "Knob Creek 18 Year",
+    "Jack Daniel's 12 Year"
+  ],
+  "home": {
+    "label": "98103",
+    "lat": 47.6733,
+    "lng": -122.3426
+  },
+  "trivia": {
+    "topic": "joe-bourbon-trivia-hvk1gc3e",
+    "start": "2026-12-03"
+  },
   "web_app": {
     "title": "Bourbon Drop Alert",
     "history_days": 30
-  }
+  },
+  "_schedule_comment": "Per-bottle 'season' = months (1-12) when that release usually hits shelves: name searches run every hour then. 'yearly' = the product code changes with each year's release, so keep name-searching even when a code is known."
 }

@@ -37,6 +37,9 @@ RELOCATE_HOURS = 24 * 7    # refresh the store list once a week
 REALERT_HOURS = 12         # if a bottle stays orderable, remind at most this often
 NEW_LISTING_HOURS = 24     # a newly listed bottle stays on the web app's "in stock now" this long
 MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
+DAILY_CALL_LIMIT = 10000   # Kroger Products API allowance per day (counted from midnight UTC)
+CALL_BUDGET = 9000         # leave headroom: skip name searches once a day's calls pass this
+CODE_STALE_DAYS = 60       # a product code not seen anywhere this long gets re-checked
 
 
 def now():
@@ -120,11 +123,14 @@ class Kroger:
                 }
         return stores
 
-    def discover_products(self, bottles, sample_store_ids):
-        """Search each bottle's term to learn the store product IDs (UPCs)."""
+    def discover_products(self, bottles, sample_store_ids, terms=None):
+        """Search bottle names to learn the store product IDs (UPCs). Results are matched against
+        every bottle, but only the given terms are searched (default: all of them)."""
         from concurrent.futures import ThreadPoolExecutor
         products = {}
-        terms = sorted({b["search"] for b in bottles})
+        terms = sorted(set(terms) if terms is not None else {b["search"] for b in bottles})
+        if not terms or not sample_store_ids:
+            return products
         jobs = [(sid, term) for sid in sample_store_ids for term in terms]
 
         def search(job):
@@ -190,7 +196,7 @@ def miles_from_home(store, cfg):
 
 
 def match_bottle(description, bottles):
-    norm = lambda s: s.lower().replace(".", "")   # so "C.Y.P.B." matches "cypb"
+    norm = lambda s: s.lower().replace(".", "").replace("-", " ")   # "C.Y.P.B." -> "cypb", "Bottled-in-Bond" -> "bottled in bond"
     d = norm(description)
     if not any(w in d for w in SPIRIT_WORDS):
         return None
@@ -479,6 +485,47 @@ def save_json(path, data):
         json.dump(data, f, indent=1, sort_keys=True)
 
 
+# ---------------------------------------------------------------- search schedule
+# Bottles with a working product code are checked at every store, every run, for about one API
+# call per store. Name searches only exist to LEARN codes, so they are scheduled by need:
+#   - working code (and not a yearly release): one local name search a day, plus a weekly
+#     out-of-state search to catch label/code changes
+#   - in its release season: every run
+#   - Golden Goose / OMG out of season: twice a day (7am and 5pm)
+#   - everything else out of season: every third run
+def bottle_plan(b, cfg, local, code_ok):
+    tier = ("golden" if b["name"] in cfg.get("golden", []) else
+            "rare" if b["name"] in cfg.get("rare", []) else "regular")
+    in_season = local.month in b.get("season", [])
+    stable = code_ok and not b.get("yearly")
+    import zlib
+    weekday_slot = zlib.crc32(b["name"].encode()) % 7
+    if stable:
+        local_due = local.hour == 12                    # the hourly code check covers every store; this
+                                                        # once-a-day search catches an odd local variant code
+        lookup_due = local.weekday() == weekday_slot    # weekly re-learn, in case the code changes
+        why = "has code"
+    elif in_season:
+        local_due, lookup_due, why = True, True, "in season"
+    elif tier in ("golden", "rare"):
+        local_due, lookup_due, why = local.hour in (7, 17), True, "rare, twice a day"
+    else:
+        local_due, lookup_due, why = local.hour % 3 == 2, True, "every third run"
+    return {"tier": tier, "local": local_due, "lookup": lookup_due, "why": why}
+
+
+def calls_today(state):
+    day = datetime.now(timezone.utc).date().isoformat()
+    c = state.get("api_calls") or {}
+    return c.get("n", 0) if c.get("date") == day else 0
+
+
+def add_calls(state, n):
+    day = datetime.now(timezone.utc).date().isoformat()
+    c = state.get("api_calls") or {}
+    state["api_calls"] = {"date": day, "n": (c.get("n", 0) if c.get("date") == day else 0) + n}
+
+
 # ---------------------------------------------------------------- main
 def main():
     args = set(sys.argv[1:])
@@ -521,7 +568,22 @@ def main():
             save_json(STATE_PATH, state)
         return
 
-    # 2. Product IDs: search for new arrivals
+    # 2. Product IDs: learn codes by name, on a schedule (see bottle_plan)
+    try:
+        from zoneinfo import ZoneInfo
+        local = datetime.now(ZoneInfo("America/Los_Angeles"))
+    except Exception:
+        local = datetime.now(timezone.utc) - timedelta(hours=8)
+    known = cfg["kroger"].get("known_codes", {})
+    stale = set(state.get("stale_codes", []))
+    codes_by_bottle = {}
+    for pid, name in known.items():
+        codes_by_bottle.setdefault(name, set()).add(pid)
+    for pid, p in state.get("products", {}).items():
+        codes_by_bottle.setdefault(p.get("bottle"), set()).add(pid)
+    plans = {b["name"]: bottle_plan(b, cfg, local, bool(codes_by_bottle.get(b["name"], set()) - stale))
+             for b in bottles}
+    used = calls_today(state)
     # Allocated bottles only appear in a store's online catalog once that store gets them, so
     # each run searches a rotating slice of stores; every store is swept every SWEEP_RUNS runs.
     ids = sorted(stores)
@@ -529,17 +591,18 @@ def main():
     pos = state.get("sweep_pos", 0) % max(len(ids), 1)
     sweep = (ids + ids)[pos:pos + per_run]
     state["sweep_pos"] = pos + per_run
-    log(f"Searching {len(sweep)} stores for new arrivals (full sweep every {SWEEP_RUNS} runs)...")
-    found = kr.discover_products(bottles, sweep)
+    local_terms = sorted({b["search"] for b in bottles if plans[b["name"]]["local"]})
+    if used + len(local_terms) * len(sweep) > CALL_BUDGET:
+        log(f"Skipping name searches this run: {used} Kroger calls used today (budget {CALL_BUDGET}).")
+        local_terms = []
+    log(f"Name-searching {len(local_terms)} of {len({b['search'] for b in bottles})} terms "
+        f"at {len(sweep)} stores (calls used today so far: {used}).")
+    found = kr.discover_products(bottles, sweep, local_terms)
     # Product IDs (UPCs) are the same at every store, so once a bottle is learned from a Kroger
     # store anywhere in the country, it gets checked at every local store, every run.
     # (Kroger's store-less national search leaves out alcohol, so we use real stores elsewhere.)
-    try:
-        from zoneinfo import ZoneInfo
-        local = datetime.now(ZoneInfo("America/Los_Angeles"))
-    except Exception:
-        local = datetime.now(timezone.utc) - timedelta(hours=8)
     # once a day, with the first check of the morning (stores update listings overnight)
+    seen = state.setdefault("code_seen", {})
     if local.hour >= 5 and state.get("codes_date") != local.date().isoformat():
         state["codes_date"] = local.date().isoformat()
         if not state.get("lookup_stores") or now() - state.get("lookup_at", 0) > RELOCATE_HOURS * 3600:
@@ -551,9 +614,53 @@ def main():
                 except urllib.error.HTTPError as e:
                     log(f"  store lookup near {z} failed: {e.code}")
             state["lookup_stores"], state["lookup_at"] = lookup, now()
-        log(f"Learning product codes at {len(state['lookup_stores'])} Kroger stores in other states...")
-        found.update(kr.discover_products(bottles, state["lookup_stores"]))
+        lookup_terms = sorted({b["search"] for b in bottles if plans[b["name"]]["lookup"]})
+        if used + kr.calls + len(lookup_terms) * len(state["lookup_stores"]) > CALL_BUDGET:
+            log("Skipping today's code learning: near the daily Kroger limit.")
+        else:
+            log(f"Learning product codes for {len(lookup_terms)} terms at "
+                f"{len(state['lookup_stores'])} Kroger stores in other states...")
+            found.update(kr.discover_products(bottles, state["lookup_stores"], lookup_terms))
         state["codes_at"] = now()
+        for pid in found:               # just learned by name = alive
+            seen[pid] = now()
+        # code health check: any code not seen at any store for CODE_STALE_DAYS gets looked up
+        # directly at the out-of-state stores. Still nowhere = probably retired or replaced, so
+        # that bottle goes back on the name-search schedule until a new code turns up.
+        all_codes = set(known) | set(state.get("products", {})) | set(found)
+        due = sorted(pid for pid in all_codes
+                     if now() - seen.get(pid, 0) > CODE_STALE_DAYS * 86400
+                     and now() - state.get("code_checked", {}).get(pid, 0) > CODE_STALE_DAYS * 86400)
+        if due and used + kr.calls + len(state["lookup_stores"]) * (-(-len(due) // 50)) < CALL_BUDGET:
+            log(f"Checking {len(due)} product code(s) not seen in {CODE_STALE_DAYS} days...")
+            alive = set()
+            for sid in state["lookup_stores"]:
+                try:
+                    alive |= set(kr.check_store(sid, due))
+                except urllib.error.HTTPError as e:
+                    log(f"  code check at {sid} failed: {e.code}")
+            checked = state.setdefault("code_checked", {})
+            for pid in due:
+                checked[pid] = now()
+                if pid in alive:
+                    seen[pid] = now()
+            newly_stale = [pid for pid in due if pid not in alive]
+            stale = (stale - alive) | set(newly_stale)
+            state["stale_codes"] = sorted(stale)
+            label = lambda p: (known.get(p) or state.get("products", {}).get(p, {}).get("bottle")
+                               or found.get(p, {}).get("bottle") or p)
+            names = lambda pids: ", ".join(sorted({label(p) for p in pids}))
+            log(f"  {len(due) - len(newly_stale)} confirmed. Not found anywhere: {len(newly_stale)}"
+                + (f" ({names(newly_stale)}); name searches stay on for these" if newly_stale else ""))
+    for pid in found:
+        seen[pid] = now()
+        if pid in stale:
+            stale.discard(pid)
+            state["stale_codes"] = sorted(stale)
+    sched = {}
+    for n, pl in plans.items():
+        sched.setdefault(pl["why"], []).append(n)
+    log("Search schedule: " + "; ".join(f"{k}: {len(v)}" for k, v in sorted(sched.items())))
     new = [pid for pid in found if pid not in state.get("products", {})]
     if new:
         log(f"  {len(new)} new listing(s) added to the hourly check.")
@@ -565,7 +672,7 @@ def main():
         p["bottle"] = match_bottle(p["description"], bottles)["name"]
     state["products"] = products
     # product codes you looked up yourself (config "known_codes") are always checked too
-    for pid, name in cfg["kroger"].get("known_codes", {}).items():
+    for pid, name in known.items():
         products.setdefault(pid, {"bottle": name, "description": name, "uri": ""})["bottle"] = name
     names = ", ".join(sorted({p["bottle"] for p in products.values()}))
     log(f"Tracking {len(products)} product listings: {names or 'none yet'}")
@@ -586,6 +693,10 @@ def main():
 
         with ThreadPoolExecutor(8) as pool:
             checked = list(pool.map(check, stores.values()))
+        cs = state.setdefault("code_seen", {})
+        for _, res in checked:          # a code Kroger returns at any store is alive
+            for pid in res:
+                cs[pid] = now()
         stamp_now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         prev_listed = state.get("listed")          # None on the very first run = set the baseline quietly
         # memory of every listing seen in the last 3 days, so a listing that blinks out for a run or two
@@ -716,6 +827,8 @@ def main():
     log(f"Done. {newly_listed} newly listed, {sum(h.get('kind') == 'orderable' for h in hits)} orderable. "
         f"Stock levels: {level_counts}. Listed but not orderable: {not_orderable}. "
         f"No pickup/delivery info on {no_ful_info}. Kroger API calls this run: {kr.calls}.")
+    add_calls(state, kr.calls)
+    log(f"Kroger calls today (UTC day): {calls_today(state)} of {DAILY_CALL_LIMIT}.")
     if not dry:
         build_site(state, cfg, bottles)
         try:

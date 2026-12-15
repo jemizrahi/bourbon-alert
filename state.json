@@ -4,7 +4,7 @@
  },
  "api_calls": {
   "date": "2026-12-15",
-  "n": 3644
+  "n": 3865
  },
  "checked_codes": [
   "0003938300228",
@@ -66,50 +66,51 @@
   "0085007301202": 1797340150.1361206
  },
  "code_seen": {
-  "0003938300985": 1797351098.071177,
-  "0008024400203": 1797351098.0711813,
-  "0008024400207": 1797351098.0711808,
-  "0008024400209": 1797351098.0711806,
-  "0008024400683": 1797351098.0711815,
-  "0008024400773": 1797351098.0711784,
-  "0008024400939": 1797351098.071177,
+  "0003938300985": 1797351780.8741205,
+  "0008024400203": 1797351780.8741257,
+  "0008024400207": 1797351780.8741255,
+  "0008024400209": 1797351780.874125,
+  "0008024400683": 1797351780.8741264,
+  "0008024400773": 1797351780.8741224,
+  "0008024400939": 1797351780.8741205,
   "0008068601140": 1797300443.4742265,
-  "0008112800341": 1797351098.071177,
-  "0008218400638": 1797351098.0711787,
-  "0008800400003": 1797351098.0711775,
-  "0008800400549": 1797351098.0711784,
-  "0008800400550": 1797351098.0711799,
-  "0008800400551": 1797351098.0711792,
-  "0008800400552": 1797351098.0711803,
-  "0008800401858": 1797351098.0711782,
-  "0008800402134": 1797351098.0711803,
-  "0008800402136": 1797351098.071179,
-  "0008800402144": 1797351098.071178,
-  "0008800402564": 1797351098.0711775,
-  "0008800402574": 1797351098.07118,
-  "0008800402595": 1797351098.0711808,
-  "0008800402774": 1797351098.0711796,
-  "0008800402784": 1797351098.0711777,
-  "0008800403148": 1797351098.0711796,
-  "0008800403149": 1797351098.07118,
-  "0008800403964": 1797351098.0711815,
-  "0008800414004": 1797351098.0711784,
-  "0008931912367": 1797351098.0711787,
-  "0008931912372": 1797351098.0711772,
-  "0008931912373": 1797351098.0711782,
-  "0008931912374": 1797351098.0711782,
-  "0008931912377": 1797351098.0711768,
-  "0008931912378": 1797351098.0711768,
-  "0009674900265": 1797351098.0711806,
-  "0009674900391": 1797351098.071181,
-  "0009674900399": 1797351098.0711775,
+  "0008112800341": 1797351780.8741202,
+  "0008218400638": 1797351780.874123,
+  "0008800400003": 1797351780.874121,
+  "0008800400549": 1797351780.8741221,
+  "0008800400550": 1797351780.874124,
+  "0008800400551": 1797351780.8741238,
+  "0008800400552": 1797351780.8741248,
+  "0008800401858": 1797351780.8741221,
+  "0008800402134": 1797351780.8741245,
+  "0008800402136": 1797351780.8741233,
+  "0008800402144": 1797351780.8741214,
+  "0008800402564": 1797351780.8741212,
+  "0008800402574": 1797351780.8741248,
+  "0008800402595": 1797351780.8741252,
+  "0008800402774": 1797351780.8741233,
+  "0008800402784": 1797351780.8741212,
+  "0008800403148": 1797351780.8741238,
+  "0008800403149": 1797351780.8741243,
+  "0008800403964": 1797351780.8741262,
+  "0008800414004": 1797351780.8741229,
+  "0008931912367": 1797351780.874123,
+  "0008931912372": 1797351780.8741207,
+  "0008931912373": 1797351780.8741217,
+  "0008931912374": 1797351780.874122,
+  "0008931912377": 1797351780.87412,
+  "0008931912378": 1797351780.8741202,
+  "0009674900265": 1797351780.8741252,
+  "0009674900391": 1797351780.8741255,
+  "0009674900399": 1797351780.874121,
   "0009674900579": 1797304047.7094092,
-  "0009674901018": 1797351098.0711799,
+  "0009674901018": 1797351780.8741236,
   "0009674920056": 1797300443.4742277,
-  "0009674947221": 1797351098.0711813
+  "0009674947221": 1797351780.8741257
  },
  "codes_at": 1797340138.7842386,
  "codes_date": "2026-12-15",
+ "gone": {},
  "history": [
   {
    "bottle": "Blanton's Original",
@@ -299,7 +300,7 @@
    "first_seen": "2026-12-15T13:09:18+00:00",
    "key": "0008800400552@70500874",
    "kind": "new",
-   "last_seen": "2026-12-15T16:11:38+00:00",
+   "last_seen": "2026-12-15T16:23:00+00:00",
    "miles": 10.5,
    "open": true,
    "phone": "4256532162",
@@ -325,7 +326,7 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   }
  ],
- "last_run": "2026-12-15T16:11:38+00:00",
+ "last_run": "2026-12-15T16:23:00+00:00",
  "listed": {
   "0008024400203@70500105": "2000-01-01T00:00:00+00:00",
   "0008024400203@70500803": "2000-01-01T00:00:00+00:00",
@@ -576,142 +577,2376 @@
   "0009674947221@70500871": "2000-01-01T00:00:00+00:00",
   "0009674947221@70500887": "2000-01-01T00:00:00+00:00"
  },
+ "listing_info": {
+  "0008024400203@70500105": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 36.0,
+   "phone": "2535354477",
+   "price": 77.99,
+   "store": "Quality Food Center - Parkland (11104 Pacific Ave S, Tacoma)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500803": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 21.5,
+   "phone": "2536303560",
+   "price": 77.99,
+   "store": "Quality Food Center - Meridian (13310 SE 240th St, Kent)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500805": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 16.0,
+   "phone": "2062439340",
+   "price": 77.99,
+   "store": "Quality Food Center - Manhattan (17847 1st Ave S, Normandy Park)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500806": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.6,
+   "phone": "2062320102",
+   "price": 77.99,
+   "store": "Quality Food Center - South Mercer Island (8421 SE 68th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500807": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 77.99,
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500808": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 77.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500822": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256437110",
+   "price": 77.99,
+   "store": "Quality Food Center - Factoria (3550 Factoria Blvd SE, Bellevue)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500824": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 15.7,
+   "phone": "4253914680",
+   "price": 77.99,
+   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500825": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "2069350585",
+   "price": 77.99,
+   "store": "Quality Food Center - Westwood Village (2500 SW Barton St, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500827": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 12.5,
+   "phone": "4257479599",
+   "price": 77.99,
+   "store": "Quality Food Center - Coal Creek (6940 Coal Creek Pkwy SE, Newcastle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500831": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 26.3,
+   "phone": "2539255040",
+   "price": 77.99,
+   "store": "Quality Food Center - Northshore (4101 49th Ave NE, Tacoma)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500838": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 77.99,
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500839": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 77.99,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500840": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 17.5,
+   "phone": "4253922776",
+   "price": 77.99,
+   "store": "Quality Food Center - Klahanie (4570 Klahanie Dr SE, Sammamish)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500850": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4254851991",
+   "price": 77.99,
+   "store": "Quality Food Center - Canyon Park (22833 Bothell Everett Hwy, Bothell)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500851": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 8.2,
+   "phone": "4257750542",
+   "price": 77.99,
+   "store": "Quality Food Center - Edmonds (22828 100th Ave W, Edmonds)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500852": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 77.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500857": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 77.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500860": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 77.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500863": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 36.6,
+   "phone": "3608255155",
+   "price": 77.99,
+   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500866": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 77.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500869": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 0.8,
+   "phone": "2066329253",
+   "price": 77.99,
+   "store": "Quality Food Center - Wallingford (4500 Wallingford Ave N, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500871": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 77.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500874": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256532162",
+   "price": 77.99,
+   "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500878": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 77.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500883": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2069236390",
+   "price": 77.99,
+   "store": "Quality Food Center - West Seattle (4550 42nd Ave SW, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500887": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": 77.99,
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400203@70500894": {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 6.7,
+   "phone": "4258272205",
+   "price": 77.99,
+   "store": "Quality Food Center - Kirkland Urban (425 Urban Plz Ste 100, Kirkland)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  "0008024400683@70100024": {
+   "bottle": "Rock Hill Farms",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 106.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/rock-hill-farms-single-barrel-kentucky-straight-bourbon-whiskey/0008024400683"
+  },
+  "0008024400683@70100458": {
+   "bottle": "Rock Hill Farms",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 106.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/rock-hill-farms-single-barrel-kentucky-straight-bourbon-whiskey/0008024400683"
+  },
+  "0008024400683@70100691": {
+   "bottle": "Rock Hill Farms",
+   "chain": "Fred Meyer",
+   "miles": 27.6,
+   "phone": "2534328800",
+   "price": 106.99,
+   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
+   "url": "https://www.fredmeyer.com/p/rock-hill-farms-single-barrel-kentucky-straight-bourbon-whiskey/0008024400683"
+  },
+  "0008024400773@70500806": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 10.6,
+   "phone": "2062320102",
+   "price": 85.99,
+   "store": "Quality Food Center - South Mercer Island (8421 SE 68th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500808": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 85.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500811": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 85.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500820": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 85.99,
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500821": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 15.8,
+   "phone": "4253924475",
+   "price": 85.99,
+   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500822": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256437110",
+   "price": 85.99,
+   "store": "Quality Food Center - Factoria (3550 Factoria Blvd SE, Bellevue)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500827": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 12.5,
+   "phone": "4257479599",
+   "price": 85.99,
+   "store": "Quality Food Center - Coal Creek (6940 Coal Creek Pkwy SE, Newcastle)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500828": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 7.5,
+   "phone": "4258218502",
+   "price": 85.99,
+   "store": "Quality Food Center - QFC Totem Lake (11224 NE 124th St, Kirkland)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500837": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 24.1,
+   "phone": "4254329961",
+   "price": 85.99,
+   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500838": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 85.99,
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500839": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 85.99,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500847": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 4.2,
+   "phone": "2068603818",
+   "price": 85.99,
+   "store": "Quality Food Center - Harvard Market (1401 Broadway, Seattle)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500852": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 85.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500859": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 7.1,
+   "phone": "4258224154",
+   "price": 85.99,
+   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500860": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 85.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500863": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 36.6,
+   "phone": "3608255155",
+   "price": 85.99,
+   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500866": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 85.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500878": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 85.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500887": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": 85.99,
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500891": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 2.1,
+   "phone": "2062972150",
+   "price": 85.99,
+   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400773@70500894": {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 6.7,
+   "phone": "4258272205",
+   "price": 85.99,
+   "store": "Quality Food Center - Kirkland Urban (425 Urban Plz Ste 100, Kirkland)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  "0008024400939@70100024": {
+   "bottle": "Blanton's Gold",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 146.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008024400939@70100122": {
+   "bottle": "Blanton's Gold",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 146.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008024400939@70100458": {
+   "bottle": "Blanton's Gold",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 146.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008024400939@70500808": {
+   "bottle": "Blanton's Gold",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 139.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008024400939@70500857": {
+   "bottle": "Blanton's Gold",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 139.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008024400939@70500866": {
+   "bottle": "Blanton's Gold",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 139.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008024400939@70500871": {
+   "bottle": "Blanton's Gold",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 139.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
+  },
+  "0008112800341@70100122": {
+   "bottle": "Old Forester 1924",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 121.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/old-forester-1924-10-year-old-kentucky-straight-bourbon-whisky/0008112800341"
+  },
+  "0008112800341@70500872": {
+   "bottle": "Old Forester 1924",
+   "chain": "QFC",
+   "miles": 2.2,
+   "phone": "2067838888",
+   "price": 111.99,
+   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
+   "url": "https://www.qfc.com/p/old-forester-1924-10-year-old-kentucky-straight-bourbon-whisky/0008112800341"
+  },
+  "0008218400638@70500860": {
+   "bottle": "Jack Daniel's 12 Year",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 18.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/jack-daniel-s-12-years-old-tennessee-whiskey-batch-01/0008218400638"
+  },
+  "0008800400549@70100013": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 6.1,
+   "phone": "2065460720",
+   "price": 49.99,
+   "store": "Fred Meyer - Shoreline (18325 Aurora Ave N, Shoreline)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100019": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 25.3,
+   "phone": "2539315550",
+   "price": 49.99,
+   "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100023": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 9.7,
+   "phone": "4258658560",
+   "price": 49.99,
+   "store": "Fred Meyer - Bellevue (2041 148Th Ave Ne, Bellevue)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100024": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 49.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100028": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 13.7,
+   "phone": "2064336411",
+   "price": 49.99,
+   "store": "Fred Meyer - Burien (14300 1St Ave S, Burien)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100031": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 17.3,
+   "phone": "4252355350",
+   "price": 49.99,
+   "store": "Fred Meyer - Benson Plaza (17801 108Th Ave Se, Renton)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100041": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 36.1,
+   "phone": "2538917300",
+   "price": 49.99,
+   "store": "Fred Meyer - Bonney Lake (20904 State Route 410 E, Bonney Lake)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100053": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 24.3,
+   "phone": "2536397400",
+   "price": 49.99,
+   "store": "Fred Meyer - Covington (16735 Se 272Nd St, Covington)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100061": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 32.8,
+   "phone": "2535650120",
+   "price": 49.99,
+   "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100111": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 25.9,
+   "phone": "2539520100",
+   "price": 49.99,
+   "store": "Fred Meyer - Federal Way (33702 21St Ave Sw, Federal Way)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100122": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 49.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100180": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 10.5,
+   "phone": "4256700200",
+   "price": 49.99,
+   "store": "Fred Meyer - Lynnwood (4615 196Th St Sw Ste 175, Lynnwood)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100186": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 49.3,
+   "phone": "3604386450",
+   "price": 49.99,
+   "store": "Fred Meyer - Lacey (700 Sleater Kinney Rd Se, Lacey)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100209": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 29.6,
+   "phone": "3606530700",
+   "price": 49.99,
+   "store": "Fred Meyer - Marysville (9925 State Ave, Marysville)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100210": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 21.4,
+   "phone": "3608051996",
+   "price": 49.99,
+   "store": "Fred Meyer - Monroe (18805 State Route 2, Monroe)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100215": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 20.8,
+   "phone": "2539467400",
+   "price": 49.99,
+   "store": "Fred Meyer - Redondo (25250 Pacific Hwy S, Kent)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100265": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 32.7,
+   "phone": "2538408150",
+   "price": 49.99,
+   "store": "Fred Meyer - Puyallup (1100 N Meridian, Puyallup)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100390": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 30.5,
+   "phone": "2537569280",
+   "price": 49.99,
+   "store": "Fred Meyer - Tacoma-Stevens (4505 S 19Th St, Tacoma)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100391": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 7.7,
+   "phone": "4258203200",
+   "price": 49.99,
+   "store": "Fred Meyer - Fred Meyer Kirkland (12221 120th Ave NE, Kirkland)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100424": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 39.7,
+   "phone": "2534457840",
+   "price": 49.99,
+   "store": "Fred Meyer - South Hill (17404 MERIDIAN E, Puyallup)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100457": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 11.2,
+   "phone": "4253987000",
+   "price": 49.99,
+   "store": "Fred Meyer - Bothell (21045 Bothell Everett Hwy, Bothell)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100458": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 49.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100459": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 14.7,
+   "phone": "4252045200",
+   "price": 49.99,
+   "store": "Fred Meyer - Renton (365 Renton Center Way Sw, Renton)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100604": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 42.8,
+   "phone": "2538759282",
+   "price": 49.99,
+   "store": "Fred Meyer - Bethel Station (22303 Mountain Hwy E, Spanaway)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100605": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 30.9,
+   "phone": "2535647477",
+   "price": 49.99,
+   "store": "Fred Meyer - James Center (6901 S 19Th St, Tacoma)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100608": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2062974300",
+   "price": 49.99,
+   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100615": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 33.8,
+   "phone": "2534604000",
+   "price": 49.99,
+   "store": "Fred Meyer - University Place (6305 Bridgeport Way W, University Place)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100658": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 16.6,
+   "phone": "4254161100",
+   "price": 49.99,
+   "store": "Fred Meyer - Issaquah (6100 E Lake Sammamish Pkwy Se, Issaquah)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100659": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 53.8,
+   "phone": "3607537900",
+   "price": 49.99,
+   "store": "Fred Meyer - Tumwater (555 Trosper Rd Sw, Tumwater)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100665": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 32.8,
+   "phone": "2538268400",
+   "price": 49.99,
+   "store": "Fred Meyer - Sumner (1201 Valley Ave E, Sumner)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100681": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 21.7,
+   "phone": "3605633700",
+   "price": 49.99,
+   "store": "Fred Meyer - Snohomish (2801 Bickford Ave, Snohomish)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100682": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 26.2,
+   "phone": "4254332300",
+   "price": 49.99,
+   "store": "Fred Meyer - Maple Valley (26520 Maple Valley Black Diamond Rd SE, Maple Valley)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100688": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 12.5,
+   "phone": "4257874900",
+   "price": 49.99,
+   "store": "Fred Meyer - Alderwood (2902 164Th St Sw, Lynnwood)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70100691": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 27.6,
+   "phone": "2534328800",
+   "price": 49.99,
+   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500805": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 16.0,
+   "phone": "2062439340",
+   "price": 56.99,
+   "store": "Quality Food Center - Manhattan (17847 1st Ave S, Normandy Park)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500806": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.6,
+   "phone": "2062320102",
+   "price": 56.99,
+   "store": "Quality Food Center - South Mercer Island (8421 SE 68th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500807": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 56.99,
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500808": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 56.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500811": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 56.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500816": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 6.5,
+   "phone": "2065465129",
+   "price": 56.99,
+   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500819": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 8.8,
+   "phone": "4254857548",
+   "price": 56.99,
+   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500820": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 56.99,
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500821": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 15.8,
+   "phone": "4253924475",
+   "price": 56.99,
+   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500822": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256437110",
+   "price": 56.99,
+   "store": "Quality Food Center - Factoria (3550 Factoria Blvd SE, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500824": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 15.7,
+   "phone": "4253914680",
+   "price": 56.99,
+   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500828": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 7.5,
+   "phone": "4258218502",
+   "price": 56.99,
+   "store": "Quality Food Center - QFC Totem Lake (11224 NE 124th St, Kirkland)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500832": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 15.3,
+   "phone": "4252906166",
+   "price": 56.99,
+   "store": "Quality Food Center - Harbour Pointe (11700 Mukilteo Speedway, Mukilteo)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500837": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 24.1,
+   "phone": "4254329961",
+   "price": 56.99,
+   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500838": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 56.99,
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500839": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 56.99,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500840": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 17.5,
+   "phone": "4253922776",
+   "price": 56.99,
+   "store": "Quality Food Center - Klahanie (4570 Klahanie Dr SE, Sammamish)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500847": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 4.2,
+   "phone": "2068603818",
+   "price": 56.99,
+   "store": "Quality Food Center - Harvard Market (1401 Broadway, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500849": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 6.8,
+   "phone": "2067252418",
+   "price": 56.99,
+   "store": "Quality Food Center - Rainier (2707 Rainier Ave S, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500852": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 56.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500857": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 56.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500859": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 7.1,
+   "phone": "4258224154",
+   "price": 56.99,
+   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500860": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 56.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500863": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 36.6,
+   "phone": "3608255155",
+   "price": 56.99,
+   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500866": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 56.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500869": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 0.8,
+   "phone": "2066329253",
+   "price": 56.99,
+   "store": "Quality Food Center - Wallingford (4500 Wallingford Ave N, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500871": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 56.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500872": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.2,
+   "phone": "2067838888",
+   "price": 56.99,
+   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500874": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256532162",
+   "price": 56.99,
+   "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500878": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 56.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500881": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 3.3,
+   "phone": "2063524020",
+   "price": 56.99,
+   "store": "Quality Food Center - Uptown (500 Mercer St, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500887": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": 56.99,
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500891": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.1,
+   "phone": "2062972150",
+   "price": 56.99,
+   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400549@70500894": {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 6.7,
+   "phone": "4258272205",
+   "price": 56.99,
+   "store": "Quality Food Center - Kirkland Urban (425 Urban Plz Ste 100, Kirkland)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  "0008800400550@70100122": {
+   "bottle": "E.H. Taylor Straight Rye",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 109.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
+  },
+  "0008800400550@70100458": {
+   "bottle": "E.H. Taylor Straight Rye",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 109.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
+  },
+  "0008800400550@70500808": {
+   "bottle": "E.H. Taylor Straight Rye",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 97.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
+  },
+  "0008800400550@70500824": {
+   "bottle": "E.H. Taylor Straight Rye",
+   "chain": "QFC",
+   "miles": 15.7,
+   "phone": "4253914680",
+   "price": 97.99,
+   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
+  },
+  "0008800400550@70500878": {
+   "bottle": "E.H. Taylor Straight Rye",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 97.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
+  },
+  "0008800400551@70100024": {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 88.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  "0008800400551@70100122": {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 88.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  "0008800400551@70100458": {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 88.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  "0008800400551@70500811": {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 78.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  "0008800400551@70500838": {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 78.99,
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  "0008800400551@70500857": {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 78.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  "0008800400552@70100024": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 126.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70100122": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 126.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500811": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 119.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500819": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 8.8,
+   "phone": "4254857548",
+   "price": 119.99,
+   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500820": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 119.99,
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500821": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 15.8,
+   "phone": "4253924475",
+   "price": 119.99,
+   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500832": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 15.3,
+   "phone": "4252906166",
+   "price": 119.99,
+   "store": "Quality Food Center - Harbour Pointe (11700 Mukilteo Speedway, Mukilteo)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500837": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 24.1,
+   "phone": "4254329961",
+   "price": 119.99,
+   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500839": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 119.99,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500840": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 17.5,
+   "phone": "4253922776",
+   "price": 119.99,
+   "store": "Quality Food Center - Klahanie (4570 Klahanie Dr SE, Sammamish)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500852": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 119.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500860": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 119.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500863": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 36.6,
+   "phone": "3608255155",
+   "price": 119.99,
+   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500874": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256532162",
+   "price": 119.99,
+   "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500878": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 119.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500891": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 2.1,
+   "phone": "2062972150",
+   "price": 119.99,
+   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800400552@70500894": {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 6.7,
+   "phone": "4258272205",
+   "price": 119.99,
+   "store": "Quality Food Center - Kirkland Urban (425 Urban Plz Ste 100, Kirkland)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  "0008800401858@70100024": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 81.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70100122": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 81.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70100608": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2062974300",
+   "price": 81.99,
+   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70100691": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 27.6,
+   "phone": "2534328800",
+   "price": 81.99,
+   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500805": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 16.0,
+   "phone": "2062439340",
+   "price": 62.99,
+   "store": "Quality Food Center - Manhattan (17847 1st Ave S, Normandy Park)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500811": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 62.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500816": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 6.5,
+   "phone": "2065465129",
+   "price": 62.99,
+   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500819": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 8.8,
+   "phone": "4254857548",
+   "price": 62.99,
+   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500820": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 62.99,
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500837": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 24.1,
+   "phone": "4254329961",
+   "price": 62.99,
+   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500852": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 62.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500857": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 62.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500859": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 7.1,
+   "phone": "4258224154",
+   "price": 62.99,
+   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500860": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 62.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500866": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 62.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500871": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 62.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500872": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.2,
+   "phone": "2067838888",
+   "price": 62.99,
+   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500881": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 3.3,
+   "phone": "2063524020",
+   "price": 62.99,
+   "store": "Quality Food Center - Uptown (500 Mercer St, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800401858@70500891": {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.1,
+   "phone": "2062972150",
+   "price": 62.99,
+   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  "0008800402564@70100658": {
+   "bottle": "Weller Antique 107",
+   "chain": "Fred Meyer",
+   "miles": 16.6,
+   "phone": "4254161100",
+   "price": 70.99,
+   "store": "Fred Meyer - Issaquah (6100 E Lake Sammamish Pkwy Se, Issaquah)",
+   "url": "https://www.fredmeyer.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70100691": {
+   "bottle": "Weller Antique 107",
+   "chain": "Fred Meyer",
+   "miles": 27.6,
+   "phone": "2534328800",
+   "price": 70.99,
+   "store": "Fred Meyer - Gig Harbor (5502 Point Fosdick Dr, Gig Harbor)",
+   "url": "https://www.fredmeyer.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500806": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 10.6,
+   "phone": "2062320102",
+   "price": 58.99,
+   "store": "Quality Food Center - South Mercer Island (8421 SE 68th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500807": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 58.99,
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500824": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 15.7,
+   "phone": "4253914680",
+   "price": 58.99,
+   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500827": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 12.5,
+   "phone": "4257479599",
+   "price": 58.99,
+   "store": "Quality Food Center - Coal Creek (6940 Coal Creek Pkwy SE, Newcastle)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500872": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 2.2,
+   "phone": "2067838888",
+   "price": 58.99,
+   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500878": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 58.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402564@70500887": {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": 58.99,
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  "0008800402574@70500821": {
+   "bottle": "Weller Special Reserve",
+   "chain": "QFC",
+   "miles": 15.8,
+   "phone": "4253924475",
+   "price": 36.99,
+   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
+   "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
+  },
+  "0008800402574@70500828": {
+   "bottle": "Weller Special Reserve",
+   "chain": "QFC",
+   "miles": 7.5,
+   "phone": "4258218502",
+   "price": 36.99,
+   "store": "Quality Food Center - QFC Totem Lake (11224 NE 124th St, Kirkland)",
+   "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
+  },
+  "0008800402574@70500866": {
+   "bottle": "Weller Special Reserve",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 36.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
+  },
+  "0008800402574@70500878": {
+   "bottle": "Weller Special Reserve",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 36.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
+  },
+  "0008800402774@70100024": {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 56.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402774@70100122": {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 56.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402774@70100458": {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 56.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402774@70100604": {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 42.8,
+   "phone": "2538759282",
+   "price": 56.99,
+   "store": "Fred Meyer - Bethel Station (22303 Mountain Hwy E, Spanaway)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402774@70500852": {
+   "bottle": "Weller 12 Year",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 47.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402774@70500866": {
+   "bottle": "Weller 12 Year",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 47.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402774@70500871": {
+   "bottle": "Weller 12 Year",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 47.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  "0008800402784@70100024": {
+   "bottle": "BTAC: George T. Stagg",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 194.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/george-t-stagg-kentucky-straight-bourbon-whiskey-75cl-68-05-abv/0008800402784"
+  },
+  "0008800403148@70100458": {
+   "bottle": "Weller C.Y.P.B.",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 76.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+  },
+  "0008800403148@70500871": {
+   "bottle": "Weller C.Y.P.B.",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 65.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+  },
+  "0008800403149@70100024": {
+   "bottle": "Weller Full Proof",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 69.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403149@70100122": {
+   "bottle": "Weller Full Proof",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 69.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403149@70100458": {
+   "bottle": "Weller Full Proof",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 69.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403149@70500839": {
+   "bottle": "Weller Full Proof",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 64.99,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403149@70500852": {
+   "bottle": "Weller Full Proof",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 64.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403149@70500860": {
+   "bottle": "Weller Full Proof",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 64.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403149@70500871": {
+   "bottle": "Weller Full Proof",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 64.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  "0008800403964@70100024": {
+   "bottle": "Weller Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 80.99,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  "0008800403964@70100458": {
+   "bottle": "Weller Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 80.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  "0008800403964@70500871": {
+   "bottle": "Weller Single Barrel",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 64.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  "0008800403964@70500878": {
+   "bottle": "Weller Single Barrel",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 64.99,
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  "0009674900265@70500828": {
+   "bottle": "Larceny Barrel Proof",
+   "chain": "QFC",
+   "miles": 7.5,
+   "phone": "4258218502",
+   "price": null,
+   "store": "Quality Food Center - QFC Totem Lake (11224 NE 124th St, Kirkland)",
+   "url": "https://www.qfc.com/p/larceny-barrel-proof-kentucky-straight-bourbon-whiskey/0009674900265"
+  },
+  "0009674900265@70500839": {
+   "bottle": "Larceny Barrel Proof",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": null,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/larceny-barrel-proof-kentucky-straight-bourbon-whiskey/0009674900265"
+  },
+  "0009674900265@70500887": {
+   "bottle": "Larceny Barrel Proof",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": null,
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/larceny-barrel-proof-kentucky-straight-bourbon-whiskey/0009674900265"
+  },
+  "0009674901018@70100210": {
+   "bottle": "Elijah Craig 18",
+   "chain": "Fred Meyer",
+   "miles": 21.4,
+   "phone": "3608051996",
+   "price": 171.99,
+   "store": "Fred Meyer - Monroe (18805 State Route 2, Monroe)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674901018@70500807": {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 165.99,
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674901018@70500808": {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 165.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674901018@70500811": {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 165.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674901018@70500838": {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 165.99,
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674901018@70500857": {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 165.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674901018@70500871": {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 165.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  "0009674947221@70100019": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 25.3,
+   "phone": "2539315550",
+   "price": 68.99,
+   "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100122": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 68.99,
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100210": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 21.4,
+   "phone": "3608051996",
+   "price": 68.99,
+   "store": "Fred Meyer - Monroe (18805 State Route 2, Monroe)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100215": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 20.8,
+   "phone": "2539467400",
+   "price": 68.99,
+   "store": "Fred Meyer - Redondo (25250 Pacific Hwy S, Kent)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100391": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 7.7,
+   "phone": "4258203200",
+   "price": 68.99,
+   "store": "Fred Meyer - Fred Meyer Kirkland (12221 120th Ave NE, Kirkland)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100457": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 11.2,
+   "phone": "4253987000",
+   "price": 68.99,
+   "store": "Fred Meyer - Bothell (21045 Bothell Everett Hwy, Bothell)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100658": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 16.6,
+   "phone": "4254161100",
+   "price": 68.99,
+   "store": "Fred Meyer - Issaquah (6100 E Lake Sammamish Pkwy Se, Issaquah)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100681": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 21.7,
+   "phone": "3605633700",
+   "price": 68.99,
+   "store": "Fred Meyer - Snohomish (2801 Bickford Ave, Snohomish)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70100682": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "Fred Meyer",
+   "miles": 26.2,
+   "phone": "4254332300",
+   "price": 68.99,
+   "store": "Fred Meyer - Maple Valley (26520 Maple Valley Black Diamond Rd SE, Maple Valley)",
+   "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500806": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 10.6,
+   "phone": "2062320102",
+   "price": 65.99,
+   "store": "Quality Food Center - South Mercer Island (8421 SE 68th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500807": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 71.99,
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500808": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 71.99,
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500811": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 65.99,
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500816": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 6.5,
+   "phone": "2065465129",
+   "price": 65.99,
+   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500821": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 15.8,
+   "phone": "4253924475",
+   "price": 71.99,
+   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500832": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 15.3,
+   "phone": "4252906166",
+   "price": 71.99,
+   "store": "Quality Food Center - Harbour Pointe (11700 Mukilteo Speedway, Mukilteo)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500839": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 65.99,
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500840": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 17.5,
+   "phone": "4253922776",
+   "price": 65.99,
+   "store": "Quality Food Center - Klahanie (4570 Klahanie Dr SE, Sammamish)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500849": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 6.8,
+   "phone": "2067252418",
+   "price": 65.99,
+   "store": "Quality Food Center - Rainier (2707 Rainier Ave S, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500852": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 65.99,
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500857": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 65.99,
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500858": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 4.4,
+   "phone": "2063635717",
+   "price": 65.99,
+   "store": "Quality Food Center - North Seattle (1531 NE 145th St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500859": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 7.1,
+   "phone": "4258224154",
+   "price": 65.99,
+   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500860": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 65.99,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500866": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 65.99,
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500871": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 65.99,
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  "0009674947221@70500887": {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": 71.99,
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  }
+ },
  "listing_mem": {
   "0008024400203@70500105": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500803": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500805": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500806": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500807": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500808": [
    "2026-12-11T13:08:25+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500822": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500824": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500825": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500827": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500831": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500838": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500839": [
    "2026-12-11T13:08:25+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500840": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500850": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500851": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500857": [
    "2026-12-12T13:08:23+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500860": [
    "2026-12-10T13:08:43+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500863": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500869": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500871": [
    "2026-12-10T13:08:43+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500874": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500883": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500887": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400203@70500894": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400683@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400683@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400683@70100691": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500806": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500808": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500816": [
    "2026-12-14T21:07:50+00:00",
@@ -719,43 +2954,43 @@
   ],
   "0008024400773@70500820": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500821": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500822": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500827": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500828": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500837": [
    "2026-12-11T21:07:42+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500838": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500839": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500847": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500857": [
    "2000-01-01T00:00:00+00:00",
@@ -763,63 +2998,63 @@
   ],
   "0008024400773@70500859": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500863": [
    "2026-12-11T21:07:42+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500887": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500891": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400773@70500894": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70500808": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70500857": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008024400939@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008068601140@70100019": [
    "2000-01-01T00:00:00+00:00",
@@ -1027,335 +3262,335 @@
   ],
   "0008112800341@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008112800341@70500872": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008218400638@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100013": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100019": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100023": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100028": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100031": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100041": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100053": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100061": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100111": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100180": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100186": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100209": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100210": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100215": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100265": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100390": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100391": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100424": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100457": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100459": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100604": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100605": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100608": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100615": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100658": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100659": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100665": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100681": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100682": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100688": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70100691": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500805": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500806": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500807": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500808": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500816": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500819": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500820": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500821": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500822": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500824": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500828": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500832": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500837": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500838": [
    "2026-12-14T16:08:07+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500839": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500840": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500847": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500849": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500857": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500859": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500863": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500869": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500872": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500874": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500881": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500887": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500891": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400549@70500894": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400550@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400550@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400550@70500808": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400550@70500824": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400550@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400551@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400551@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400551@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400551@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400551@70500838": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400551@70500857": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70100061": [
    "2026-12-15T05:07:48+00:00",
@@ -1363,7 +3598,7 @@
   ],
   "0008800400552@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70100390": [
    "2000-01-01T00:00:00+00:00",
@@ -1371,175 +3606,175 @@
   ],
   "0008800400552@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500819": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500820": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500821": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500832": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500837": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500839": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500840": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500863": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500874": [
    "2026-12-15T13:09:18+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500891": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800400552@70500894": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70100608": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70100691": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500805": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500816": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500819": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500820": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500837": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500857": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500859": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500872": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500881": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800401858@70500891": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70100658": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70100691": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500806": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500807": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500824": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500827": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500872": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402564@70500887": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402574@70100604": [
    "2000-01-01T00:00:00+00:00",
@@ -1547,115 +3782,115 @@
   ],
   "0008800402574@70500821": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402574@70500828": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402574@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402574@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70100604": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402774@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800402784@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403148@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403148@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70500839": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403149@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403964@70100024": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403964@70100458": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403964@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0008800403964@70500878": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674900265@70500828": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674900265@70500839": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674900265@70500887": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674900579@70100013": [
    "2000-01-01T00:00:00+00:00",
@@ -1755,31 +3990,31 @@
   ],
   "0009674901018@70100210": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674901018@70500807": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674901018@70500808": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674901018@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674901018@70500838": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674901018@70500857": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674901018@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674920056@70100061": [
    "2000-01-01T00:00:00+00:00",
@@ -1879,111 +4114,111 @@
   ],
   "0009674947221@70100019": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100122": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100210": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100215": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100391": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100457": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100658": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100681": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70100682": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500806": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500807": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500808": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500811": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500816": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500821": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500832": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500839": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500840": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500849": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500852": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500857": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500858": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500859": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500860": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500866": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500871": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ],
   "0009674947221@70500887": [
    "2000-01-01T00:00:00+00:00",
-   "2026-12-15T16:11:38+00:00"
+   "2026-12-15T16:23:00+00:00"
   ]
  },
  "lookup_at": 1796908073.4353838,
@@ -2063,18 +4298,6 @@
    "url": "https://www.fredmeyer.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2067849600",
-   "price": 81.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 1.5,
@@ -2085,6 +4308,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 81.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Weller 12 Year",
@@ -2111,18 +4346,6 @@
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
-   "bottle": "E.H. Taylor Straight Rye",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2067849600",
-   "price": 109.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
-  },
-  {
    "bottle": "Weller Full Proof",
    "chain": "Fred Meyer",
    "miles": 1.5,
@@ -2133,6 +4356,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
    "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
+  },
+  {
+   "bottle": "E.H. Taylor Straight Rye",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2067849600",
+   "price": 109.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Greenwood (100 NW 85th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -2159,18 +4394,6 @@
    "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2062974300",
-   "price": 81.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 1.5,
@@ -2181,6 +4404,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2062974300",
+   "price": 81.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Stagg Jr. (Stagg)",
@@ -2255,18 +4490,6 @@
    "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 2.2,
-   "phone": "2067838888",
-   "price": 62.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 2.2,
@@ -2277,6 +4500,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.2,
+   "phone": "2067838888",
+   "price": 62.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Weller Antique 107",
@@ -2339,18 +4574,6 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 62.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 2.3,
@@ -2361,6 +4584,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 62.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -2375,18 +4610,6 @@
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
   },
   {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "QFC",
    "miles": 2.3,
@@ -2397,6 +4620,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -2435,18 +4670,6 @@
    "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 2.8,
-   "phone": "2063614849",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 2.8,
@@ -2457,6 +4680,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -2675,18 +4910,6 @@
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 78.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 6.0,
@@ -2697,6 +4920,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 78.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Blanton's Original",
@@ -2723,18 +4958,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 6.5,
-   "phone": "2065465129",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 6.5,
@@ -2745,6 +4968,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 6.5,
+   "phone": "2065465129",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Richmond Beach (600 NW Richmond Beach Rd, Shoreline)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -2831,18 +5066,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 7.1,
-   "phone": "4258224154",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 7.1,
@@ -2853,6 +5076,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 7.1,
+   "phone": "4258224154",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Northtown Bellevue (2636 Bellevue Way NE, Bellevue)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -3155,18 +5390,6 @@
    "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 62.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 8.5,
@@ -3179,16 +5402,16 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "Elijah Craig 18",
+   "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 8.5,
    "phone": "4257713962",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
+   "price": 62.99,
+   "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "E.H. Taylor Single Barrel",
@@ -3201,6 +5424,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -3227,18 +5462,6 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 8.8,
-   "phone": "4254857548",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 8.8,
@@ -3249,6 +5472,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 8.8,
+   "phone": "4254857548",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bothell (18921 Bothell Way NE, Bothell)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -3275,18 +5510,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4258852311",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 10.0,
@@ -3297,6 +5520,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -3335,18 +5570,6 @@
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 10.1,
-   "phone": "4258698006",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 10.1,
@@ -3357,6 +5580,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -3743,18 +5978,6 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   },
   {
-   "bottle": "Weller Single Barrel",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 64.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
-  },
-  {
    "bottle": "Blanton's Original",
    "chain": "QFC",
    "miles": 14.8,
@@ -3765,6 +5988,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
    "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  {
+   "bottle": "Weller Single Barrel",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 64.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -3815,18 +6050,6 @@
    "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 15.4,
@@ -3839,16 +6062,28 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Weller 12 Year",
+   "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 15.4,
    "phone": "4252267086",
-   "price": 47.99,
+   "price": 56.99,
    "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Weller C.Y.P.B.",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 65.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
   },
   {
    "bottle": "Elijah Craig 18",
@@ -3863,16 +6098,16 @@
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
-   "bottle": "Weller C.Y.P.B.",
+   "bottle": "Weller 12 Year",
    "chain": "QFC",
    "miles": 15.4,
    "phone": "4252267086",
-   "price": 65.99,
-   "seen": "2026-12-15T02:05:00+00:00",
+   "price": 47.99,
+   "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller Full Proof",
@@ -3947,6 +6182,18 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
+   "bottle": "Weller C.Y.P.B.",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 76.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+  },
+  {
    "bottle": "Weller 12 Year",
    "chain": "Fred Meyer",
    "miles": 15.6,
@@ -3971,16 +6218,16 @@
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
-   "bottle": "Weller C.Y.P.B.",
+   "bottle": "Weller Full Proof",
    "chain": "Fred Meyer",
    "miles": 15.6,
    "phone": "4253572000",
-   "price": 76.99,
-   "seen": "2026-12-15T02:05:00+00:00",
+   "price": 69.99,
+   "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+   "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
   },
   {
    "bottle": "E.H. Taylor Straight Rye",
@@ -3993,18 +6240,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
-  },
-  {
-   "bottle": "Weller Full Proof",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 69.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/weller-full-proof-kentucky-straight-bourbon-whiskey/0008800403149"
   },
   {
    "bottle": "Weller Single Barrel",
@@ -4139,18 +6374,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "QFC",
-   "miles": 16.0,
-   "phone": "2062439340",
-   "price": 62.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Manhattan (17847 1st Ave S, Normandy Park)",
-   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 16.0,
@@ -4161,6 +6384,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Manhattan (17847 1st Ave S, Normandy Park)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "QFC",
+   "miles": 16.0,
+   "phone": "2062439340",
+   "price": 62.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Manhattan (17847 1st Ave S, Normandy Park)",
+   "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
    "bottle": "Blanton's Original",
@@ -4463,18 +6698,6 @@
    "url": "https://www.fredmeyer.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 24.1,
-   "phone": "4254329961",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 24.1,
@@ -4485,6 +6708,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 24.1,
+   "phone": "4254329961",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elmer T. Lee",
@@ -7026,7 +9261,7 @@
  },
  "stores_area": "{\"_comment\": \"Fred Meyer and QFC stores are found automatically around these ZIP codes, then kept only if they are in the counties below.\", \"_known_comment\": \"Kroger product codes (UPC without its last check digit, 13 digits) from Kroger-family product pages (kroger.com, ralphs.com, marianos.com, qfc.com ...) and state liquor price lists. Same code at every Kroger store. Checked at every store every run; a code not seen anywhere for 60 days is re-verified automatically.\", \"_lookup_comment\": \"Kroger stores in states where groceries sell spirits. Searched once a day only to learn each bottle's product code; you never get alerts for these stores.\", \"chains\": [\"FRED MEYER\", \"FRED\", \"QFC\"], \"counties\": [\"KING\", \"PIERCE\", \"SNOHOMISH\", \"THURSTON\", \"SKAGIT\"], \"known_codes\": {\"0003938300228\": \"Michter's 10 Year Rye\", \"0003938300796\": \"Michter's 25 Year\", \"0003938300985\": \"Michter's Toasted Barrel\", \"0008024400203\": \"Blanton's Original\", \"0008024400207\": \"Blanton's Original\", \"0008024400209\": \"Blanton's Original\", \"0008024400683\": \"Rock Hill Farms\", \"0008024400773\": \"Elmer T. Lee\", \"0008024400939\": \"Blanton's Gold\", \"0008024400940\": \"Blanton's Straight From the Barrel\", \"0008112800341\": \"Old Forester 1924\", \"0008218400638\": \"Jack Daniel's 12 Year\", \"0008218400726\": \"Jack Daniel's 14 Year\", \"0008218400900\": \"Jack Daniel's 12 Year\", \"0008800400003\": \"BTAC: Thomas H. Handy\", \"0008800400549\": \"E.H. Taylor Small Batch\", \"0008800400550\": \"E.H. Taylor Straight Rye\", \"0008800400551\": \"E.H. Taylor Single Barrel\", \"0008800400552\": \"E.H. Taylor Barrel Proof\", \"0008800401858\": \"Stagg Jr. (Stagg)\", \"0008800402134\": \"Eagle Rare 10\", \"0008800402136\": \"Eagle Rare 10\", \"0008800402144\": \"BTAC: Eagle Rare 17\", \"0008800402564\": \"Weller Antique 107\", \"0008800402574\": \"Weller Special Reserve\", \"0008800402595\": \"BTAC: William Larue Weller\", \"0008800402774\": \"Weller 12 Year\", \"0008800402784\": \"BTAC: George T. Stagg\", \"0008800403148\": \"Weller C.Y.P.B.\", \"0008800403149\": \"Weller Full Proof\", \"0008800403964\": \"Weller Single Barrel\", \"0008800414004\": \"BTAC: Sazerac Rye 18\", \"0008931912367\": \"Old Rip Van Winkle 10 Year\", \"0008931912372\": \"Pappy Van Winkle 15 Year\", \"0008931912373\": \"Van Winkle Special Reserve 12 Year\", \"0008931912374\": \"Pappy Van Winkle 20 Year\", \"0008931912377\": \"Van Winkle Family Reserve Rye 13 Year\", \"0008931912378\": \"Pappy Van Winkle 23 Year\", \"0009674900265\": \"Larceny Barrel Proof\", \"0009674901018\": \"Elijah Craig 18\", \"0009674947221\": \"Elijah Craig Barrel Proof\", \"0072105900390\": \"Russell's Reserve 13\", \"0085007301202\": \"Four Roses Limited Edition\"}, \"lookup_zips\": [\"40202\", \"40507\", \"45202\", \"43215\", \"46204\", \"48226\", \"60607\", \"90012\", \"92101\", \"85004\", \"85701\", \"89101\"], \"radius_miles\": 12, \"search_zips\": [\"98101\", \"98125\", \"98004\", \"98052\", \"98027\", \"98032\", \"98003\", \"98002\", \"98070\", \"98201\", \"98036\", \"98270\", \"98272\", \"98290\", \"98012\", \"98402\", \"98444\", \"98371\", \"98335\", \"98390\", \"98391\", \"98338\", \"98501\", \"98503\", \"98512\", \"98597\", \"98273\", \"98233\", \"98221\", \"98284\"]}|v2",
  "stores_at": 1797340036.110972,
- "sweep_pos": 94,
+ "sweep_pos": 27,
  "trivia": {
   "bar": {
    "james": {
@@ -7088,5 +9323,5 @@
   },
   "since": 1797351000
  },
- "web_hash": "3ca2692577f4f3f1d66d374ac269f2066f8545d7850d8e63547908a6d2916bbc"
+ "web_hash": "0fd9b5c28b274fb759b5e6c83d8f432c7873695028cf13ae639ec8bc6a3119a8"
 }

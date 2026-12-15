@@ -276,12 +276,12 @@ function shortWhen(iso) {
 function seenWhen(x) {
   if (!x.seen) return "";
   const d = new Date(x.seen), day = d.toLocaleDateString([], {month: "short", day: "numeric"});
-  return x.seen_before ? `before<br>${day}` : shortWhen(x.seen);
+  return x.seen_before ? `by ${shortWhen(x.seen)}` : shortWhen(x.seen);
 }
 function seenLine(x) {
   if (!x.seen) return "";
   const d = new Date(x.seen), day = d.toLocaleDateString([], {month: "short", day: "numeric"});
-  return x.seen_before ? `Listed since before ${day}` :
+  return x.seen_before ? `Already listed by ${day}, ${d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}` :
     `First seen ${day}, ${d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} (${ago(x.seen)})`;
 }
 // live data is read from GitHub (updated every hourly check); the copy deployed with the page is the fallback
@@ -495,7 +495,7 @@ function renderGone() {
   const shown = GONE_ALL || searching ? GONE : GONE.slice(0, 15);
   el.innerHTML = GONE.length ? `<div class="hist">${shown.map(g => {
     const day = x => new Date(x).toLocaleDateString([], {month: "short", day: "numeric"});
-    const span = g.seen ? (g.seen_before ? `Listed since before ${day(g.seen)}` : `Listed ${day(g.seen)} → gone after ${lasted(g.seen, g.gone_at)}`) : "";
+    const span = g.seen ? (g.seen_before ? `Listed by ${day(g.seen)} → gone after at least ${lasted(g.seen, g.gone_at)}` : `Listed ${day(g.seen)} → gone after ${lasted(g.seen, g.gone_at)}`) : "";
     return `<div class="mb gone${rowCls(g.bottle)}"><div class="when">gone<br>${shortWhen(g.gone_at)}</div>
       <div class="what"><div>${omgTag(g.bottle)}<b>${esc(g.bottle)}</b>${heads(g.bottle)} ${money(g.price)}</div>
       <div>${esc(g.store)}${g.miles != null ? ` · ${g.miles} mi` : ""}</div>

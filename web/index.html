@@ -54,6 +54,9 @@
   .hist a:first-child { border-top: 0; }
   .hist .when { color: var(--muted); font-size: 12px; width: 62px; flex-shrink: 0; padding-top: 2px; }
   .hit .seen { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .mb.gone { opacity: .85; }
+  .mb.gone b { text-decoration: line-through; text-decoration-color: rgba(0,0,0,.35); }
+  .gone-note { color: var(--muted); font-size: 12px; margin-top: 2px; }
   .hist .what { flex: 1; min-width: 0; }
   .hist .what div:last-child { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -169,6 +172,10 @@
 <div class="stores">Showing as in stock on the store's site but not orderable online. Often that means it's behind the counter or the listing is stale, so call before you drive.</div>
 <select id="mb-filter" class="mb-filter" onchange="renderMaybes()"><option value="">All bottles</option></select>
 <div id="maybes"></div>
+
+<h2>Recently gone <span class="count" id="ng">0</span></h2>
+<div class="stores">Listings that were showing and then disappeared in the last two weeks. Kroger rarely removes a listing; it flips it to out of stock, so this usually means a real bottle sold. Ghost listings never show up here.</div>
+<div id="gone"></div>
 
 <h2>Recent finds</h2>
 <div id="history"></div>
@@ -351,7 +358,9 @@ async function load(useCache) {
     // search: every word must appear in the bottle name or the store's name/address (so a city works)
     const words = (document.getElementById("q").value || "").toLowerCase().split(/\s+/).filter(Boolean);
     const match = x => words.every(w => `${x.bottle} ${x.store} ${x.chain || ""}`.toLowerCase().includes(w));
-    if (words.length) { d.in_stock = d.in_stock.filter(match); d.maybes = (d.maybes || []).filter(match); d.history = d.history.filter(match); }
+    if (words.length) { d.in_stock = d.in_stock.filter(match); d.maybes = (d.maybes || []).filter(match); d.history = d.history.filter(match); d.gone = (d.gone || []).filter(match); }
+    GONE = d.gone || [];
+    renderGone();
     const staleHrs = (Date.now() - new Date(d.last_run)) / 3.6e6;
     st.innerHTML = "Last checked " + ago(d.last_run) + (staleHrs > 3 ? ' <span class="stale">(checker may be stalled)</span>' : "");
 
@@ -447,6 +456,27 @@ let TRIVIA = null, DATA = null;
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 let MAYBES = [], MB_ALL = false;
+let GONE = [], GONE_ALL = false;
+function lasted(a, b) {
+  const h = (new Date(b) - new Date(a)) / 3.6e6;
+  return h < 1 ? "under an hour" : h < 48 ? Math.round(h) + " hr" : Math.round(h / 24) + " days";
+}
+function renderGone() {
+  const el = document.getElementById("gone");
+  document.getElementById("ng").textContent = GONE.length;
+  const searching = (document.getElementById("q").value || "").trim();
+  const shown = GONE_ALL || searching ? GONE : GONE.slice(0, 15);
+  el.innerHTML = GONE.length ? `<div class="hist">${shown.map(g => {
+    const day = x => new Date(x).toLocaleDateString([], {month: "short", day: "numeric"});
+    const span = g.seen ? (g.seen_before ? `Listed since before ${day(g.seen)}` : `Listed ${day(g.seen)} → gone after ${lasted(g.seen, g.gone_at)}`) : "";
+    return `<div class="mb gone${rowCls(g.bottle)}"><div class="when">gone<br>${shortWhen(g.gone_at)}</div>
+      <div class="what"><div>${omgTag(g.bottle)}<b>${esc(g.bottle)}</b>${heads(g.bottle)} ${money(g.price)}</div>
+      <div>${esc(g.store)}${g.miles != null ? ` · ${g.miles} mi` : ""}</div>
+      <div class="gone-note">${span}${span ? " · " : ""}now: ${esc(g.now || "no longer listed")}</div></div>
+      <div class="acts">${g.phone ? `<a href="tel:${esc(g.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(g.url)}" target="_blank" rel="noopener">View</a></div>
+    </div>`; }).join("")}</div>` + (GONE.length > shown.length ? `<button class="btn" style="width:100%;margin-top:8px" onclick="GONE_ALL=true;renderGone()">Show all ${GONE.length}</button>` : "")
+    : `<div class="empty">${searching ? "Nothing recently gone matches your search." : "Nothing has disappeared yet. Listings that sell out or get pulled will show up here."}</div>`;
+}
 function renderMaybes() {
   const f = document.getElementById("mb-filter").value;
   const list = MAYBES.filter(m => !f || m.bottle === f);

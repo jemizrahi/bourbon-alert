@@ -448,6 +448,7 @@ def build_site(state, cfg, bottles):
         "counties": [c.title() for c in cfg.get("kroger", {}).get("counties", [])],
         "home": (cfg.get("home") or {}).get("label", ""),
         "maybes": state.get("maybes", []),
+        "gone": sorted(state.get("gone", {}).values(), key=lambda g: g["gone_at"], reverse=True),
         "rare": cfg.get("rare", []),
         "golden": cfg.get("golden", []),
         # every product code being watched, for the one-time "Nearby" search in the app
@@ -730,11 +731,14 @@ def main():
         state["checked_codes"] = sorted(set(state.get("checked_codes") or []) | set(products))
         listed = {}
         maybes = []
+        now_levels = {}
+        info = {}          # display details of every listing showing right now
         for s, res in checked:
             for pid, (level, price, desc, uri, orderable) in res.items():
                 level_counts[level or "NONE"] = level_counts.get(level or "NONE", 0) + 1
                 if orderable is None:
                     no_ful_info += 1
+                now_levels[f"{pid}@{s['id']}"] = level or "NONE"
                 if level not in IN_STOCK_LEVELS:
                     continue
                 key = f"{pid}@{s['id']}"
@@ -750,6 +754,10 @@ def main():
                 if key not in observed:
                     observed[key] = [first, False] if first != BASE else [stamp_now, True]
                 seen_at, seen_before = observed[key]
+                info[key] = {"bottle": products[pid]["bottle"], "price": price, "phone": s.get("phone", ""),
+                             "miles": miles_from_home(s, cfg), "store": f'{s["name"]} ({s["address"]})',
+                             "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
+                             "url": BANNER_SITES[s["chain"]] + uri.split("?")[0] if uri else BANNER_SITES[s["chain"]]}
                 is_new = prev_listed is not None and key not in prev_listed and not remembered
                 recent = prev_listed is not None and (
                     datetime.now(timezone.utc) - datetime.fromisoformat(first)).total_seconds() < NEW_LISTING_HOURS * 3600
@@ -775,6 +783,29 @@ def main():
                                    "since": first, "seen": seen_at, "seen_before": seen_before})
                 if is_new:
                     newly_listed += 1
+        # Recently gone: listings that were showing last run and aren't now. Kroger rarely delists a
+        # bottle; it flips the stock level, so "gone" usually means it sold out (or the listing was
+        # pulled). A ghost listing never changes; a real bottle appears and then disappears.
+        gone = state.setdefault("gone", {})
+        prev_info = state.get("listing_info", {})
+        vanished = [k for k in (prev_listed or {}) if k not in listed and k in prev_info]
+        level_words = {"TEMPORARILY_OUT_OF_STOCK": "out of stock", "NONE": "no stock shown"}
+        if len(vanished) > 50:
+            log(f"  {len(vanished)} listings vanished at once: treating it as a Kroger hiccup, not sell-outs.")
+        else:
+            for k in vanished:
+                first = observed.get(k) or [None, False]
+                gone[k] = dict(prev_info[k], seen=first[0], seen_before=first[1],
+                               last_seen=mem.get(k, [None, None])[1] if k in mem else None,
+                               gone_at=stamp_now, now=level_words.get(now_levels.get(k), "no longer listed"))
+            if vanished:
+                log(f"  {len(vanished)} listing(s) disappeared since last run (see Recently gone).")
+        for k in list(gone):
+            if k in listed:
+                del gone[k]                      # it came back
+        two_weeks = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat(timespec="seconds")
+        state["gone"] = {k: v for k, v in gone.items() if v["gone_at"] >= two_weeks}
+        state["listing_info"] = info
         # a listing that disappears (or goes out of stock) is forgotten, so its return counts as new
         state["listed"] = listed
         state["listing_mem"] = {k: v for k, v in mem.items() if v[1] >= cutoff}

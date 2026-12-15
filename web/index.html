@@ -53,6 +53,7 @@
   .hist a { display: flex; gap: 12px; padding: 12px 14px; text-decoration: none; color: inherit; border-top: 1px solid var(--line); }
   .hist a:first-child { border-top: 0; }
   .hist .when { color: var(--muted); font-size: 12px; width: 62px; flex-shrink: 0; padding-top: 2px; }
+  .hit .seen { color: var(--muted); font-size: 13px; margin-top: 4px; }
   .hist .what { flex: 1; min-width: 0; }
   .hist .what div:last-child { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -120,9 +121,11 @@
   #nb-zip { flex: 1; min-width: 0; font: 16px Inter, sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
   #nb-miles { font: 16px Inter, sans-serif; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); }
   .mb, .hrow { flex-wrap: wrap; }
-  .mb .what { flex-basis: 100%; }
+  .mb .what { flex: 1 1 0; min-width: 0; }
   .mb .acts, .hrow .acts { flex-basis: 100%; justify-content: flex-start !important; margin-top: 8px; }
-  .hrow .acts { padding-left: 74px; }
+  .hrow .acts, .mb .acts { padding-left: 74px; }
+  .mb .when { color: var(--muted); font-size: 12px; width: 62px; flex-shrink: 0; align-self: flex-start; padding-top: 2px; }
+  .mb:not(:has(.when)) .acts { padding-left: 0; }
   .mb .what div:last-child, .hrow .what div:last-child { white-space: normal; }
   .hrow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
   .hrow:first-child { border-top: 0; }
@@ -246,6 +249,18 @@ function shortWhen(iso) {
   return d.toLocaleDateString([], {month: "short", day: "numeric"}) + "<br>" +
          d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
 }
+// when a listing was first seen; "before" = it was already listed the first time the tracker looked
+function seenWhen(x) {
+  if (!x.seen) return "";
+  const d = new Date(x.seen), day = d.toLocaleDateString([], {month: "short", day: "numeric"});
+  return x.seen_before ? `before<br>${day}` : shortWhen(x.seen);
+}
+function seenLine(x) {
+  if (!x.seen) return "";
+  const d = new Date(x.seen), day = d.toLocaleDateString([], {month: "short", day: "numeric"});
+  return x.seen_before ? `Listed since before ${day}` :
+    `First seen ${day}, ${d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} (${ago(x.seen)})`;
+}
 // live data is read from GitHub (updated every hourly check); the copy deployed with the page is the fallback
 const DATA_URL = "https://raw.githubusercontent.com/jemizrahi/bourbon-alert/main/data.json";
 async function getData() {
@@ -346,7 +361,8 @@ async function load(useCache) {
     const seen = {};
     for (const f of d.history) seen[f.bottle + "|" + f.store] = f.first_seen;
     const byMiles = (a, b) => (a.miles ?? 1e9) - (b.miles ?? 1e9);
-    const byNew = (a, b) => String(b.first_seen || seen[b.bottle + "|" + b.store] || "").localeCompare(String(a.first_seen || seen[a.bottle + "|" + a.store] || ""));
+    const newest = x => String(x.first_seen || (x.seen && !x.seen_before ? x.seen : "") || seen[x.bottle + "|" + x.store] || (x.seen || ""));
+    const byNew = (a, b) => newest(b).localeCompare(newest(a));
     RARE = new Set(d.rare || []);
     GOLDEN = new Set(d.golden || []);
     const byRare = (a, b) => tier(b.bottle) - tier(a.bottle);   // Golden Goose, then OMG bottles, always float to the top
@@ -358,6 +374,7 @@ async function load(useCache) {
       <div class="hit${rowCls(h.bottle)}">
         <div class="bottle">${omgTag(h.bottle)}${esc(h.bottle)}${heads(h.bottle)}</div>
         <div class="store">${esc(h.store)}${h.miles != null ? ` <span class="miles">· ${h.miles} mi from ${esc(d.home || "home")}</span>` : ""}</div>
+        ${h.seen ? `<div class="seen">🕒 ${seenLine(h)}</div>` : ""}
         <div class="row">
           ${h.kind === "new" ? `<span class="pill low">Newly listed · call ahead</span>` : h.level ? `<span class="pill ${h.level === "LOW" ? "low" : "high"}">${h.level === "LOW" ? "Low stock · orderable" : "Orderable now"}</span>` : `<span class="pill high">Orderable now</span>`}
           ${h.chain ? `<span class="pill">${esc(h.chain)}</span>` : ""}
@@ -435,7 +452,7 @@ function renderMaybes() {
   const list = MAYBES.filter(m => !f || m.bottle === f);
   const shown = MB_ALL || (document.getElementById("q").value || "").trim() ? list : list.slice(0, 20);
   document.getElementById("maybes").innerHTML = list.length ? `<div class="hist">${shown.map(m => `
-    <div class="mb${rowCls(m.bottle)}"><div class="what"><div>${omgTag(m.bottle)}<b>${esc(m.bottle)}</b>${heads(m.bottle)} ${money(m.price)}</div>
+    <div class="mb${rowCls(m.bottle)}"><div class="when">${seenWhen(m)}</div><div class="what"><div>${omgTag(m.bottle)}<b>${esc(m.bottle)}</b>${heads(m.bottle)} ${money(m.price)}</div>
       <div>${esc(m.store)}${m.miles != null ? ` · ${m.miles} mi` : ""}</div></div>
       <div class="acts">${m.phone ? `<a href="tel:${esc(m.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(m.url)}" target="_blank" rel="noopener">View</a>${dirBtn(m)}</div>
     </div>`).join("")}</div>` + (list.length > shown.length ? `<button class="btn" style="width:100%;margin-top:8px" onclick="MB_ALL=true;renderMaybes()">Show all ${list.length}</button>` : "")

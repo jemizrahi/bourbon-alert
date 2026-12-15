@@ -723,6 +723,7 @@ def main():
         # a product code checked for the first time (a bottle just added to the list) only sets a
         # baseline: whatever it finds already on shelves is not "new", so adding bottles never
         # causes a burst of alerts
+        observed = state.setdefault("observed", {})
         first_time = set(products) - set(state.get("checked_codes", []))
         if first_time and state.get("checked_codes") is not None:
             log(f"  {len(first_time)} product code(s) checked for the first time: their listings set a quiet baseline.")
@@ -744,6 +745,11 @@ def main():
                 first = (prev_listed or {}).get(key) or (mem[key][0] if remembered else (stamp_now if prev_listed is not None else BASE))
                 listed[key] = first
                 mem[key] = [first, stamp_now]
+                # when this listing was first seen: [time, before]. before=True means it was already
+                # listed the first time we looked (so "listed before <time>")
+                if key not in observed:
+                    observed[key] = [first, False] if first != BASE else [stamp_now, True]
+                seen_at, seen_before = observed[key]
                 is_new = prev_listed is not None and key not in prev_listed and not remembered
                 recent = prev_listed is not None and (
                     datetime.now(timezone.utc) - datetime.fromisoformat(first)).total_seconds() < NEW_LISTING_HOURS * 3600
@@ -757,6 +763,7 @@ def main():
                                  "phone": s.get("phone", ""), "miles": miles_from_home(s, cfg),
                                  "store": f'{s["name"]} ({s["address"]})',
                                  "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
+                                 "seen": seen_at, "seen_before": seen_before,
                                  "url": site + uri.split("?")[0] if uri else site})
                 else:
                     # listed as in stock but not orderable online: a "maybe" worth a phone call
@@ -765,12 +772,13 @@ def main():
                                    "store": f'{s["name"]} ({s["address"]})',
                                    "chain": "QFC" if s["chain"] == "QFC" else "Fred Meyer",
                                    "url": BANNER_SITES[s["chain"]] + uri.split("?")[0] if uri else BANNER_SITES[s["chain"]],
-                                   "since": first})
+                                   "since": first, "seen": seen_at, "seen_before": seen_before})
                 if is_new:
                     newly_listed += 1
         # a listing that disappears (or goes out of stock) is forgotten, so its return counts as new
         state["listed"] = listed
         state["listing_mem"] = {k: v for k, v in mem.items() if v[1] >= cutoff}
+        state["observed"] = {k: v for k, v in observed.items() if k in state["listing_mem"]}
         maybes.sort(key=lambda m: (m["miles"] is None, m["miles"] or 0))
         state["maybes"] = maybes
         if prev_listed is None:

@@ -712,6 +712,13 @@ def main():
                 state["history"] = [h for h in state.get("history", []) if h.get("first_seen") not in mass]
                 prev_listed = {k: BASE for k in prev_listed}
         cutoff = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat(timespec="seconds")
+        # a product code checked for the first time (a bottle just added to the list) only sets a
+        # baseline: whatever it finds already on shelves is not "new", so adding bottles never
+        # causes a burst of alerts
+        first_time = set(products) - set(state.get("checked_codes", []))
+        if first_time and state.get("checked_codes") is not None:
+            log(f"  {len(first_time)} product code(s) checked for the first time: their listings set a quiet baseline.")
+        state["checked_codes"] = sorted(set(state.get("checked_codes") or []) | set(products))
         listed = {}
         maybes = []
         for s, res in checked:
@@ -722,6 +729,8 @@ def main():
                 if level not in IN_STOCK_LEVELS:
                     continue
                 key = f"{pid}@{s['id']}"
+                if pid in first_time and key not in (prev_listed or {}):
+                    (prev_listed if prev_listed is not None else {})[key] = BASE   # baseline, not new
                 # baseline listings get an old date so they never count as "new"
                 remembered = key in mem and mem[key][1] >= cutoff
                 first = (prev_listed or {}).get(key) or (mem[key][0] if remembered else (stamp_now if prev_listed is not None else BASE))

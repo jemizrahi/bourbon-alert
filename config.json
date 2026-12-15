@@ -327,21 +327,6 @@
       ]
     },
     {
-      "name": "Booker's",
-      "search": "Booker's Bourbon",
-      "match": [
-        "booker"
-      ]
-    },
-    {
-      "name": "Henry McKenna 10 Year",
-      "search": "Henry McKenna 10 Year",
-      "match": [
-        "mckenna",
-        "10"
-      ]
-    },
-    {
       "name": "Old Forester 1924",
       "search": "Old Forester 1924",
       "match": [
@@ -815,10 +800,8 @@
       "0003938300228": "Michter's 10 Year Rye",
       "0003938300796": "Michter's 25 Year",
       "0008800400550": "E.H. Taylor Straight Rye",
-      "0009674920056": "Henry McKenna 10 Year",
       "0008218400638": "Jack Daniel's 12 Year",
       "0008218400726": "Jack Daniel's 14 Year",
-      "0008068601140": "Booker's",
       "0008024400940": "Blanton's Straight From the Barrel",
       "0008112800341": "Old Forester 1924"
     }

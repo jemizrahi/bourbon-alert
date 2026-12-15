@@ -1526,7 +1526,9 @@
   "common_alert_miles": 50,
   "_common_alert_comment": "Bottles not on the Golden Goose or OMG lists only push an alert within this many miles of home; farther finds still show in the app.",
   "favorites": [
-    "Weller C.Y.P.B."
+    "Weller C.Y.P.B.",
+    "Old Forester Birthday Bourbon",
+    "Old Fitzgerald Decanter"
   ],
   "_favorites_comment": "Shared favorites: alerted first (after Golden Goose) with a star."
 }

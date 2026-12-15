@@ -449,6 +449,7 @@ def build_site(state, cfg, bottles):
         "home": (cfg.get("home") or {}).get("label", ""),
         "maybes": state.get("maybes", []),
         "gone": sorted(state.get("gone", {}).values(), key=lambda g: g["gone_at"], reverse=True),
+        "pulse": hunting_pulse(state, cfg),
         "rare": cfg.get("rare", []),
         "golden": cfg.get("golden", []),
         # every product code being watched, for the one-time "Nearby" search in the app
@@ -484,6 +485,41 @@ def load_json(path, default):
 def save_json(path, data):
     with open(path, "w") as f:
         json.dump(data, f, indent=1, sort_keys=True)
+
+
+# ---------------------------------------------------------------- hunting weather
+def hunting_pulse(state, cfg):
+    """How good were the last 24 hours for drops, compared with every earlier day we have?
+    Score = new listings, weighted: everyday bottle 1, OMG 3, Golden Goose 6."""
+    golden, rare = set(cfg.get("golden", [])), set(cfg.get("rare", []))
+    weight = lambda b: 6 if b in golden else 3 if b in rare else 1
+    nowt = datetime.now(timezone.utc)
+    pac = lambda t: (t - timedelta(hours=8)).date()
+    hist = [(datetime.fromisoformat(h["first_seen"]), h["bottle"]) for h in state.get("history", []) if h.get("first_seen")]
+    if not hist:
+        return None
+    recent = [b for t, b in hist if nowt - t < timedelta(hours=24)]
+    score = sum(weight(b) for b in recent)
+    start, today = min(pac(t) for t, _ in hist), pac(nowt)
+    per_day = {}
+    for t, b in hist:
+        per_day[pac(t)] = per_day.get(pac(t), 0) + weight(b)
+    past = [per_day.get(start + timedelta(days=i), 0) for i in range((today - start).days)]   # zero days count too
+    beat = sum(1 for x in past if score > x)
+    srt = sorted(past)
+    median = srt[len(srt) // 2] if srt else 0
+    p75 = srt[min(len(srt) - 1, (3 * len(srt)) // 4)] if srt else 0
+    if score > 0 and score >= max(p75, 1):
+        label, emoji = "Good", "🔥"
+    elif score > 0 and score >= median:
+        label, emoji = "Medium", "🌤️"
+    else:
+        label, emoji = "Slow", "🧊"
+    gone_24 = sum(1 for g in state.get("gone", {}).values()
+                  if nowt - datetime.fromisoformat(g["gone_at"]) < timedelta(hours=24))
+    return {"label": label, "emoji": emoji, "score": score, "new": len(recent),
+            "rare": sum(1 for b in recent if b in rare), "golden": sum(1 for b in recent if b in golden),
+            "gone": gone_24, "days": len(past), "beat": beat}
 
 
 # ---------------------------------------------------------------- search schedule

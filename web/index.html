@@ -104,6 +104,20 @@
   .barrow .name { flex: 1; min-width: 0; font-size: 15px; }
   .barrow button { font: 600 13px Inter, sans-serif; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); white-space: nowrap; }
   .barrow button.got { background: var(--amber); border-color: var(--amber); color: #fff; }
+  [hidden] { display: none !important; }
+  .pulse { margin-top: 14px; padding: 12px 16px; border-radius: 16px; display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); background: var(--card); }
+  .pulse .em { font-size: 30px; line-height: 1; }
+  .pulse b { font: 700 18px/1.2 Fraunces, Georgia, serif; display: block; }
+  .pulse .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .pulse.good { background: linear-gradient(135deg, #ffe7d6, #fff3e6); border-color: #f0a36b; }
+  .pulse.medium { background: #fff8e6; border-color: #ecd08a; }
+  .pulse.slow { background: #eef3f8; border-color: #c9d6e3; }
+  details.gone-box { margin-top: 22px; }
+  details.gone-box summary { cursor: pointer; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  details.gone-box summary::-webkit-details-marker { display: none; }
+  details.gone-box summary::after { content: "›"; font-size: 20px; color: var(--muted); transition: transform .15s; }
+  details.gone-box[open] summary::after { transform: rotate(90deg); }
+  details.gone-box .stores { margin: 10px 2px; }
   .goose-banner { margin-top: 14px; padding: 14px 16px; border-radius: 16px; display: flex; gap: 12px; align-items: center;
     background: linear-gradient(135deg, #fff1b8, #f5c542 55%, #e0a100); border: 2px solid #b8860b; box-shadow: 0 4px 18px rgba(184,134,11,.35); }
   .goose-banner > img { width: 64px; height: auto; border-radius: 10px; flex: none; }
@@ -158,6 +172,7 @@
 <div id="tab-drops">
 <input id="q" class="mb-filter search" type="search" placeholder="🔍 Search a bottle or city (e.g. Weller, Kirkland)" autocomplete="off" oninput="load(true)">
 <div id="q-note" class="stores" hidden></div>
+<div id="pulse" class="pulse" hidden></div>
 <div id="goose" class="goose-banner" hidden></div>
 <div id="omg" class="omg-banner" hidden></div>
 <div class="sortbar"><span>Sort</span>
@@ -173,12 +188,13 @@
 <select id="mb-filter" class="mb-filter" onchange="renderMaybes()"><option value="">All bottles</option></select>
 <div id="maybes"></div>
 
-<h2>Recently gone <span class="count" id="ng">0</span></h2>
-<div class="stores">Listings that were showing and then disappeared in the last two weeks. Kroger rarely removes a listing; it flips it to out of stock, so this usually means a real bottle sold. Ghost listings never show up here.</div>
-<div id="gone"></div>
-
 <h2>Recent finds</h2>
 <div id="history"></div>
+
+<details class="gone-box"><summary><span>🕓 Recently gone (<span id="ng">0</span>)</span></summary>
+<div class="stores">Listings that were showing and then disappeared in the last two weeks. Kroger rarely removes a listing; it flips it to out of stock, so this usually means a real bottle sold. Ghost listings never show up here.</div>
+<div id="gone"></div>
+</details>
 
 <h2>Watching for</h2>
 <div class="chips" id="bottles"></div>
@@ -361,6 +377,17 @@ async function load(useCache) {
     if (words.length) { d.in_stock = d.in_stock.filter(match); d.maybes = (d.maybes || []).filter(match); d.history = d.history.filter(match); d.gone = (d.gone || []).filter(match); }
     GONE = d.gone || [];
     renderGone();
+    const pu = d.pulse, pel = document.getElementById("pulse");
+    pel.hidden = !pu;
+    if (pu) {
+      const bits = [`${pu.new} new listing${pu.new === 1 ? "" : "s"}`];
+      if (pu.golden) bits.push(`${pu.golden} Golden Goose`);
+      if (pu.rare) bits.push(`${pu.rare} OMG`);
+      if (pu.gone) bits.push(`${pu.gone} sold out`);
+      pel.className = "pulse " + pu.label.toLowerCase();
+      pel.innerHTML = `<div class="em">${pu.emoji}</div><div><b>${pu.label} day for whiskey hunting</b>
+        <div class="sub">Last 24 hours: ${bits.join(" · ")}. ${pu.days ? `Busier than ${pu.beat} of the last ${pu.days} days.` : ""}</div></div>`;
+    }
     const staleHrs = (Date.now() - new Date(d.last_run)) / 3.6e6;
     st.innerHTML = "Last checked " + ago(d.last_run) + (staleHrs > 3 ? ' <span class="stale">(checker may be stalled)</span>' : "");
 

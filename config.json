@@ -247,7 +247,7 @@
       "yearly": true
     },
     {
-      "name": "Old Fitzgerald Bottled-in-Bond",
+      "name": "Old Fitzgerald Decanter",
       "search": "Old Fitzgerald Bottled in Bond",
       "match": [
         "old fitzgerald"
@@ -261,7 +261,11 @@
         12,
         1
       ],
-      "yearly": true
+      "yearly": true,
+      "exclude": [
+        " 7 year",
+        " 7 yr"
+      ]
     },
     {
       "name": "Maker's Mark Cellar Aged",
@@ -1498,7 +1502,7 @@
     "Russell's Reserve 15",
     "Parker's Heritage Collection",
     "Heaven Hill Heritage Collection",
-    "Old Fitzgerald Bottled-in-Bond",
+    "Old Fitzgerald Decanter",
     "Maker's Mark Cellar Aged",
     "Wild Turkey Master's Keep",
     "Michter's Toasted Barrel",

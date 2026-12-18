@@ -197,6 +197,8 @@ def one_time_lookup(kr, stores, cfg, term):
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(one, stores))
     rows, catalog = [], {}
+    raw = [p.get("description", "") for _, data in results for p in data]
+    log(f"  raw results: {len(raw)}; e.g. {sorted(set(raw))[:8]}")
     for sid, data in results:
         for p in data:
             desc = p.get("description", "")

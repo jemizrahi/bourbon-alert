@@ -348,6 +348,21 @@
       ]
     },
     {
+      "name": "Old Charter Oak",
+      "search": "Old Charter Oak Bourbon",
+      "match": [
+        "old charter oak"
+      ]
+    },
+    {
+      "name": "Jack Daniel's Coy Hill",
+      "search": "Jack Daniel's Coy Hill",
+      "match": [
+        "jack daniel",
+        "coy hill"
+      ]
+    },
+    {
       "name": "BTAC: E.H. Taylor Bottled-in-Bond",
       "search": "E.H. Taylor Bourbon",
       "match": [
@@ -375,6 +390,14 @@
       "match": [
         "taylor",
         "marriage"
+      ]
+    },
+    {
+      "name": "E.H. Taylor Cured Oak",
+      "search": "E.H. Taylor Bourbon",
+      "match": [
+        "taylor",
+        "cured oak"
       ]
     },
     {
@@ -811,7 +834,10 @@
       "0008218400726": "Jack Daniel's 14 Year",
       "0008024400940": "Blanton's Straight From the Barrel",
       "0008112800341": "Old Forester 1924",
-      "0008218400900": "Jack Daniel's 12 Year"
+      "0008218400900": "Jack Daniel's 12 Year",
+      "0008800407245": "Eagle Rare 12",
+      "0008800402729": "E.H. Taylor Cured Oak",
+      "0008800407361": "Old Charter Oak"
     }
   },
   "albertsons_family": {
@@ -1511,7 +1537,10 @@
     "Wild Turkey Master's Keep",
     "Michter's Toasted Barrel",
     "Knob Creek 18 Year",
-    "Jack Daniel's 12 Year"
+    "Jack Daniel's 12 Year",
+    "E.H. Taylor Cured Oak",
+    "Old Charter Oak",
+    "Jack Daniel's Coy Hill"
   ],
   "home": {
     "label": "98103",

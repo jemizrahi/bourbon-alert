@@ -156,7 +156,8 @@
   .hit.rare { border: 2px solid #e0a100; background: #fff8e6; box-shadow: 0 0 0 4px rgba(224,161,0,.15); }
   .mb.rare, .hrow.rare { background: #fff4d6; box-shadow: inset 4px 0 0 #e0a100; }
   .nb-row { display: flex; gap: 8px; margin-top: 12px; }
-  #nb-zip { flex: 1; min-width: 0; font: 16px Inter, sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
+  #nb-zip, #fb-zip { flex: 1; min-width: 0; font: 16px Inter, sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--input); color: var(--text); }
+  #fb-q { font-size: 16px; }
   #nb-miles { font: 16px Inter, sans-serif; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--input); color: var(--text); }
   .mb, .hrow { flex-wrap: wrap; }
   .mb .what { flex: 1 1 0; min-width: 0; }
@@ -247,7 +248,18 @@
 
 <div id="tab-nearby" hidden>
   <div class="card">
-    <div class="tv-label">Traveling? Check stores near you</div>
+    <div class="tv-label">🔎 Find a bottle</div>
+    <div class="stores" style="margin-top:0">Type any bottle, like <i>Pappy</i>, <i>Weller 12</i> or <i>Blanton's Gold</i>. It looks near your zip first and keeps widening until a store has one in stock. It's a one-time search: no alerts, nothing added to the tracker.</div>
+    <input id="fb-q" class="mb-filter" placeholder="What are you looking for?" autocomplete="off" onkeydown="if(event.key==='Enter')findBottle()">
+    <div class="nb-row">
+      <input id="fb-zip" inputmode="numeric" maxlength="5" placeholder="Zip code" autocomplete="postal-code" onkeydown="if(event.key==='Enter')findBottle()">
+      <button class="btn primary" id="fb-go" style="flex:1" onclick="findBottle()">Find nearest</button>
+    </div>
+  </div>
+  <div id="fb-status" class="stores"></div>
+  <div id="fb-results"></div>
+  <div class="card">
+    <div class="tv-label">Traveling? Check stores near you for your whole list</div>
     <div class="stores" style="margin-top:0">A one-time check of every Kroger-family store (Fred Meyer, QFC, Kroger, Ralphs, King Soopers, Smith's and more) for the bottles on your list. It doesn't change your alerts.</div>
     <div class="nb-row">
       <input id="nb-zip" inputmode="numeric" maxlength="5" placeholder="Zip code" autocomplete="postal-code" onkeydown="if(event.key==='Enter')nearbySearch()">
@@ -558,6 +570,46 @@ function renderMaybes() {
     : `<div class="empty">${(document.getElementById("q").value || "").trim() ? "No maybes match your search." : "No maybes right now. They show up after the next hourly check."}</div>`;
 }
 // ---------------- Nearby (one-time search around a zip code) ----------------
+let FB_RUN = 0;
+async function findBottle() {
+  const go = document.getElementById("fb-go"), st = document.getElementById("fb-status"), out = document.getElementById("fb-results");
+  if (FB_RUN && go.dataset.busy) { FB_RUN++; return; }   // tapping again while running stops the search
+  const q = document.getElementById("fb-q").value.trim(), zip = document.getElementById("fb-zip").value.trim();
+  if (!q) { st.textContent = "Type a bottle first."; return; }
+  if (!/^\d{5}$/.test(zip)) { st.textContent = "Enter a 5-digit zip code."; return; }
+  LS.set("nb_zip", zip);
+  const run = ++FB_RUN; go.dataset.busy = "1"; go.textContent = "Stop";
+  out.innerHTML = ""; let all = [], checked = 0, lat = "", lng = "", names = [], ring = 0, found = false, done = false;
+  const row = h => `
+      <div class="mb${rowCls(h.bottle)}"><div class="what"><div>${omgTag(h.bottle)}<b>${esc(h.bottle)}</b>${heads(h.bottle)} ${money(h.price)} ${h.in_stock ? `<span class="pill high">${h.level === "LOW" ? "low stock" : "in stock"}</span>` : '<span class="pill low">listed · call</span>'}</div>
+        <div>${esc(h.store)}${h.state ? ", " + esc(h.state) : ""}${h.miles != null ? ` · <b>${h.miles} mi</b>` : ""}</div></div>
+        <div class="acts">${h.phone ? `<a href="tel:${esc(h.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(h.url)}" target="_blank" rel="noopener">View</a><a href="https://maps.apple.com/?daddr=${encodeURIComponent(`${h.chain}, ${h.store.replace(/^.*\(|\)$/g, "")}, ${h.state}`)}" target="_blank" rel="noopener">🧭 Directions</a></div>
+      </div>`;
+  try {
+    while (!found && !done && run === FB_RUN) {
+      st.textContent = `Searching ${ring === 0 ? "near " + zip : ring === 1 ? "50–100 miles out" : "farther out"}… ${checked ? `(${checked} stores checked so far)` : ""}`;
+      const r = await fetch(`/.netlify/functions/find?q=${encodeURIComponent(q)}&zip=${zip}&ring=${ring}&lat=${lat}&lng=${lng}`);
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "Search failed.");
+      if (run !== FB_RUN) break;
+      if (d.message) { st.textContent = d.message; break; }
+      if (d.lat != null && !isNaN(d.lat)) { lat = d.lat; lng = d.lng; }
+      names = d.names || names; checked += d.stores_checked || 0;
+      all = all.concat(d.results || []);
+      found = all.some(h => h.in_stock); done = !!d.done; ring++;
+      all.sort((a, b) => (b.in_stock - a.in_stock) || ((a.miles ?? 1e9) - (b.miles ?? 1e9)));
+      out.innerHTML = all.length ? `<div class="hist">${all.slice(0, 40).map(row).join("")}</div>` : "";
+      if (!found && !done) st.textContent = `Nothing in stock yet (${checked} stores checked, last: ${d.label}). Widening…`;
+    }
+    const what = names.length > 3 ? `${names.slice(0, 3).join(", ")} +${names.length - 3} more` : names.join(", ");
+    if (run !== FB_RUN) st.textContent = `Stopped after ${checked} stores.`;
+    else if (found) st.innerHTML = `Found it. Nearest in-stock first (${checked} stores checked). Searched for: ${esc(what)}. Stock levels online can be off, so call before you drive.`;
+    else if (done) st.textContent = `Not in stock at any of the ${checked} Kroger-family stores searched (WA, AK, NV, AZ, CA, KY, IN, MI). Searched for: ${what}.`;
+  } catch (e) {
+    st.textContent = e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Couldn't run the search. Check your connection and try again.";
+  }
+  if (run === FB_RUN || go.dataset.busy) { delete go.dataset.busy; go.textContent = "Find nearest"; }
+}
 async function nearbySearch() {
   const zip = document.getElementById("nb-zip").value.trim(), miles = document.getElementById("nb-miles").value;
   const st = document.getElementById("nb-status"), out = document.getElementById("nb-results"), go = document.getElementById("nb-go");
@@ -597,6 +649,7 @@ function showTab(t) {
   document.getElementById("tabbtn-trivia").classList.toggle("on", t === "trivia");
   document.getElementById("tabbtn-nearby").classList.toggle("on", t === "nearby");
   if (t === "nearby" && !document.getElementById("nb-zip").value) document.getElementById("nb-zip").value = LS.get("nb_zip") || "";
+  if (t === "nearby" && !document.getElementById("fb-zip").value) document.getElementById("fb-zip").value = LS.get("nb_zip") || "98103";
   LS.set("tab", t);
   if (t === "trivia") loadTrivia();
 }

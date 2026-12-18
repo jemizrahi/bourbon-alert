@@ -855,7 +855,56 @@
       "0008800402729": "E.H. Taylor Cured Oak",
       "0008800407361": "Old Charter Oak",
       "0009674900642": "Elijah Craig 15"
-    }
+    },
+    "hunt_rings": [
+      [
+        "Rest of western WA",
+        [
+          "98225",
+          "98310",
+          "98362",
+          "98277",
+          "98520",
+          "98584",
+          "98531",
+          "98632",
+          "98660"
+        ]
+      ],
+      [
+        "Eastern WA",
+        [
+          "98801",
+          "98901",
+          "99336",
+          "99201",
+          "99362"
+        ]
+      ],
+      [
+        "Alaska",
+        [
+          "99501",
+          "99654",
+          "99669",
+          "99701",
+          "99801"
+        ]
+      ],
+      [
+        "Nevada, Arizona, California",
+        [
+          "89101",
+          "85004",
+          "85701",
+          "90012",
+          "92101",
+          "92801",
+          "91101",
+          "93301"
+        ]
+      ]
+    ]
   },
   "albertsons_family": {
     "_comment": "Safeway, Albertsons and Haggen (all Albertsons Companies) in King, Pierce, Snohomish, Thurston and Skagit. No public API; uses the stores' own website search, which may block automated checks. Off until tested. A few stores are checked each run, rotating through the list.",

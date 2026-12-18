@@ -40,6 +40,8 @@ NEW_LISTING_HOURS = 24     # a newly listed bottle stays on the web app's "in st
 MAX_ALERTS = 5             # at most this many alerts per run (one per bottle)
 DAILY_CALL_LIMIT = 10000   # Kroger Products API allowance per day (counted from midnight UTC)
 CALL_BUDGET = 9000         # leave headroom: skip name searches once a day's calls pass this
+LOOKUP_CALL_CAP = 2500
+LIQUOR_STATES = {"WA", "AK", "CA", "NV", "AZ"}   # Kroger stores in OR/ID/UT/MT can't sell spirits
 CODE_STALE_DAYS = 60       # a product code not seen anywhere this long gets re-checked
 
 
@@ -214,21 +216,55 @@ def one_time_lookup(kr, stores, cfg, state, term):
     if not ids:
         log("  Couldn't find a Kroger product code for that. Try a shorter name, or the UPC from a price tag.")
         return
-    rows = []
-    for sid, st in stores.items():
-        try:
-            res = kr.check_store(sid, list(ids)[:50])
-        except Exception as e:
-            log(f"  {st['name']}: check failed ({e})"); continue
-        for pid, (level, price, desc, uri, orderable) in res.items():
-            rows.append((miles_from_home(st, cfg) or 999, st, desc or ids[pid], level, price, orderable))
-    rows.sort(key=lambda r: r[0])
-    log(f"  checked {len(stores)} stores ({kr.calls} Kroger calls); listed at {len(rows)}")
-    if not rows:
-        log("  No watched store lists it right now.")
-    for mi, st, desc, level, price, orderable in rows:
-        lv = {"HIGH": "in stock", "LOW": "low stock", "TEMPORARILY_OUT_OF_STOCK": "out of stock"}.get(level, "listed, no stock info")
-        log(f"  {mi:5.1f} mi | {st['name']} ({st['address']}) {st.get('phone','')} | {desc} | {lv} | ${price}")
+    def check(storemap):
+        out = []
+        for sid, st in storemap.items():
+            try:
+                res = kr.check_store(sid, list(ids)[:50])
+            except Exception as e:
+                log(f"  {st['name']}: check failed ({e})"); continue
+            for pid, (level, price, desc, uri, orderable) in res.items():
+                out.append((miles_from_home(st, cfg) or 9999, st, desc or ids[pid], level, price))
+        return out
+
+    def show(rows):
+        for mi, st, desc, level, price in sorted(rows, key=lambda r: r[0]):
+            lv = {"HIGH": "in stock", "LOW": "low stock", "TEMPORARILY_OUT_OF_STOCK": "out of stock"}.get(level, "listed, no stock info")
+            log(f"  {mi:6.1f} mi | {st['name']} ({st['address']}, {st.get('state','WA')}) {st.get('phone','')} | {desc} | {lv} | ${price}")
+
+    in_stock = lambda rows: [r for r in rows if r[3] in ("HIGH", "LOW")]
+    rows = check(stores)
+    log(f"Ring 0, your {len(stores)} watched stores: listed at {len(rows)}, in stock at {len(in_stock(rows))}")
+    show(rows)
+    seen = set(stores)
+    # Widen ring by ring through Kroger stores that sell liquor, until one has it in stock.
+    for label, zips in cfg["kroger"].get("hunt_rings", []):
+        if in_stock(rows):
+            break
+        if kr.calls > min(LOOKUP_CALL_CAP, DAILY_CALL_LIMIT - 1000 - calls_today(load_json(STATE_PATH, {}))):
+            log(f"Stopping: used {kr.calls} Kroger calls on this search."); break
+        ring = {}
+        for z in zips:
+            try:
+                res = kr.get("/locations", {"filter.zipCode.near": z, "filter.radiusInMiles": 50, "filter.limit": 200})
+            except Exception as e:
+                log(f"  stores near {z} failed ({e})"); continue
+            for loc in res.get("data", []):
+                addr, geo = loc.get("address", {}), loc.get("geolocation") or {}
+                if loc["locationId"] in seen or addr.get("state") not in LIQUOR_STATES or "FUEL" in (loc.get("chain") or "").upper():
+                    continue
+                seen.add(loc["locationId"])
+                ring[loc["locationId"]] = {"id": loc["locationId"], "name": loc.get("name", loc.get("chain", "")),
+                                           "address": f'{addr.get("addressLine1", "")}, {addr.get("city", "")}',
+                                           "state": addr.get("state"), "phone": loc.get("phone", ""),
+                                           "lat": geo.get("latitude"), "lng": geo.get("longitude")}
+        new_rows = check(ring)
+        rows += new_rows
+        log(f"Ring '{label}': {len(ring)} more stores, listed at {len(new_rows)}, in stock at {len(in_stock(new_rows))}")
+        show(new_rows)
+    best = sorted(in_stock(rows), key=lambda r: r[0])
+    log(f"RESULT: {'nearest in stock: ' + best[0][1]['name'] + ', ' + best[0][1]['address'] + f' ({best[0][0]:.0f} mi)' if best else 'not in stock at any store searched'} | {kr.calls} Kroger calls")
+    st_ = load_json(STATE_PATH, {}); add_calls(st_, kr.calls); save_json(STATE_PATH, st_)
 
 SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts
 

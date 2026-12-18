@@ -89,7 +89,7 @@ exports.handler = async (event) => {
     const idList = Object.keys(ids).slice(0, 100);
     const names = [...new Set(Object.values(ids))];
     if (!idList.length) return json(200, { done: true, ring, names, results: [], stores_checked: 0,
-      message: `Couldn't find "${text}" in Kroger's catalog. Try a shorter name (e.g. just the brand).` });
+      message: `Kroger's online catalog doesn't list "${text}". Try a shorter name (just the brand). Raffle-only bottles, like Birthday Bourbon, often never show up online at all.` });
 
     // 2. Which stores for this ring?
     let lat = parseFloat(q.lat), lng = parseFloat(q.lng), label, stores;

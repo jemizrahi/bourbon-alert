@@ -82,8 +82,14 @@ exports.handler = async (event) => {
     let fromCatalog = false;
     if (!Object.keys(ids).length) {
       fromCatalog = true;
-      const terms = [...new Set([text, toks.join(" "), toks.join(" ") + " bourbon"])];
-      const found = await pool(terms, 3, t => get("/products", { "filter.term": t, "filter.limit": 50 }).then(d => d.data || []).catch(() => []));
+      const terms = [...new Set([text, toks.join(" "), toks.join(" ") + " bourbon", toks.join(" ") + " whiskey"])];
+      // Kroger's name search is patchy: ask its national catalog and a few real stores near the zip
+      const near = ((await get("/locations", { "filter.zipCode.near": zip, "filter.radiusInMiles": 50, "filter.limit": 10 }).catch(() => ({}))).data || [])
+        .filter(l => LIQUOR_STATES.has((l.address || {}).state)).slice(0, 4).map(l => l.locationId);
+      const jobs = [];
+      for (const t of terms) for (const sid of [null, ...near]) jobs.push([t, sid]);
+      const found = await pool(jobs, 10, ([t, sid]) => get("/products", { "filter.term": t, "filter.limit": 50, ...(sid ? { "filter.locationId": sid } : {}) })
+        .then(d => d.data || []).catch(() => []));
       for (const p of found.flat()) if (fits(p.description, toks) && SPIRIT.test(p.description)) ids[p.productId] = p.description;
     }
     const idList = Object.keys(ids).slice(0, 100);

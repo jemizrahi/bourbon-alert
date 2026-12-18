@@ -90,7 +90,8 @@ exports.handler = async (event) => {
       for (const t of terms) for (const sid of [null, ...near]) jobs.push([t, sid]);
       const found = await pool(jobs, 10, ([t, sid]) => get("/products", { "filter.term": t, "filter.limit": 50, ...(sid ? { "filter.locationId": sid } : {}) })
         .then(d => d.data || []).catch(() => []));
-      for (const p of found.flat()) if (fits(p.description, toks) && SPIRIT.test(p.description)) ids[p.productId] = p.description;
+      const wantsLiqueur = /cream|liqueur/i.test(text);
+      for (const p of found.flat()) if (fits(p.description, toks) && SPIRIT.test(p.description) && (wantsLiqueur || !/cream|liqueur/i.test(p.description))) ids[p.productId] = p.description;
     }
     const idList = Object.keys(ids).slice(0, 100);
     const names = [...new Set(Object.values(ids))];

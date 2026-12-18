@@ -181,7 +181,7 @@ class Kroger:
         return out
 
 
-def lookup(kr, stores, cfg, term):
+def one_time_lookup(kr, stores, cfg, term):
     """One-time search for any bottle at every watched store, nearest first. Changes nothing."""
     from concurrent.futures import ThreadPoolExecutor
     words = [w for w in term.lower().replace("-", " ").split() if w not in ("year", "yr", "old")]
@@ -639,7 +639,7 @@ def main():
     log(f"Watching {len(stores)} stores.")
     term = os.environ.get("LOOKUP_TERM", "").strip()
     if "--lookup" in args:
-        return lookup(kr, stores, cfg, term) if term else log("No search term given.")
+        return one_time_lookup(kr, stores, cfg, term) if term else log("No search term given.")
     if "--list-stores" in args:
         for s in sorted(stores.values(), key=lambda s: (s["county"], s["address"])):
             print(f'  {s["county"]:10} {s["chain"]:5} {s["name"]:30} {s["address"]}')

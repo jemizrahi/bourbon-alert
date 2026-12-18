@@ -13,11 +13,32 @@
 <link rel="apple-touch-icon" href="icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// Dark mode: "auto" follows the phone's setting; the button cycles auto -> dark -> light
+(function () {
+  const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  let pref = "auto";
+  try { pref = localStorage.getItem("theme") || "auto"; } catch (e) {}
+  function apply() {
+    const dark = pref === "dark" || (pref === "auto" && mq && mq.matches);
+    document.documentElement.classList.toggle("dark", !!dark);
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#14110e" : "#ffffff";
+    const b = document.getElementById("themebtn"); if (b) { b.textContent = pref === "auto" ? "🌗" : pref === "dark" ? "🌙" : "☀️"; b.title = "Theme: " + pref; }
+  }
+  window.cycleTheme = function () {
+    pref = pref === "auto" ? "dark" : pref === "dark" ? "light" : "auto";
+    try { localStorage.setItem("theme", pref); } catch (e) {}
+    apply();
+  };
+  if (mq) (mq.addEventListener ? mq.addEventListener("change", apply) : mq.addListener(apply));
+  apply(); document.addEventListener("DOMContentLoaded", apply);
+})();
+</script>
 <style>
   :root {
     --bg: #ffffff; --card: #f8f6f2; --card2: #f0ebe3; --line: #e5ddd1;
     --text: #1d1a16; --muted: #6e6458; --amber: #b46a0c; --amber-dim: #e8c58f;
-    --green: #1f8a44; --red: #c2412d;
+    --green: #1f8a44; --red: #c2412d; --input: #ffffff;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
@@ -34,7 +55,7 @@
   .count { background: var(--amber); color: #ffffff; border-radius: 999px; padding: 1px 8px; font-size: 12px; letter-spacing: 0; }
   .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .btn { flex: 1; min-width: 120px; text-align: center; text-decoration: none; font-weight: 600; font-size: 14px;
-    padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); color: var(--text); background: #fff; }
+    padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); color: var(--text); background: var(--input); }
   .btn.primary { background: var(--amber); border-color: var(--amber); color: #fff; }
   .miles { color: var(--muted); font-size: 13px; font-weight: 600; }
   .hit { display: block; text-decoration: none; color: inherit; background: linear-gradient(135deg, #fff6e8, #ffffff);
@@ -74,7 +95,7 @@
   .tv-meta { color: var(--muted); font-size: 13px; margin-top: 18px; }
   .tv-meta a { color: var(--amber); }
   .tv-q { font: 600 19px/1.3 Fraunces, Georgia, serif; margin-bottom: 12px; }
-  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 15px Inter, sans-serif; color: var(--text); }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--input); font: 15px Inter, sans-serif; color: var(--text); }
   .opt.right { background: #e7f6ec; border-color: var(--green); }
   .opt.wrong { background: #fbe9e5; border-color: var(--red); }
   .tv-result { text-align: center; }
@@ -93,7 +114,7 @@
   .head { width: 30px; height: 30px; object-fit: contain; vertical-align: -9px; margin-left: 2px; }
   .heads { white-space: nowrap; }
   .bar-who { display: flex; gap: 8px; }
-  .whobtn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 15px Inter, sans-serif; color: var(--text); }
+  .whobtn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--input); font: 600 15px Inter, sans-serif; color: var(--text); }
   .whobtn img { width: 40px; height: 40px; object-fit: contain; }
   .whobtn.on { border: 2px solid var(--amber); background: #fff8ee; }
   .barrow { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
@@ -102,7 +123,7 @@
   .barrow .faces img { width: 32px; height: 32px; object-fit: contain; opacity: .15; filter: grayscale(1); }
   .barrow .faces img.has { opacity: 1; filter: none; }
   .barrow .name { flex: 1; min-width: 0; font-size: 15px; }
-  .barrow button { font: 600 13px Inter, sans-serif; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); white-space: nowrap; }
+  .barrow button { font: 600 13px Inter, sans-serif; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--input); color: var(--text); white-space: nowrap; }
   .barrow button.got { background: var(--amber); border-color: var(--amber); color: #fff; }
   [hidden] { display: none !important; }
   .pulse { margin-top: 14px; padding: 12px 16px; border-radius: 16px; display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); background: var(--card); }
@@ -136,7 +157,7 @@
   .mb.rare, .hrow.rare { background: #fff4d6; box-shadow: inset 4px 0 0 #e0a100; }
   .nb-row { display: flex; gap: 8px; margin-top: 12px; }
   #nb-zip { flex: 1; min-width: 0; font: 16px Inter, sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
-  #nb-miles { font: 16px Inter, sans-serif; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+  #nb-miles { font: 16px Inter, sans-serif; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--input); color: var(--text); }
   .mb, .hrow { flex-wrap: wrap; }
   .mb .what { flex: 1 1 0; min-width: 0; }
   .mb .acts, .hrow .acts { flex-basis: 100%; justify-content: flex-start !important; margin-top: 8px; }
@@ -148,9 +169,30 @@
   .hrow:first-child { border-top: 0; }
   .hrow .what { flex: 1; min-width: 0; }
   .hrow .acts, .mb .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .hrow .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: #fff; white-space: nowrap; }
-  .mb .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: #fff; white-space: nowrap; }
+  .hrow .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: var(--input); white-space: nowrap; }
+  .mb .acts a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: var(--input); white-space: nowrap; }
   .sbtn.on { background: var(--text); border-color: var(--text); color: #fff; }
+
+  /* Dark mode: follows the phone's setting (iPhone and Android), or the moon button */
+  html.dark { color-scheme: dark;
+    --bg: #14110e; --card: #1f1a15; --card2: #2a231c; --line: #3a3027; --input: #241e18;
+    --text: #f1e9df; --muted: #a8998a; --amber: #e09a3a; --amber-dim: #6b4a1e; --green: #4cc47a; --red: #f07a63; }
+  html.dark .hit { background: linear-gradient(135deg, #2e2318, #1f1a15); }
+  html.dark .pill.low { border-color: #6b3328; } html.dark .pill.high { border-color: #2c5a3c; }
+  html.dark .opt.right { background: #173823; } html.dark .opt.wrong { background: #3d1f19; }
+  html.dark .whobtn.on { background: #33261a; }
+  html.dark .pulse.good { background: linear-gradient(135deg, #3d2516, #2e1f14); border-color: #a35a2a; }
+  html.dark .pulse.medium { background: #2f2814; border-color: #7a6525; }
+  html.dark .pulse.slow { background: #1a222b; border-color: #34465a; }
+  html.dark .goose-banner, html.dark .hit.golden { background: linear-gradient(135deg, #4a3a0c, #6b5210 55%, #8a6a10); border-color: #d4a017; }
+  html.dark .mb.golden, html.dark .hrow.golden { background: linear-gradient(90deg, #4f3d0b, #2e250c); box-shadow: inset 6px 0 0 #d4a017; }
+  html.dark .omg-banner { background: #33280f; border-color: #c08a10; }
+  html.dark .hit.rare { background: #2e2512; border-color: #c08a10; }
+  html.dark .mb.rare, html.dark .hrow.rare { background: #2b2210; box-shadow: inset 4px 0 0 #c08a10; }
+  html.dark .goose { color: #2a1d00; }
+  html.dark .sbtn.on { color: #14110e; }
+  html.dark .count, html.dark .btn.primary, html.dark .tab.on, html.dark .barrow button.got { color: #1a1206; }
+  button.theme { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; font-size: 15px; line-height: 1; }
 </style>
 </head>
 <body>
@@ -159,7 +201,7 @@
     <h1>Bourbon <span>Drops</span></h1>
     <div class="sub" id="status">Loading…</div>
   </div>
-  <button class="refresh" onclick="load()">Refresh</button>
+  <div style="display:flex;gap:8px;align-items:center"><button class="theme" id="themebtn" onclick="cycleTheme()" aria-label="Light or dark mode">🌗</button><button class="refresh" onclick="load()">Refresh</button></div>
 </header>
 
 <nav class="tabs">

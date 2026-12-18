@@ -181,6 +181,45 @@ class Kroger:
         return out
 
 
+def lookup(kr, stores, cfg, term):
+    """One-time search for any bottle at every watched store, nearest first. Changes nothing."""
+    from concurrent.futures import ThreadPoolExecutor
+    words = [w for w in term.lower().replace("-", " ").split() if w not in ("year", "yr", "old")]
+
+    def one(sid):
+        try:
+            return sid, kr.get("/products", {"filter.term": term, "filter.locationId": sid,
+                                             "filter.limit": 50}).get("data", [])
+        except Exception as e:
+            log(f"  {stores[sid]['name']}: search failed ({e})")
+            return sid, []
+
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(one, stores))
+    rows, catalog = [], {}
+    for sid, data in results:
+        for p in data:
+            desc = p.get("description", "")
+            d = desc.lower().replace("-", " ")
+            if not all(w in d for w in words) or not any(w in d for w in SPIRIT_WORDS):
+                continue
+            item = (p.get("items") or [{}])[0]
+            level = (item.get("inventory") or {}).get("stockLevel")
+            pr = item.get("price") or {}
+            catalog[p["productId"]] = desc
+            rows.append((miles_from_home(stores[sid], cfg) or 999, stores[sid], desc, level,
+                         pr.get("promo") or pr.get("regular"), p["productId"]))
+    rows.sort(key=lambda r: r[0])
+    log(f"LOOKUP '{term}': searched {len(stores)} stores ({kr.calls} Kroger calls)")
+    for pid, desc in catalog.items():
+        log(f"  product {pid}: {desc}")
+    if not rows:
+        log("  No store lists it.")
+    for mi, st, desc, level, price, pid in rows:
+        lv = {"HIGH": "in stock", "LOW": "low stock", "TEMPORARILY_OUT_OF_STOCK": "out of stock"}.get(level, "listed, no stock info")
+        log(f"  {mi:5.1f} mi | {st['name']} ({st['address']}) {st.get('phone','')} | {desc} | {lv} | ${price}")
+
+
 SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts
 
 
@@ -598,6 +637,9 @@ def main():
         state["stores_at"] = now()
     stores = state["stores"]
     log(f"Watching {len(stores)} stores.")
+    term = os.environ.get("LOOKUP_TERM", "").strip()
+    if "--lookup" in args:
+        return lookup(kr, stores, cfg, term) if term else log("No search term given.")
     if "--list-stores" in args:
         for s in sorted(stores.values(), key=lambda s: (s["county"], s["address"])):
             print(f'  {s["county"]:10} {s["chain"]:5} {s["name"]:30} {s["address"]}')

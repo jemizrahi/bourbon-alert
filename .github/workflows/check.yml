@@ -5,8 +5,11 @@ on:
   workflow_dispatch:            # lets you hit "Run workflow" by hand
     inputs:
       mode:
-        description: "normal, test-alert, or list-stores"
+        description: "normal, test-alert, list-stores, or lookup"
         default: "normal"
+      term:
+        description: "for lookup: the bottle to search every store for"
+        default: ""
 
 permissions:
   contents: write               # to save state.json (what's already been alerted)
@@ -37,10 +40,12 @@ jobs:
           TWILIO_FROM: ${{ secrets.TWILIO_FROM }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          LOOKUP_TERM: ${{ github.event.inputs.term }}
         run: |
           MODE="${{ github.event.inputs.mode || 'normal' }}"
           if [ "$MODE" = "test-alert" ]; then python tracker.py --test-alert
           elif [ "$MODE" = "list-stores" ]; then python tracker.py --list-stores
+          elif [ "$MODE" = "lookup" ]; then python tracker.py --lookup
           else python tracker.py; fi
 
       - name: Save state

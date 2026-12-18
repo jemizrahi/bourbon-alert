@@ -269,6 +269,15 @@ def one_time_lookup(kr, stores, cfg, state, term):
     best = sorted(in_stock(rows), key=lambda r: r[0])
     log(f"RESULT: {'nearest in stock: ' + best[0][1]['name'] + ', ' + best[0][1]['address'] + f' ({best[0][0]:.0f} mi)' if best else 'not in stock at any store searched'} | {kr.calls} Kroger calls")
     st_ = load_json(STATE_PATH, {}); add_calls(st_, kr.calls); save_json(STATE_PATH, st_)
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if topic:
+        top = best[:5] or sorted(rows, key=lambda r: r[0])[:5]
+        lines = [f"{r[0]:.0f} mi: {r[1]['name']}, {r[1]['address']} ({ {'HIGH':'in stock','LOW':'low stock'}.get(r[3], 'listed, stock unknown') }, ${r[4]}) {r[1].get('phone','')}" for r in top]
+        body = "\n".join(lines) if top else f"Not listed at any of the {len(seen)} Kroger stores searched (WA, AK, NV, AZ, CA)."
+        try:
+            push(topic, f"Search: {term}", body)
+        except Exception as e:
+            log(f"  push failed: {e}")
 
 SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts
 

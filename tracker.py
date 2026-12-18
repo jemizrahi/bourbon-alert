@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """
 Bourbon Drop Alert
@@ -181,46 +182,54 @@ class Kroger:
         return out
 
 
-def one_time_lookup(kr, stores, cfg, term):
-    """One-time search for any bottle at every watched store, nearest first. Changes nothing."""
-    from concurrent.futures import ThreadPoolExecutor
-    words = [w for w in term.lower().replace("-", " ").split() if w not in ("year", "yr", "old")]
-
-    def one(sid):
-        try:
-            return sid, kr.get("/products", {"filter.term": term, "filter.locationId": sid,
-                                             "filter.limit": 50}).get("data", [])
-        except Exception as e:
-            log(f"  {stores[sid]['name']}: search failed ({e})")
-            return sid, []
-
-    with ThreadPoolExecutor(8) as pool:
-        results = list(pool.map(one, stores))
-    rows, catalog = [], {}
-    raw = [p.get("description", "") for _, data in results for p in data]
-    log(f"  raw results: {len(raw)}; e.g. {sorted(set(raw))[:8]}")
-    for sid, data in results:
-        for p in data:
-            desc = p.get("description", "")
-            d = desc.lower().replace("-", " ")
-            if not all(w in d for w in words) or not any(w in d for w in SPIRIT_WORDS):
-                continue
-            item = (p.get("items") or [{}])[0]
-            level = (item.get("inventory") or {}).get("stockLevel")
-            pr = item.get("price") or {}
-            catalog[p["productId"]] = desc
-            rows.append((miles_from_home(stores[sid], cfg) or 999, stores[sid], desc, level,
-                         pr.get("promo") or pr.get("regular"), p["productId"]))
-    rows.sort(key=lambda r: r[0])
-    log(f"LOOKUP '{term}': searched {len(stores)} stores ({kr.calls} Kroger calls)")
-    for pid, desc in catalog.items():
+def one_time_lookup(kr, stores, cfg, state, term):
+    """One-time search for any bottle at every watched store, nearest first. Changes nothing.
+    Kroger's name search misses a lot, so: find the bottle's product codes first (a code typed in,
+    codes the tracker already knows, Kroger's national catalog), then check those codes everywhere."""
+    words = [w for w in term.lower().replace("-", " ").split() if w not in ("year", "yr", "old", "years")]
+    fits = lambda d: all(w in d.lower().replace("-", " ") for w in words)
+    ids = {}
+    digits = re.sub(r"\D", "", term)
+    if len(digits) >= 11 and len(digits) == len(term.replace(" ", "")):   # a UPC or Kroger code typed in
+        ids[(digits[:-1] if len(digits) == 12 else digits).zfill(13)] = "typed-in code"
+    else:
+        for pid, name in cfg["kroger"].get("known_codes", {}).items():
+            if fits(name): ids[pid] = name
+        for pid, pr in state.get("products", {}).items():
+            if fits(pr.get("description", "") or pr.get("bottle", "")): ids[pid] = pr.get("description") or pr["bottle"]
+        sample = [None] + list(state.get("lookup_stores") or [])[:6] + list(stores)[:6]
+        for t in {term, term + " bourbon"}:
+            for sid in sample:
+                params = {"filter.term": t, "filter.limit": 50}
+                if sid: params["filter.locationId"] = sid
+                try:
+                    for pr in kr.get("/products", params).get("data", []):
+                        if fits(pr.get("description", "")) and any(w in pr["description"].lower() for w in SPIRIT_WORDS):
+                            ids[pr["productId"]] = pr["description"]
+                except Exception:
+                    pass
+    log(f"LOOKUP '{term}': {len(ids)} product code(s)")
+    for pid, desc in ids.items():
         log(f"  product {pid}: {desc}")
+    if not ids:
+        log("  Couldn't find a Kroger product code for that. Try a shorter name, or the UPC from a price tag.")
+        return
+    rows = []
+    for sid, st in stores.items():
+        try:
+            res = kr.check_store(sid, list(ids)[:50])
+        except Exception as e:
+            log(f"  {st['name']}: check failed ({e})"); continue
+        for pid, (level, price, desc, uri, orderable) in res.items():
+            rows.append((miles_from_home(st, cfg) or 999, st, desc or ids[pid], level, price, orderable))
+    rows.sort(key=lambda r: r[0])
+    log(f"  checked {len(stores)} stores ({kr.calls} Kroger calls); listed at {len(rows)}")
     if not rows:
-        log("  No store lists it.")
-    for mi, st, desc, level, price, pid in rows:
+        log("  No watched store lists it right now.")
+    for mi, st, desc, level, price, orderable in rows:
         lv = {"HIGH": "in stock", "LOW": "low stock", "TEMPORARILY_OUT_OF_STOCK": "out of stock"}.get(level, "listed, no stock info")
+        if orderable is False: lv += ", not orderable (maybe held back)"
         log(f"  {mi:5.1f} mi | {st['name']} ({st['address']}) {st.get('phone','')} | {desc} | {lv} | ${price}")
-
 
 SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts
 
@@ -641,7 +650,7 @@ def main():
     log(f"Watching {len(stores)} stores.")
     term = os.environ.get("LOOKUP_TERM", "").strip()
     if "--lookup" in args:
-        return one_time_lookup(kr, stores, cfg, term) if term else log("No search term given.")
+        return one_time_lookup(kr, stores, cfg, state, term) if term else log("No search term given.")
     if "--list-stores" in args:
         for s in sorted(stores.values(), key=lambda s: (s["county"], s["address"])):
             print(f'  {s["county"]:10} {s["chain"]:5} {s["name"]:30} {s["address"]}')

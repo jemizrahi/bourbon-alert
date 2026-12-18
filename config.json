@@ -517,6 +517,22 @@
       ]
     },
     {
+      "name": "Elijah Craig 15",
+      "search": "Elijah Craig Bourbon",
+      "match": [
+        "elijah craig",
+        "15"
+      ]
+    },
+    {
+      "name": "Elijah Craig 21",
+      "search": "Elijah Craig Bourbon",
+      "match": [
+        "elijah craig",
+        "21"
+      ]
+    },
+    {
       "name": "Elijah Craig Barrel Proof",
       "search": "Elijah Craig Bourbon",
       "match": [
@@ -837,7 +853,8 @@
       "0008218400900": "Jack Daniel's 12 Year",
       "0008800407245": "Eagle Rare 12",
       "0008800402729": "E.H. Taylor Cured Oak",
-      "0008800407361": "Old Charter Oak"
+      "0008800407361": "Old Charter Oak",
+      "0009674900642": "Elijah Craig 15"
     }
   },
   "albertsons_family": {
@@ -1504,7 +1521,8 @@
     "Double Eagle Very Rare",
     "Michter's 25 Year",
     "Michter's 20 Year",
-    "Jack Daniel's 14 Year"
+    "Jack Daniel's 14 Year",
+    "Elijah Craig 21"
   ],
   "rare": [
     "Weller 12 Year",
@@ -1540,7 +1558,8 @@
     "Jack Daniel's 12 Year",
     "E.H. Taylor Cured Oak",
     "Old Charter Oak",
-    "Jack Daniel's Coy Hill"
+    "Jack Daniel's Coy Hill",
+    "Elijah Craig 15"
   ],
   "home": {
     "label": "98103",

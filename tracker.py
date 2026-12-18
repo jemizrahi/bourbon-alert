@@ -217,14 +217,18 @@ def one_time_lookup(kr, stores, cfg, state, term):
         log("  Couldn't find a Kroger product code for that. Try a shorter name, or the UPC from a price tag.")
         return
     def check(storemap):
-        out = []
-        for sid, st in storemap.items():
+        from concurrent.futures import ThreadPoolExecutor
+        def one(item):
+            sid, st = item
             try:
-                res = kr.check_store(sid, list(ids)[:50])
+                return st, kr.check_store(sid, list(ids)[:50])
             except Exception as e:
-                log(f"  {st['name']}: check failed ({e})"); continue
-            for pid, (level, price, desc, uri, orderable) in res.items():
-                out.append((miles_from_home(st, cfg) or 9999, st, desc or ids[pid], level, price))
+                log(f"  {st['name']}: check failed ({e})"); return st, {}
+        out = []
+        with ThreadPoolExecutor(8) as pool:
+            for st, res in pool.map(one, storemap.items()):
+                for pid, (level, price, desc, uri, orderable) in res.items():
+                    out.append((miles_from_home(st, cfg) or 9999, st, desc or ids[pid], level, price))
         return out
 
     def show(rows):

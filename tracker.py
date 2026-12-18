@@ -228,7 +228,6 @@ def one_time_lookup(kr, stores, cfg, state, term):
         log("  No watched store lists it right now.")
     for mi, st, desc, level, price, orderable in rows:
         lv = {"HIGH": "in stock", "LOW": "low stock", "TEMPORARILY_OUT_OF_STOCK": "out of stock"}.get(level, "listed, no stock info")
-        if orderable is False: lv += ", not orderable (maybe held back)"
         log(f"  {mi:5.1f} mi | {st['name']} ({st['address']}) {st.get('phone','')} | {desc} | {lv} | ${price}")
 
 SPIRIT_WORDS = ("bourbon", "whiskey", "whisky", "rye")   # so "Stagg Chili" never counts

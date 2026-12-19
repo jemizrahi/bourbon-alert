@@ -474,7 +474,7 @@ def tally_trivia(state, cfg):
                 # "Our Bar": who has a bottle open at home (checked when bought, unchecked when finished)
                 who = str(msg.get("who", "")).lower()
                 bottle = str(msg.get("bottle", ""))[:80]
-                if who in ("joe", "james") and bottle:
+                if who in ("joe", "james", "will") and bottle:
                     tv.setdefault("bar", {}).setdefault(who, {})[bottle] = bool(msg.get("has"))
                 continue
             name = " ".join(str(msg.get("name", "")).split())[:24]

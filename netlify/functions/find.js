@@ -144,7 +144,7 @@ exports.handler = async (event) => {
       for (const p of prods) {
         const item = (p.items || [{}])[0] || {};
         const level = (item.inventory || {}).stockLevel || "NONE";
-        if (level === "TEMPORARILY_OUT_OF_STOCK") continue;
+        if (level !== "HIGH" && level !== "LOW") continue;   // only bottles Kroger says are on the shelf
         results.push({ bottle: ids[p.productId] || p.description, level, in_stock: level === "HIGH" || level === "LOW",
           price: (item.price || {}).promo || (item.price || {}).regular || null,
           store: `${s.l.name || chain} (${a.addressLine1 || ""}, ${a.city || ""})`, chain: s.l.name ? s.l.name.split(" - ")[0] : chain,

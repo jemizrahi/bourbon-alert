@@ -119,7 +119,7 @@
   .whobtn.on { border: 2px solid var(--amber); background: #fff8ee; }
   .barrow { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
   .barrow:first-child { border-top: 0; }
-  .barrow .faces { display: flex; gap: 2px; min-width: 66px; }
+  .barrow .faces { display: flex; gap: 2px; min-width: 100px; }
   .barrow .faces img { width: 32px; height: 32px; object-fit: contain; opacity: .15; filter: grayscale(1); }
   .barrow .faces img.has { opacity: 1; filter: none; }
   .barrow .name { flex: 1; min-width: 0; font-size: 15px; }
@@ -277,8 +277,9 @@
     <div class="bar-who">
       <button id="who-joe" class="whobtn" onclick="setWho('joe')"><img src="head-joe.webp" alt=""> Joe</button>
       <button id="who-james" class="whobtn" onclick="setWho('james')"><img src="head-james.webp" alt=""> James</button>
+      <button id="who-will" class="whobtn" onclick="setWho('will')"><img src="head-will.webp" alt=""> Will</button>
     </div>
-    <div class="stores" style="margin-top:10px">Check a bottle when you buy it and uncheck it when it's finished. You'll both see each other's bar, and your faces show up next to that bottle on the Drops and Nearby tabs. Bottles stay on the tracker either way.</div>
+    <div class="stores" style="margin-top:10px">Check a bottle when you buy it and uncheck it when it's finished. You'll all see each other's bars, and your faces show up next to that bottle on the Drops and Nearby tabs. Bottles stay on the tracker either way.</div>
   </div>
   <div id="bar-summary" class="stores"></div>
   <div id="bar-list" class="hist"></div>
@@ -357,14 +358,15 @@ const rowCls = name => isGolden(name) ? " golden" : isRare(name) ? " rare" : "";
 const omgTag = name => isGolden(name) ? `<span class="goose"><img src="golden-goose.webp" alt="">GOLDEN GOOSE</span>` : isRare(name) ? `<span class="omg">🚨 OMG</span>` : "";
 // ---------------- Our Bar: who has which bottle at home ----------------
 // Shared through the trivia feed (type "bar"); the hourly tracker files it for good in data.json.
-let BAR = {joe: new Set(), james: new Set()};
+const PEOPLE = [["joe", "Joe"], ["james", "James"], ["will", "Will"]];
+let BAR = Object.fromEntries(PEOPLE.map(([k]) => [k, new Set()]));
 const heads = name => {
-  const j = BAR.joe.has(name), m = BAR.james.has(name);
-  return j || m ? `<span class="heads">${j ? '<img class="head" src="head-joe.webp" alt="Joe has it" title="Joe has it">' : ""}${m ? '<img class="head" src="head-james.webp" alt="James has it" title="James has it">' : ""}</span>` : "";
+  const who = PEOPLE.filter(([k]) => BAR[k].has(name));
+  return who.length ? `<span class="heads">${who.map(([k, n]) => `<img class="head" src="head-${k}.webp" alt="${n} has it" title="${n} has it">`).join("")}</span>` : "";
 };
 async function loadBar(d) {
   const base = (d.trivia || {}).bar || {}, topic = (d.trivia || {}).topic;
-  const bar = {joe: new Set(base.joe || []), james: new Set(base.james || [])};
+  const bar = Object.fromEntries(PEOPLE.map(([k]) => [k, new Set(base[k] || [])]));
   try {
     const r = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
     for (const line of (await r.text()).split("\n")) {
@@ -398,15 +400,14 @@ let BAR_BOTTLES = [];
 function renderBar() {
   if (!LASTD) return;
   const me = LS.get("bar_me");
-  document.getElementById("who-joe").classList.toggle("on", me === "joe");
-  document.getElementById("who-james").classList.toggle("on", me === "james");
-  const all = [...new Set([...(LASTD.bottles || []), ...BAR.joe, ...BAR.james])];
-  const owned = b => BAR.joe.has(b) || BAR.james.has(b);
+  for (const [k] of PEOPLE) document.getElementById("who-" + k).classList.toggle("on", me === k);
+  const all = [...new Set([...(LASTD.bottles || []), ...PEOPLE.flatMap(([k]) => [...BAR[k]])])];
+  const owned = b => PEOPLE.some(([k]) => BAR[k].has(b));
   BAR_BOTTLES = all.sort((a, b) => owned(b) - owned(a) || a.localeCompare(b));
-  const both = all.filter(b => BAR.joe.has(b) && BAR.james.has(b)).length;
-  document.getElementById("bar-summary").textContent = `Joe has ${BAR.joe.size} · James has ${BAR.james.size}${both ? ` · ${both} you both have` : ""}` + (me ? "" : " · Tap Joe or James above to start checking bottles.");
+  const shared = all.filter(b => PEOPLE.filter(([k]) => BAR[k].has(b)).length > 1).length;
+  document.getElementById("bar-summary").textContent = PEOPLE.map(([k, n]) => `${n} has ${BAR[k].size}`).join(" · ") + (shared ? ` · ${shared} shared` : "") + (me ? "" : " · Tap your face above to start checking bottles.");
   document.getElementById("bar-list").innerHTML = BAR_BOTTLES.map((b, i) => `
-    <div class="barrow"><div class="faces"><img src="head-joe.webp" class="${BAR.joe.has(b) ? "has" : ""}" alt=""><img src="head-james.webp" class="${BAR.james.has(b) ? "has" : ""}" alt=""></div>
+    <div class="barrow"><div class="faces">${PEOPLE.map(([k]) => `<img src="head-${k}.webp" class="${BAR[k].has(b) ? "has" : ""}" alt="">`).join("")}</div>
       <div class="name">${omgTag(b)}${esc(b)}</div>
       ${me ? (BAR[me].has(b) ? `<button onclick="toggleBar(${i})">Finished it</button>` : `<button class="got" onclick="toggleBar(${i})">I bought it</button>`) : ""}
     </div>`).join("");
@@ -581,7 +582,7 @@ async function findBottle() {
   const run = ++FB_RUN; go.dataset.busy = "1"; go.textContent = "Stop";
   out.innerHTML = ""; let all = [], checked = 0, lat = "", lng = "", names = [], ring = 0, found = false, done = false;
   const row = h => `
-      <div class="mb${rowCls(h.bottle)}"><div class="what"><div>${omgTag(h.bottle)}<b>${esc(h.bottle)}</b>${heads(h.bottle)} ${money(h.price)} ${h.in_stock ? `<span class="pill high">${h.level === "LOW" ? "low stock" : "in stock"}</span>` : '<span class="pill low">listed · call</span>'}</div>
+      <div class="mb${rowCls(h.bottle)}"><div class="what"><div>${omgTag(h.bottle)}<b>${esc(h.bottle)}</b>${heads(h.bottle)} ${money(h.price)} <span class="pill high">${h.level === "LOW" ? "low stock" : "in stock"}</span></div>
         <div>${esc(h.store)}${h.state ? ", " + esc(h.state) : ""}${h.miles != null ? ` · <b>${h.miles} mi</b>` : ""}</div></div>
         <div class="acts">${h.phone ? `<a href="tel:${esc(h.phone.replace(/[^0-9+]/g, ""))}">📞 Call</a>` : ""}<a href="${esc(h.url)}" target="_blank" rel="noopener">View</a><a href="https://maps.apple.com/?daddr=${encodeURIComponent(`${h.chain}, ${h.store.replace(/^.*\(|\)$/g, "")}, ${h.state}`)}" target="_blank" rel="noopener">🧭 Directions</a></div>
       </div>`;

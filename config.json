@@ -578,6 +578,14 @@
       "yearly": true
     },
     {
+      "name": "Four Roses Private Selection",
+      "search": "Four Roses Private Selection",
+      "match": [
+        "four roses",
+        "private selection"
+      ]
+    },
+    {
       "name": "Russell's Reserve 13",
       "search": "Russell's Reserve Bourbon",
       "match": [
@@ -854,7 +862,9 @@
       "0008800407245": "Eagle Rare 12",
       "0008800402729": "E.H. Taylor Cured Oak",
       "0008800407361": "Old Charter Oak",
-      "0009674900642": "Elijah Craig 15"
+      "0009674900642": "Elijah Craig 15",
+      "0086001255963": "Four Roses Limited Edition",
+      "0004006340029": "Four Roses Private Selection"
     },
     "hunt_rings": [
       [
@@ -1608,7 +1618,8 @@
     "E.H. Taylor Cured Oak",
     "Old Charter Oak",
     "Jack Daniel's Coy Hill",
-    "Elijah Craig 15"
+    "Elijah Craig 15",
+    "Four Roses Private Selection"
   ],
   "home": {
     "label": "98103",

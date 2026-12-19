@@ -531,7 +531,7 @@
    "first_seen": "2026-12-18T17:08:04+00:00",
    "key": "0009674947221@70100691",
    "kind": "new",
-   "last_seen": "2026-12-18T23:49:23+00:00",
+   "last_seen": "2026-12-19T00:01:26+00:00",
    "miles": 27.6,
    "open": true,
    "phone": "2534328800",
@@ -545,7 +545,7 @@
    "first_seen": "2026-12-18T21:07:47+00:00",
    "key": "0008024400773@70500869",
    "kind": "new",
-   "last_seen": "2026-12-18T23:49:23+00:00",
+   "last_seen": "2026-12-19T00:01:26+00:00",
    "miles": 0.8,
    "open": true,
    "phone": "2066329253",
@@ -559,7 +559,7 @@
    "first_seen": "2026-12-18T21:07:47+00:00",
    "key": "0008024400773@70500807",
    "kind": "new",
-   "last_seen": "2026-12-18T23:49:23+00:00",
+   "last_seen": "2026-12-19T00:01:26+00:00",
    "miles": 2.3,
    "open": true,
    "phone": "2065235160",
@@ -573,7 +573,7 @@
    "first_seen": "2026-12-18T21:07:47+00:00",
    "key": "0008800400549@70100605",
    "kind": "new",
-   "last_seen": "2026-12-18T23:49:23+00:00",
+   "last_seen": "2026-12-19T00:01:26+00:00",
    "miles": 30.9,
    "open": true,
    "phone": "2535647477",
@@ -587,7 +587,7 @@
    "first_seen": "2026-12-18T21:07:47+00:00",
    "key": "0008800400552@70100605",
    "kind": "new",
-   "last_seen": "2026-12-18T23:49:23+00:00",
+   "last_seen": "2026-12-19T00:01:26+00:00",
    "miles": 30.9,
    "open": true,
    "phone": "2535647477",
@@ -674,7 +674,7 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   }
  ],
- "last_run": "2026-12-18T23:49:23+00:00",
+ "last_run": "2026-12-19T00:01:26+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -1013,18 +1013,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "QFC",
    "miles": 2.3,
@@ -1035,6 +1023,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -2645,18 +2645,6 @@
    "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 88.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Weller 12 Year",
    "chain": "Fred Meyer",
    "miles": 15.6,
@@ -2667,6 +2655,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 88.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Weller C.Y.P.B.",
@@ -3891,9 +3891,7 @@
    ]
   },
   "counted": [
-   "james|2026-12-15",
-   "james|2026-12-16",
-   "joe!|2026-12-15"
+   "james|2026-12-16"
   ],
   "debts": [],
   "months": {

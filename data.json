@@ -64,7 +64,16 @@
   "BTAC: William Larue Weller",
   "BTAC: Eagle Rare 17",
   "BTAC: Sazerac Rye 18",
-  "BTAC: Thomas H. Handy"
+  "BTAC: Thomas H. Handy",
+  "Willett Family Estate",
+  "Willett Wheated 8 Year",
+  "Angel's Envy Cask Strength",
+  "Knob Creek 21 Year",
+  "Baker's 13 Year",
+  "Booker's The Reserves",
+  "Elijah Craig Barrel Proof Rye",
+  "Woodford Reserve Batch Proof",
+  "Little Book"
  ],
  "counties": [
   "King",
@@ -799,7 +808,7 @@
    "first_seen": "2026-12-21T01:07:54+00:00",
    "key": "0004006340029@70500837",
    "kind": "new",
-   "last_seen": "2026-12-23T17:08:11+00:00",
+   "last_seen": "2026-12-23T17:45:23+00:00",
    "miles": 24.1,
    "open": true,
    "phone": "4254329961",
@@ -827,7 +836,7 @@
    "first_seen": "2026-12-22T21:07:53+00:00",
    "key": "0008024400773@70500837",
    "kind": "new",
-   "last_seen": "2026-12-23T17:08:11+00:00",
+   "last_seen": "2026-12-23T17:45:23+00:00",
    "miles": 24.1,
    "open": true,
    "phone": "4254329961",
@@ -841,17 +850,46 @@
    "first_seen": "2026-12-23T16:07:48+00:00",
    "key": "0008800400552@70100019",
    "kind": "new",
-   "last_seen": "2026-12-23T17:08:11+00:00",
+   "last_seen": "2026-12-23T17:45:23+00:00",
    "miles": 25.3,
    "open": true,
    "phone": "2539315550",
    "price": 126.99,
    "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "first_seen": "2026-12-23T17:45:23+00:00",
+   "key": "0008048098775@70500824",
+   "kind": "orderable",
+   "last_seen": "2026-12-23T17:45:23+00:00",
+   "miles": 15.7,
+   "open": true,
+   "phone": "4253914680",
+   "price": 64.99,
+   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   }
  ],
  "home": "98103",
  "in_stock": [
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "description": "Angel's Envy Bottled in Bond Cask Strength Limited Release Kentucky Straight Bourbon Whiskey",
+   "key": "0008048098775@70500824",
+   "kind": "orderable",
+   "level": "HIGH",
+   "miles": 15.7,
+   "phone": "4253914680",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
   {
    "bottle": "Four Roses Private Selection",
    "chain": "QFC",
@@ -898,7 +936,7 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   }
  ],
- "last_run": "2026-12-23T17:08:11+00:00",
+ "last_run": "2026-12-23T17:45:23+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -935,6 +973,30 @@
    "since": "2026-12-18T21:07:47+00:00",
    "store": "Quality Food Center - Wallingford (4500 Wallingford Ave N, Seattle)",
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2062974300",
+   "price": 81.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 1.5,
+   "phone": "2062974300",
+   "price": 49.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Old Forester 1924",
@@ -1022,30 +1084,6 @@
   },
   {
    "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2062974300",
-   "price": 81.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 1.5,
-   "phone": "2062974300",
-   "price": 49.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Ballard (915 Nw 45Th St, Seattle)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 2.1,
    "phone": "2062972150",
@@ -1067,6 +1105,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 2.1,
+   "phone": "2062972150",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -1150,78 +1200,6 @@
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Holman Road (9999 Holman Rd NW, Seattle)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Four Roses Private Selection",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 112.99,
-   "seen": "2026-12-19T02:07:58+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
-  },
-  {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
-   "bottle": "Elijah Craig Barrel Proof",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 71.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 77.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
-   "bottle": "Weller Antique 107",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 58.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
@@ -1309,6 +1287,90 @@
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
   },
   {
+   "bottle": "Four Roses Private Selection",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 112.99,
+   "seen": "2026-12-19T02:07:58+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
+   "bottle": "Elijah Craig Barrel Proof",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 71.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 77.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  {
+   "bottle": "Weller Antique 107",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 58.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/weller-antique-kentucky-straight-bourbon-whiskey/0008800402564"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2065235160",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "QFC",
    "miles": 2.8,
@@ -1343,6 +1405,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
    "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 2.8,
+   "phone": "2063614849",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -1417,6 +1491,18 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 3.3,
+   "phone": "2063524020",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Uptown (500 Mercer St, Seattle)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 3.3,
@@ -1451,6 +1537,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 3.6,
+   "phone": "2063286920",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -1561,18 +1659,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "QFC",
    "miles": 6.0,
@@ -1583,6 +1669,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "Blanton's Original",
@@ -1801,6 +1899,18 @@
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 7.4,
+   "phone": "4254550870",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
    "bottle": "Elijah Craig Barrel Proof",
    "chain": "QFC",
    "miles": 7.4,
@@ -1921,6 +2031,30 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2069236390",
+   "price": 119.99,
+   "seen": "2026-12-17T01:07:46+00:00",
+   "seen_before": false,
+   "since": "2026-12-17T01:07:46+00:00",
+   "store": "Quality Food Center - West Seattle (4550 42nd Ave SW, Seattle)",
+   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2069236390",
+   "price": 77.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - West Seattle (4550 42nd Ave SW, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  {
    "bottle": "Weller Full Proof",
    "chain": "QFC",
    "miles": 8.0,
@@ -1943,6 +2077,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 8.0,
+   "phone": "2062300745",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -1993,30 +2139,6 @@
    "url": "https://www.qfc.com/p/larceny-barrel-proof-kentucky-straight-bourbon-whiskey/0009674900265"
   },
   {
-   "bottle": "E.H. Taylor Barrel Proof",
-   "chain": "QFC",
-   "miles": 8.0,
-   "phone": "2069236390",
-   "price": 119.99,
-   "seen": "2026-12-17T01:07:46+00:00",
-   "seen_before": false,
-   "since": "2026-12-17T01:07:46+00:00",
-   "store": "Quality Food Center - West Seattle (4550 42nd Ave SW, Seattle)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 8.0,
-   "phone": "2069236390",
-   "price": 77.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - West Seattle (4550 42nd Ave SW, Seattle)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
    "bottle": "Blanton's Original",
    "chain": "QFC",
    "miles": 8.2,
@@ -2053,6 +2175,18 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 78.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 8.5,
@@ -2065,16 +2199,16 @@
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
+   "bottle": "Angel's Envy Cask Strength",
    "chain": "QFC",
    "miles": 8.5,
    "phone": "4257713962",
-   "price": 78.99,
-   "seen": "2026-12-09T20:07:00+00:00",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -2197,6 +2331,18 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4258852311",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 10.0,
@@ -2219,6 +2365,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 10.0,
+   "phone": "4254851991",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Canyon Park (22833 Bothell Everett Hwy, Bothell)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -2255,6 +2413,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 10.1,
+   "phone": "4258698006",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -2317,16 +2487,40 @@
    "url": "https://www.qfc.com/p/jack-daniel-s-12-years-old-tennessee-whiskey-batch-01/0008218400638"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 10.2,
+   "phone": "4257745109",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - West Lynnwood (7500 196th St SW Ste B, Lynnwood)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
    "miles": 10.5,
-   "phone": "4256700200",
-   "price": 49.99,
+   "phone": "2069350585",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Westwood Village (2500 SW Barton St, Seattle)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "2069350585",
+   "price": 77.99,
    "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Lynnwood (4615 196Th St Sw Ste 175, Lynnwood)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+   "store": "Quality Food Center - Westwood Village (2500 SW Barton St, Seattle)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
   },
   {
    "bottle": "Blanton's Original",
@@ -2365,18 +2559,6 @@
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
   },
   {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "2069350585",
-   "price": 77.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Westwood Village (2500 SW Barton St, Seattle)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
    "bottle": "E.H. Taylor Barrel Proof",
    "chain": "QFC",
    "miles": 10.5,
@@ -2387,6 +2569,18 @@
    "since": "2026-12-15T13:09:18+00:00",
    "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 10.5,
+   "phone": "4256532162",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -2411,6 +2605,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 10.5,
+   "phone": "4256700200",
+   "price": 49.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Lynnwood (4615 196Th St Sw Ste 175, Lynnwood)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -2509,18 +2715,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 12.5,
-   "phone": "4257874900",
-   "price": 49.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Alderwood (2902 164Th St Sw, Lynnwood)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
    "bottle": "Elijah Craig Barrel Proof",
    "chain": "QFC",
    "miles": 12.5,
@@ -2567,6 +2761,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Coal Creek (6940 Coal Creek Pkwy SE, Newcastle)",
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 12.5,
+   "phone": "4257874900",
+   "price": 49.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Alderwood (2902 164Th St Sw, Lynnwood)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -2653,6 +2859,18 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   },
   {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
+  },
+  {
    "bottle": "Blanton's Original",
    "chain": "QFC",
    "miles": 14.8,
@@ -2711,6 +2929,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
    "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  {
+   "bottle": "Woodford Reserve Batch Proof",
+   "chain": "QFC",
+   "miles": 14.8,
+   "phone": "4256360420",
+   "price": 143.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
+   "url": "https://www.qfc.com/p/woodford-reserve-master-s-collection-batch-proof/0008112800378"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -2773,18 +3003,6 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
-   "bottle": "Weller 12 Year",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 47.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 15.4,
@@ -2795,6 +3013,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "Weller 12 Year",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 47.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller C.Y.P.B.",
@@ -2905,6 +3135,18 @@
    "url": "https://www.qfc.com/p/eagle-rare-12-year-old-straight-whiskey/0008800407245"
   },
   {
+   "bottle": "Weller Single Barrel",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 64.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  {
    "bottle": "Old Charter Oak",
    "chain": "QFC",
    "miles": 15.4,
@@ -2917,16 +3159,16 @@
    "url": "https://www.qfc.com/p/old-charter-oak-finest-whiskey/0008800407361"
   },
   {
-   "bottle": "Weller Single Barrel",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 64.99,
-   "seen": "2026-12-15T02:05:00+00:00",
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller C.Y.P.B.",
@@ -2951,18 +3193,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
-   "bottle": "Weller 12 Year",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "E.H. Taylor Straight Rye",
@@ -3049,18 +3279,6 @@
    "url": "https://www.fredmeyer.com/p/eagle-rare-12-year-old-straight-whiskey/0008800407245"
   },
   {
-   "bottle": "Old Charter Oak",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 108.99,
-   "seen": "2026-12-18T22:07:46+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/old-charter-oak-finest-whiskey/0008800407361"
-  },
-  {
    "bottle": "Weller Single Barrel",
    "chain": "Fred Meyer",
    "miles": 15.6,
@@ -3071,6 +3289,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  {
+   "bottle": "Old Charter Oak",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 108.99,
+   "seen": "2026-12-18T22:07:46+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/old-charter-oak-finest-whiskey/0008800407361"
   },
   {
    "bottle": "Blanton's Original",
@@ -3155,6 +3385,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 15.8,
+   "phone": "4253924475",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -3733,6 +3975,18 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
+   "bottle": "E.H. Taylor Small Batch",
+   "chain": "Fred Meyer",
+   "miles": 32.8,
+   "phone": "2538268400",
+   "price": 49.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Sumner (1201 Valley Ave E, Sumner)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
    "bottle": "Four Roses Private Selection",
    "chain": "Fred Meyer",
    "miles": 32.8,
@@ -3754,18 +4008,6 @@
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "E.H. Taylor Small Batch",
-   "chain": "Fred Meyer",
-   "miles": 32.8,
-   "phone": "2538268400",
-   "price": 49.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Sumner (1201 Valley Ave E, Sumner)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
@@ -3815,6 +4057,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Bonney Lake (20904 State Route 410 E, Bonney Lake)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 36.6,
+   "phone": "3608255155",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -3899,6 +4153,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Lacey (700 Sleater Kinney Rd Se, Lacey)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
+  },
+  {
+   "bottle": "Angel's Envy Cask Strength",
+   "chain": "QFC",
+   "miles": 52.0,
+   "phone": "3604383392",
+   "price": 64.99,
+   "seen": "2026-12-23T17:45:23+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Lacey (4775 Whitman Ln SE, Lacey)",
+   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -4069,7 +4335,13 @@
   "0008024400773": "Elmer T. Lee",
   "0008024400939": "Blanton's Gold",
   "0008024400940": "Blanton's Straight From the Barrel",
+  "0008048098775": "Angel's Envy Cask Strength",
+  "0008068600754": "Baker's 13 Year",
+  "0008068600898": "Knob Creek 21 Year",
+  "0008112800306": "Woodford Reserve Batch Proof",
+  "0008112800321": "Woodford Reserve Batch Proof",
   "0008112800341": "Old Forester 1924",
+  "0008112800378": "Woodford Reserve Batch Proof",
   "0008218400638": "Jack Daniel's 12 Year",
   "0008218400726": "Jack Daniel's 14 Year",
   "0008218400900": "Jack Daniel's 12 Year",
@@ -4107,20 +4379,21 @@
   "0009674900642": "Elijah Craig 15",
   "0009674901018": "Elijah Craig 18",
   "0009674947221": "Elijah Craig Barrel Proof",
+  "0068020332014": "Willett Wheated 8 Year",
   "0072105900390": "Russell's Reserve 13",
   "0085007301202": "Four Roses Limited Edition",
   "0086001255963": "Four Roses Limited Edition"
  },
  "pulse": {
-  "beat": 10,
+  "beat": 11,
   "days": 14,
   "emoji": "\ud83d\udd25",
   "golden": 0,
   "gone": 1,
   "label": "Good",
-  "new": 2,
-  "rare": 1,
-  "score": 4
+  "new": 3,
+  "rare": 2,
+  "score": 7
  },
  "rare": [
   "Weller 12 Year",
@@ -4157,7 +4430,16 @@
   "Old Charter Oak",
   "Jack Daniel's Coy Hill",
   "Elijah Craig 15",
-  "E.H. Taylor Straight Rye"
+  "E.H. Taylor Straight Rye",
+  "Willett Family Estate",
+  "Willett Wheated 8 Year",
+  "Angel's Envy Cask Strength",
+  "Knob Creek 21 Year",
+  "Baker's 13 Year",
+  "Booker's The Reserves",
+  "Elijah Craig Barrel Proof Rye",
+  "Woodford Reserve Batch Proof",
+  "Little Book"
  ],
  "stores": {
   "albertsons_family": 0,

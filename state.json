@@ -2,7 +2,6 @@
  "alerted": {
   "0004006340029@70500837": 1798038487.0139532,
   "0008024400773@70500837": 1798031322.8865733,
-  "0008048098775@70500824": 1798047923.5020123,
   "0008800400552@70100019": 1798042068.8906765
  },
  "api_calls": {
@@ -21,7 +20,6 @@
   "0008024400773",
   "0008024400939",
   "0008024400940",
-  "0008048098775",
   "0008068600754",
   "0008068600898",
   "0008068601140",
@@ -94,7 +92,6 @@
   "0008024400683": 1798047923.4972975,
   "0008024400773": 1798047923.4972982,
   "0008024400939": 1798047923.4972978,
-  "0008048098775": 1798047923.497297,
   "0008068600898": 1798047923.4972994,
   "0008068601140": 1797300443.4742265,
   "0008112800321": 1798047923.4972994,
@@ -896,20 +893,6 @@
    "price": 126.99,
    "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "first_seen": "2026-12-23T17:45:23+00:00",
-   "key": "0008048098775@70500824",
-   "kind": "orderable",
-   "last_seen": "2026-12-23T17:45:23+00:00",
-   "miles": 15.7,
-   "open": true,
-   "phone": "4253914680",
-   "price": 64.99,
-   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   }
  ],
  "last_hits": [
@@ -1043,25 +1026,6 @@
   "0008024400939@70500857": "2000-01-01T00:00:00+00:00",
   "0008024400939@70500866": "2000-01-01T00:00:00+00:00",
   "0008024400939@70500871": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500126": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500807": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500808": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500820": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500821": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500824": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500825": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500835": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500839": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500850": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500857": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500860": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500863": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500866": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500874": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500878": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500881": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500887": "2000-01-01T00:00:00+00:00",
-  "0008048098775@70500891": "2000-01-01T00:00:00+00:00",
   "0008112800341@70100122": "2000-01-01T00:00:00+00:00",
   "0008112800341@70500872": "2000-01-01T00:00:00+00:00",
   "0008112800378@70500878": "2000-01-01T00:00:00+00:00",
@@ -1866,177 +1830,6 @@
    "price": 139.99,
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
    "url": "https://www.qfc.com/p/blanton-s-gold-single-barrel-bourbon/0008024400939"
-  },
-  "0008048098775@70500126": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 52.0,
-   "phone": "3604383392",
-   "price": 64.99,
-   "store": "Quality Food Center - Lacey (4775 Whitman Ln SE, Lacey)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500807": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 64.99,
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500808": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 7.4,
-   "phone": "4254550870",
-   "price": 64.99,
-   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500820": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4258852311",
-   "price": 64.99,
-   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500821": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 15.8,
-   "phone": "4253924475",
-   "price": 64.99,
-   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500824": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 15.7,
-   "phone": "4253914680",
-   "price": 64.99,
-   "store": "Quality Food Center - Pine Lake (2902 228th Ave SE, Sammamish)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500825": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "2069350585",
-   "price": 64.99,
-   "store": "Quality Food Center - Westwood Village (2500 SW Barton St, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500835": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.2,
-   "phone": "4257745109",
-   "price": 64.99,
-   "store": "Quality Food Center - West Lynnwood (7500 196th St SW Ste B, Lynnwood)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500839": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 8.0,
-   "phone": "2062300745",
-   "price": 64.99,
-   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500850": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4254851991",
-   "price": 64.99,
-   "store": "Quality Food Center - Canyon Park (22833 Bothell Everett Hwy, Bothell)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500857": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 64.99,
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500860": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.1,
-   "phone": "4258698006",
-   "price": 64.99,
-   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500863": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 36.6,
-   "phone": "3608255155",
-   "price": 64.99,
-   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500866": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 2.8,
-   "phone": "2063614849",
-   "price": 64.99,
-   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500874": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "4256532162",
-   "price": 64.99,
-   "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500878": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 64.99,
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500881": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 3.3,
-   "phone": "2063524020",
-   "price": 64.99,
-   "store": "Quality Food Center - Uptown (500 Mercer St, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500887": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 3.6,
-   "phone": "2063286920",
-   "price": 64.99,
-   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  "0008048098775@70500891": {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 2.1,
-   "phone": "2062972150",
-   "price": 64.99,
-   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   "0008112800341@70100122": {
    "bottle": "Old Forester 1924",
@@ -4112,82 +3905,6 @@
    "2000-01-01T00:00:00+00:00",
    "2026-12-23T17:45:23+00:00"
   ],
-  "0008048098775@70500126": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500807": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500808": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500820": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500821": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500824": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500825": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500835": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500839": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500850": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500857": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500860": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500863": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500866": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500874": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500878": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500881": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500887": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
-  "0008048098775@70500891": [
-   "2000-01-01T00:00:00+00:00",
-   "2026-12-23T17:45:23+00:00"
-  ],
   "0008112800341@70100122": [
    "2000-01-01T00:00:00+00:00",
    "2026-12-23T17:45:23+00:00"
@@ -5198,18 +4915,6 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 2.1,
-   "phone": "2062972150",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Ballard (5700 24th Ave NW, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 2.1,
@@ -5402,18 +5107,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2065235160",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - University Village (2746 NE 45th St, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "Elijah Craig Barrel Proof",
    "chain": "QFC",
    "miles": 2.3,
@@ -5498,18 +5191,6 @@
    "url": "https://www.qfc.com/p/w-l-weller-year-old-special-reserve-kentucky-straight-bourbon-whiskey/0008800402574"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 2.8,
-   "phone": "2063614849",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Northgate (11100 Roosevelt Way NE, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "Elijah Craig Barrel Proof",
    "chain": "QFC",
    "miles": 2.8,
@@ -5582,18 +5263,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 3.3,
-   "phone": "2063524020",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Uptown (500 Mercer St, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 3.3,
@@ -5628,18 +5297,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 3.6,
-   "phone": "2063286920",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Broadway Market (417 Broadway E # 2, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -5990,18 +5647,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 7.4,
-   "phone": "4254550870",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "Elijah Craig Barrel Proof",
    "chain": "QFC",
    "miles": 7.4,
@@ -6170,18 +5815,6 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 8.0,
-   "phone": "2062300745",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - North Mercer Island (7823 SE 28th St, Mercer Island)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "Elijah Craig Barrel Proof",
    "chain": "QFC",
    "miles": 8.0,
@@ -6288,18 +5921,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -6422,18 +6043,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4258852311",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 10.0,
@@ -6456,18 +6065,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond (15800 Redmond Way, Redmond)",
    "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.0,
-   "phone": "4254851991",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Canyon Park (22833 Bothell Everett Hwy, Bothell)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -6504,18 +6101,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.1,
-   "phone": "4258698006",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",
@@ -6578,30 +6163,6 @@
    "url": "https://www.qfc.com/p/jack-daniel-s-12-years-old-tennessee-whiskey-batch-01/0008218400638"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.2,
-   "phone": "4257745109",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - West Lynnwood (7500 196th St SW Ste B, Lynnwood)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "2069350585",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Westwood Village (2500 SW Barton St, Seattle)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "Blanton's Original",
    "chain": "QFC",
    "miles": 10.5,
@@ -6660,18 +6221,6 @@
    "since": "2026-12-15T13:09:18+00:00",
    "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 10.5,
-   "phone": "4256532162",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Bellevue East (1510 145th Pl SE, Bellevue)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -6948,18 +6497,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 14.8,
-   "phone": "4256360420",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Redmond Ridge (23475 NE Novelty Hill Rd, Redmond)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "Blanton's Original",
@@ -7476,18 +7013,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 15.8,
-   "phone": "4253924475",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Issaquah (1540 NW Gilman Blvd, Issaquah)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -8150,18 +7675,6 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 36.6,
-   "phone": "3608255155",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Enumclaw (1009 Monroe Ave, Enumclaw)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
-  },
-  {
    "bottle": "Blanton's Original",
    "chain": "QFC",
    "miles": 36.6,
@@ -8244,18 +7757,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Lacey (700 Sleater Kinney Rd Se, Lacey)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
-  },
-  {
-   "bottle": "Angel's Envy Cask Strength",
-   "chain": "QFC",
-   "miles": 52.0,
-   "phone": "3604383392",
-   "price": 64.99,
-   "seen": "2026-12-23T17:45:23+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Lacey (4775 Whitman Ln SE, Lacey)",
-   "url": "https://www.qfc.com/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775"
   },
   {
    "bottle": "E.H. Taylor Small Batch",
@@ -8688,82 +8189,6 @@
   ],
   "0008024400939@70500871": [
    "2026-12-15T02:05:00+00:00",
-   true
-  ],
-  "0008048098775@70500126": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500807": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500808": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500820": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500821": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500824": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500825": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500835": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500839": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500850": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500857": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500860": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500863": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500866": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500874": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500878": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500881": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500887": [
-   "2026-12-23T17:45:23+00:00",
-   true
-  ],
-  "0008048098775@70500891": [
-   "2026-12-23T17:45:23+00:00",
    true
   ],
   "0008112800341@70100122": [
@@ -9634,11 +9059,6 @@
    "bottle": "Blanton's Straight From the Barrel",
    "description": "Blanton's Straight From the Barrel",
    "uri": ""
-  },
-  "0008048098775": {
-   "bottle": "Angel's Envy Cask Strength",
-   "description": "Angel's Envy Bottled in Bond Cask Strength Limited Release Kentucky Straight Bourbon Whiskey",
-   "uri": "/p/angel-s-envy-bottled-in-bond-cask-strength-limited-release-kentucky-straight-bourbon-whiskey/0008048098775?cid=dis.api.tpi_products-api_20240521_b:all_c:p_t:bourbondropalert-bbc"
   },
   "0008068600754": {
    "bottle": "Baker's 13 Year",

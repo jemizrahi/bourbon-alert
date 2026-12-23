@@ -784,7 +784,10 @@
         6,
         7
       ],
-      "yearly": true
+      "yearly": true,
+      "exclude": [
+        "bottled in bond"
+      ]
     },
     {
       "name": "Knob Creek 21 Year",

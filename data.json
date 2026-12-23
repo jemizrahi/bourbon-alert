@@ -101,6 +101,48 @@
  ],
  "gone": [
   {
+   "bottle": "E.H. Taylor Barrel Proof",
+   "chain": "Fred Meyer",
+   "gone_at": "2026-12-23T21:08:12+00:00",
+   "last_seen": "2026-12-23T20:08:13+00:00",
+   "miles": 25.3,
+   "now": "out of stock",
+   "phone": "2539315550",
+   "price": 126.99,
+   "seen": "2026-12-23T16:07:48+00:00",
+   "seen_before": false,
+   "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
+   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "gone_at": "2026-12-23T21:08:12+00:00",
+   "last_seen": "2026-12-23T20:08:13+00:00",
+   "miles": 54.8,
+   "now": "out of stock",
+   "phone": "3607579100",
+   "price": 81.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "Weller Single Barrel",
+   "chain": "Fred Meyer",
+   "gone_at": "2026-12-23T21:08:12+00:00",
+   "last_seen": "2026-12-23T20:08:13+00:00",
+   "miles": 15.6,
+   "now": "out of stock",
+   "phone": "4253572000",
+   "price": 80.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
+  },
+  {
    "bottle": "Elmer T. Lee",
    "chain": "QFC",
    "gone_at": "2026-12-23T01:08:01+00:00",
@@ -808,7 +850,7 @@
    "first_seen": "2026-12-21T01:07:54+00:00",
    "key": "0004006340029@70500837",
    "kind": "new",
-   "last_seen": "2026-12-23T20:08:13+00:00",
+   "last_seen": "2026-12-23T21:08:12+00:00",
    "miles": 24.1,
    "open": true,
    "phone": "4254329961",
@@ -838,7 +880,7 @@
    "kind": "new",
    "last_seen": "2026-12-23T20:08:13+00:00",
    "miles": 24.1,
-   "open": true,
+   "open": false,
    "phone": "4254329961",
    "price": 85.99,
    "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
@@ -852,15 +894,116 @@
    "kind": "new",
    "last_seen": "2026-12-23T20:08:13+00:00",
    "miles": 25.3,
-   "open": true,
+   "open": false,
    "phone": "2539315550",
    "price": 126.99,
    "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+  },
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "first_seen": "2026-12-23T21:08:12+00:00",
+   "key": "0004006340029@70100458",
+   "kind": "new",
+   "last_seen": "2026-12-23T21:08:12+00:00",
+   "miles": 15.6,
+   "open": true,
+   "phone": "4253572000",
+   "price": 130.99,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "first_seen": "2026-12-23T21:08:12+00:00",
+   "key": "0004006340029@70100210",
+   "kind": "new",
+   "last_seen": "2026-12-23T21:08:12+00:00",
+   "miles": 21.4,
+   "open": true,
+   "phone": "3608051996",
+   "price": 130.99,
+   "store": "Fred Meyer - Monroe (18805 State Route 2, Monroe)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "first_seen": "2026-12-23T21:08:12+00:00",
+   "key": "0004006340029@70100681",
+   "kind": "new",
+   "last_seen": "2026-12-23T21:08:12+00:00",
+   "miles": 21.7,
+   "open": true,
+   "phone": "3605633700",
+   "price": 130.99,
+   "store": "Fred Meyer - Snohomish (2801 Bickford Ave, Snohomish)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "first_seen": "2026-12-23T21:08:12+00:00",
+   "key": "0004006340029@70100041",
+   "kind": "new",
+   "last_seen": "2026-12-23T21:08:12+00:00",
+   "miles": 36.1,
+   "open": true,
+   "phone": "2538917300",
+   "price": 130.99,
+   "store": "Fred Meyer - Bonney Lake (20904 State Route 410 E, Bonney Lake)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   }
  ],
  "home": "98103",
  "in_stock": [
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "description": "Four Roses Private Selection Barrel Strength Bourbon Whiskey",
+   "key": "0004006340029@70100458",
+   "kind": "new",
+   "level": "HIGH",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 130.99,
+   "seen": "2026-12-23T21:08:12+00:00",
+   "seen_before": false,
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "description": "Four Roses Private Selection Barrel Strength Bourbon Whiskey",
+   "key": "0004006340029@70100210",
+   "kind": "new",
+   "level": "HIGH",
+   "miles": 21.4,
+   "phone": "3608051996",
+   "price": 130.99,
+   "seen": "2026-12-23T21:08:12+00:00",
+   "seen_before": false,
+   "store": "Fred Meyer - Monroe (18805 State Route 2, Monroe)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
+  {
+   "bottle": "Four Roses Private Selection",
+   "chain": "Fred Meyer",
+   "description": "Four Roses Private Selection Barrel Strength Bourbon Whiskey",
+   "key": "0004006340029@70100681",
+   "kind": "new",
+   "level": "HIGH",
+   "miles": 21.7,
+   "phone": "3605633700",
+   "price": 130.99,
+   "seen": "2026-12-23T21:08:12+00:00",
+   "seen_before": false,
+   "store": "Fred Meyer - Snohomish (2801 Bickford Ave, Snohomish)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
+  },
   {
    "bottle": "Four Roses Private Selection",
    "chain": "QFC",
@@ -877,37 +1020,22 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
-   "bottle": "Elmer T. Lee",
-   "chain": "QFC",
-   "description": "Elmer T. Lee Single Barrel Sour Mash Kentucky Straight Bourbon Whiskey 90 Proof",
-   "key": "0008024400773@70500837",
-   "kind": "new",
-   "level": "HIGH",
-   "miles": 24.1,
-   "phone": "4254329961",
-   "price": 85.99,
-   "seen": "2026-12-22T21:07:53+00:00",
-   "seen_before": false,
-   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
-   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
-  },
-  {
-   "bottle": "E.H. Taylor Barrel Proof",
+   "bottle": "Four Roses Private Selection",
    "chain": "Fred Meyer",
-   "description": "E. H. Taylor Jr. Barrel Proof Straight Kentucky Bourbon Whiskey",
-   "key": "0008800400552@70100019",
+   "description": "Four Roses Private Selection Barrel Strength Bourbon Whiskey",
+   "key": "0004006340029@70100041",
    "kind": "new",
    "level": "HIGH",
-   "miles": 25.3,
-   "phone": "2539315550",
-   "price": 126.99,
-   "seen": "2026-12-23T16:07:48+00:00",
+   "miles": 36.1,
+   "phone": "2538917300",
+   "price": 130.99,
+   "seen": "2026-12-23T21:08:12+00:00",
    "seen_before": false,
-   "store": "Fred Meyer - Auburn (801 Auburn Way N, Auburn)",
-   "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
+   "store": "Fred Meyer - Bonney Lake (20904 State Route 410 E, Bonney Lake)",
+   "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   }
  ],
- "last_run": "2026-12-23T20:08:13+00:00",
+ "last_run": "2026-12-23T21:08:12+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -1246,18 +1374,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "QFC",
    "miles": 2.3,
@@ -1268,6 +1384,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -2794,6 +2922,18 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
+   "bottle": "Weller 12 Year",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 47.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 15.4,
@@ -2816,18 +2956,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
    "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
-  },
-  {
-   "bottle": "Weller 12 Year",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 47.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller Full Proof",
@@ -2950,6 +3078,18 @@
    "url": "https://www.qfc.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
   },
   {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 15.6,
+   "phone": "4253572000",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
    "bottle": "Weller C.Y.P.B.",
    "chain": "Fred Meyer",
    "miles": 15.6,
@@ -2972,18 +3112,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
-   "bottle": "Weller 12 Year",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "E.H. Taylor Straight Rye",
@@ -3080,18 +3208,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
    "url": "https://www.fredmeyer.com/p/old-charter-oak-finest-whiskey/0008800407361"
-  },
-  {
-   "bottle": "Weller Single Barrel",
-   "chain": "Fred Meyer",
-   "miles": 15.6,
-   "phone": "4253572000",
-   "price": 80.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Mill Creek (12906 Bothell Everett Hwy, Everett)",
-   "url": "https://www.fredmeyer.com/p/weller-single-barrel-kentucky-straight-bourbon-whiskey/0008800403964"
   },
   {
    "bottle": "Blanton's Original",
@@ -3538,6 +3654,18 @@
    "url": "https://www.qfc.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
+   "bottle": "Elmer T. Lee",
+   "chain": "QFC",
+   "miles": 24.1,
+   "phone": "4254329961",
+   "price": 85.99,
+   "seen": "2026-12-22T21:07:53+00:00",
+   "seen_before": false,
+   "since": "2026-12-22T21:07:53+00:00",
+   "store": "Quality Food Center - Wilderness Village (22131 SE 237th St, Maple Valley)",
+   "url": "https://www.qfc.com/p/elmer-t-lee-single-barrel-sour-mash-kentucky-straight-bourbon-whiskey-90-proof/0008024400773"
+  },
+  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "Fred Meyer",
    "miles": 24.3,
@@ -3958,16 +4086,16 @@
    "url": "https://www.fredmeyer.com/p/george-t-stagg-kentucky-straight-bourbon-whiskey-75cl-68-05-abv/0008800402784"
   },
   {
-   "bottle": "Stagg Jr. (Stagg)",
+   "bottle": "E.H. Taylor Single Barrel",
    "chain": "Fred Meyer",
    "miles": 54.8,
    "phone": "3607579100",
-   "price": 81.99,
+   "price": 88.99,
    "seen": "2026-12-09T20:07:00+00:00",
    "seen_before": true,
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Weller 12 Year",
@@ -3980,18 +4108,6 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
    "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "Fred Meyer",
-   "miles": 54.8,
-   "phone": "3607579100",
-   "price": 88.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
-   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Weller Full Proof",
@@ -4139,15 +4255,15 @@
   "0086001255963": "Four Roses Limited Edition"
  },
  "pulse": {
-  "beat": 10,
+  "beat": 11,
   "days": 14,
   "emoji": "\ud83d\udd25",
   "golden": 0,
-  "gone": 1,
+  "gone": 4,
   "label": "Good",
-  "new": 2,
+  "new": 5,
   "rare": 1,
-  "score": 4
+  "score": 7
  },
  "rare": [
   "Weller 12 Year",

@@ -538,6 +538,9 @@
       "match": [
         "elijah craig",
         "barrel proof"
+      ],
+      "exclude": [
+        " rye"
       ]
     },
     {
@@ -750,6 +753,114 @@
         12,
         1
       ]
+    },
+    {
+      "name": "Willett Family Estate",
+      "search": "Willett Family Estate Bourbon",
+      "match": [
+        "willett",
+        "estate"
+      ]
+    },
+    {
+      "name": "Willett Wheated 8 Year",
+      "search": "Willett Wheated Bourbon",
+      "match": [
+        "willett",
+        "wheated"
+      ]
+    },
+    {
+      "name": "Angel's Envy Cask Strength",
+      "search": "Angel's Envy Cask Strength",
+      "match": [
+        "angel",
+        "envy",
+        "cask strength"
+      ],
+      "season": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Knob Creek 21 Year",
+      "search": "Knob Creek 21 Year Bourbon",
+      "match": [
+        "knob creek",
+        "21"
+      ],
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    {
+      "name": "Baker's 13 Year",
+      "search": "Baker's 13 Year Bourbon",
+      "match": [
+        "baker",
+        "13"
+      ],
+      "season": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Booker's The Reserves",
+      "search": "Booker's The Reserves Bourbon",
+      "match": [
+        "booker",
+        "reserves"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "yearly": true
+    },
+    {
+      "name": "Elijah Craig Barrel Proof Rye",
+      "search": "Elijah Craig Barrel Proof Rye",
+      "match": [
+        "elijah craig",
+        "barrel proof",
+        "rye"
+      ]
+    },
+    {
+      "name": "Woodford Reserve Batch Proof",
+      "search": "Woodford Reserve Batch Proof",
+      "match": [
+        "woodford",
+        "batch proof"
+      ]
+    },
+    {
+      "name": "Little Book",
+      "search": "Little Book Whiskey",
+      "match": [
+        "little book"
+      ],
+      "season": [
+        9,
+        10,
+        11,
+        12,
+        1
+      ],
+      "yearly": true
     }
   ],
   "kroger": {
@@ -864,7 +975,13 @@
       "0008800407361": "Old Charter Oak",
       "0009674900642": "Elijah Craig 15",
       "0086001255963": "Four Roses Limited Edition",
-      "0004006340029": "Four Roses Private Selection"
+      "0004006340029": "Four Roses Private Selection",
+      "0068020332014": "Willett Wheated 8 Year",
+      "0008068600898": "Knob Creek 21 Year",
+      "0008068600754": "Baker's 13 Year",
+      "0008112800378": "Woodford Reserve Batch Proof",
+      "0008112800321": "Woodford Reserve Batch Proof",
+      "0008112800306": "Woodford Reserve Batch Proof"
     },
     "hunt_rings": [
       [
@@ -1619,7 +1736,16 @@
     "Old Charter Oak",
     "Jack Daniel's Coy Hill",
     "Elijah Craig 15",
-    "E.H. Taylor Straight Rye"
+    "E.H. Taylor Straight Rye",
+    "Willett Family Estate",
+    "Willett Wheated 8 Year",
+    "Angel's Envy Cask Strength",
+    "Knob Creek 21 Year",
+    "Baker's 13 Year",
+    "Booker's The Reserves",
+    "Elijah Craig Barrel Proof Rye",
+    "Woodford Reserve Batch Proof",
+    "Little Book"
   ],
   "home": {
     "label": "98103",

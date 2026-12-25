@@ -368,7 +368,7 @@ async function loadBar(d) {
   const base = (d.trivia || {}).bar || {}, topic = (d.trivia || {}).topic;
   const bar = Object.fromEntries(PEOPLE.map(([k]) => [k, new Set(base[k] || [])]));
   try {
-    const r = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
+    const r = await fetch(`/.netlify/functions/bus`);
     for (const line of (await r.text()).split("\n")) {
       if (!line.trim()) continue;
       const ev = JSON.parse(line); if (ev.event !== "message") continue;
@@ -376,12 +376,18 @@ async function loadBar(d) {
       if (m.type === "bar" && bar[m.who] && m.bottle) m.has ? bar[m.who].add(m.bottle) : bar[m.who].delete(m.bottle);
     }
   } catch (e) {}
-  // this phone's own taps from the last hour win, in case the feed hasn't caught up
+  // This phone's own taps stay until the tracker has saved them (they show up in data.json),
+  // and get re-sent every couple of hours until then, so a hiccup can't lose them.
   let pend = {}; try { pend = JSON.parse(LS.get("bar_pending") || "{}"); } catch (e) {}
+  const saved = Object.fromEntries(PEOPLE.map(([k]) => [k, new Set(base[k] || [])]));
   for (const [k, v] of Object.entries(pend)) {
-    if (Date.now() - v.t > 3600e3) { delete pend[k]; continue; }
     const [who, ...b] = k.split("|"); const bottle = b.join("|");
-    if (bar[who]) v.has ? bar[who].add(bottle) : bar[who].delete(bottle);
+    if (!bar[who] || saved[who].has(bottle) === v.has || Date.now() - v.t > 7 * 864e5) { delete pend[k]; continue; }
+    v.has ? bar[who].add(bottle) : bar[who].delete(bottle);
+    if (Date.now() - (v.sent || 0) > 2 * 3600e3) {
+      v.sent = Date.now();
+      fetch(`/.netlify/functions/bus`, {method: "POST", body: JSON.stringify({type: "bar", who, bottle, has: v.has})}).catch(() => {});
+    }
   }
   LS.set("bar_pending", JSON.stringify(pend));
   BAR = bar;
@@ -392,8 +398,8 @@ function toggleBar(i) {
   const has = !BAR[me].has(bottle);
   has ? BAR[me].add(bottle) : BAR[me].delete(bottle);
   let pend = {}; try { pend = JSON.parse(LS.get("bar_pending") || "{}"); } catch (e) {}
-  pend[me + "|" + bottle] = {has, t: Date.now()}; LS.set("bar_pending", JSON.stringify(pend));
-  fetch(`https://ntfy.sh/${LASTD.trivia.topic}`, {method: "POST", body: JSON.stringify({type: "bar", who: me, bottle, has})}).catch(() => {});
+  pend[me + "|" + bottle] = {has, t: Date.now(), sent: Date.now()}; LS.set("bar_pending", JSON.stringify(pend));
+  fetch(`/.netlify/functions/bus`, {method: "POST", body: JSON.stringify({type: "bar", who: me, bottle, has})}).catch(() => {});
   renderBar(); load(true);
 }
 let BAR_BOTTLES = [];
@@ -670,7 +676,7 @@ function changeName() { document.getElementById("tv-name-input").value = LS.get(
 async function liveFeed(topic) {
   const answers = {}, paid = {};
   try {
-    const r = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
+    const r = await fetch(`/.netlify/functions/bus`);
     for (const line of (await r.text()).split("\n")) {
       if (!line.trim()) continue;
       const ev = JSON.parse(line); if (ev.event !== "message") continue;
@@ -706,7 +712,7 @@ async function renderBoard() {
       const qi = questionFor(today()), correct = +mine === TRIVIA[qi].answer;
       live[k] = {name: me, correct};
       // the earlier send didn't reach the shared feed, so send it again for everyone else
-      fetch(`https://ntfy.sh/${topic}`, {method: "POST", body: JSON.stringify({name: me, day: today(), qi, correct})}).catch(() => {});
+      fetch(`/.netlify/functions/bus`, {method: "POST", body: JSON.stringify({name: me, day: today(), qi, correct})}).catch(() => {});
     }
   }
   const month = today().slice(0, 7);
@@ -748,7 +754,7 @@ function markPaid(i, paid) {
   const d = DEBTS[i]; if (!d) return;
   const k = d.month + "|" + d.debtor.toLowerCase();
   LS.set("paid_" + k, paid ? "1" : "0");
-  fetch(`https://ntfy.sh/${DATA.trivia.topic}`, {method: "POST",
+  fetch(`/.netlify/functions/bus`, {method: "POST",
     body: JSON.stringify({type: paid ? "paid" : "unpaid", month: d.month, debtor: d.debtor, by: LS.get("trivia_name") || ""})}).catch(() => {});
   renderBoard();
 }
@@ -769,7 +775,7 @@ async function answer(i) {
     if (j === q.answer) b.classList.add("right"); else if (j === i) b.classList.add("wrong");
   });
   showResult(correct, qi);
-  try { await fetch(`https://ntfy.sh/${DATA.trivia.topic}`, {method: "POST", body: JSON.stringify({name, day, qi, correct})}); } catch (e) {}
+  try { await fetch(`/.netlify/functions/bus`, {method: "POST", body: JSON.stringify({name, day, qi, correct})}); } catch (e) {}
   renderBoard();
 }
 async function loadTrivia() {

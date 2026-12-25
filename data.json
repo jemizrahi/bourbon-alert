@@ -948,7 +948,7 @@
    "first_seen": "2026-12-21T01:07:54+00:00",
    "key": "0004006340029@70500837",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 24.1,
    "open": true,
    "phone": "4254329961",
@@ -1004,7 +1004,7 @@
    "first_seen": "2026-12-23T21:08:12+00:00",
    "key": "0004006340029@70100458",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 15.6,
    "open": true,
    "phone": "4253572000",
@@ -1060,7 +1060,7 @@
    "first_seen": "2026-12-24T01:08:00+00:00",
    "key": "0008024400203@70500839",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 8.0,
    "open": true,
    "phone": "2062300745",
@@ -1074,7 +1074,7 @@
    "first_seen": "2026-12-24T01:08:00+00:00",
    "key": "0008800403148@70500852",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 20.2,
    "open": true,
    "phone": "4252599262",
@@ -1088,7 +1088,7 @@
    "first_seen": "2026-12-24T21:08:07+00:00",
    "key": "0004006340029@70100122",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 1.5,
    "open": true,
    "phone": "2067849600",
@@ -1102,7 +1102,7 @@
    "first_seen": "2026-12-24T21:08:07+00:00",
    "key": "0008800400552@70500887",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 3.6,
    "open": true,
    "phone": "2063286920",
@@ -1116,7 +1116,7 @@
    "first_seen": "2026-12-24T21:08:07+00:00",
    "key": "0009674901018@70500851",
    "kind": "new",
-   "last_seen": "2026-12-24T23:07:28+00:00",
+   "last_seen": "2026-12-25T00:07:40+00:00",
    "miles": 8.2,
    "open": true,
    "phone": "4257750542",
@@ -1233,7 +1233,7 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   }
  ],
- "last_run": "2026-12-24T23:07:28+00:00",
+ "last_run": "2026-12-25T00:07:40+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -1572,18 +1572,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 78.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 2.3,
@@ -1594,6 +1582,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 78.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -1884,18 +1884,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 6.0,
-   "phone": "4258214885",
-   "price": 78.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 6.0,
@@ -1906,6 +1894,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 6.0,
+   "phone": "4258214885",
+   "price": 78.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Inglewood (14130 Juanita Dr NE, Kirkland)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Blanton's Original",
@@ -2364,18 +2364,6 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 8.5,
-   "phone": "4257713962",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "QFC",
    "miles": 8.5,
@@ -2386,6 +2374,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
    "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 8.5,
+   "phone": "4257713962",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Mountlake Terrace (22803 44th Ave W, Mountlake Terrace)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "Elijah Craig Barrel Proof",

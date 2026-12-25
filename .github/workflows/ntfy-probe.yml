@@ -1,0 +1,19 @@
+name: ntfy probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          T=joe-bourbon-trivia-hvk1gc3e
+          echo "curl 24h:"; curl -s -m 30 -w "\nHTTP %{http_code}\n" "https://ntfy.sh/$T/json?poll=1&since=24h" | cut -c1-300 | tail -8
+          python3 - <<'PY'
+          import urllib.request, time, json
+          since=int(time.time())-12*3600
+          for ua in [None, "bourbon-alert"]:
+              req=urllib.request.Request(f"https://ntfy.sh/joe-bourbon-trivia-hvk1gc3e/json?poll=1&since={since}", headers={"User-Agent":ua} if ua else {})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      lines=r.read().decode().splitlines(); print("python ua",ua,"status",r.status,"lines",len(lines)); print([l[:200] for l in lines[-3:]])
+              except Exception as e: print("python ua",ua,"error",e)
+          PY

@@ -1,0 +1,10 @@
+name: relay test
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://bourbon-drops-f662b9.netlify.app/.netlify/functions/bus
+          curl -s -m 30 -w "  HTTP %{http_code}\n" -X POST -H "Origin: https://bourbon-drops-f662b9.netlify.app" -H "Content-Type: text/plain;charset=UTF-8" -d '{"type":"bar","who":"joe","bottle":"Elmer T. Lee","has":true}' $U
+          sleep 3; curl -s -m 30 $U | cut -c1-200

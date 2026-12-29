@@ -101,20 +101,6 @@
  ],
  "gone": [
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "gone_at": "2026-12-29T13:08:46+00:00",
-   "last_seen": "2026-12-29T07:08:13+00:00",
-   "miles": 32.8,
-   "now": "out of stock",
-   "phone": "2535650120",
-   "price": 81.99,
-   "seen": "2026-12-28T18:07:47+00:00",
-   "seen_before": false,
-   "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "E.H. Taylor Cured Oak",
    "chain": "Fred Meyer",
    "gone_at": "2026-12-27T21:07:56+00:00",
@@ -1172,7 +1158,7 @@
    "first_seen": "2026-12-23T21:08:12+00:00",
    "key": "0004006340029@70100458",
    "kind": "new",
-   "last_seen": "2026-12-29T13:08:46+00:00",
+   "last_seen": "2026-12-29T14:07:55+00:00",
    "miles": 15.6,
    "open": true,
    "phone": "4253572000",
@@ -1340,7 +1326,7 @@
    "first_seen": "2026-12-28T16:07:48+00:00",
    "key": "0004006340029@70100028",
    "kind": "new",
-   "last_seen": "2026-12-29T13:08:46+00:00",
+   "last_seen": "2026-12-29T14:07:55+00:00",
    "miles": 13.7,
    "open": true,
    "phone": "2064336411",
@@ -1354,7 +1340,7 @@
    "first_seen": "2026-12-28T16:07:48+00:00",
    "key": "0008800401858@70100390",
    "kind": "new",
-   "last_seen": "2026-12-29T13:08:46+00:00",
+   "last_seen": "2026-12-29T14:07:55+00:00",
    "miles": 30.5,
    "open": true,
    "phone": "2537569280",
@@ -1396,7 +1382,7 @@
    "first_seen": "2026-12-28T21:07:59+00:00",
    "key": "0004006340029@70100424",
    "kind": "new",
-   "last_seen": "2026-12-29T13:08:46+00:00",
+   "last_seen": "2026-12-29T14:07:55+00:00",
    "miles": 39.7,
    "open": true,
    "phone": "2534457840",
@@ -1410,7 +1396,7 @@
    "first_seen": "2026-12-28T21:07:59+00:00",
    "key": "0004006340029@70100024",
    "kind": "new",
-   "last_seen": "2026-12-29T13:08:46+00:00",
+   "last_seen": "2026-12-29T14:07:55+00:00",
    "miles": 54.8,
    "open": true,
    "phone": "3607579100",
@@ -1438,7 +1424,7 @@
    "first_seen": "2026-12-29T01:07:58+00:00",
    "key": "0009674947221@70500881",
    "kind": "new",
-   "last_seen": "2026-12-29T13:08:46+00:00",
+   "last_seen": "2026-12-29T14:07:55+00:00",
    "miles": 3.3,
    "open": true,
    "phone": "2063524020",
@@ -1469,6 +1455,20 @@
    "last_seen": "2026-12-29T07:08:13+00:00",
    "miles": 32.8,
    "open": false,
+   "phone": "2535650120",
+   "price": 81.99,
+   "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "first_seen": "2026-12-29T14:07:55+00:00",
+   "key": "0008800401858@70100061",
+   "kind": "new",
+   "last_seen": "2026-12-29T14:07:55+00:00",
+   "miles": 32.8,
+   "open": true,
    "phone": "2535650120",
    "price": 81.99,
    "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
@@ -1538,6 +1538,21 @@
    "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "description": "Stagg Jr. Kentucky Straight Bourbon Whiskey",
+   "key": "0008800401858@70100061",
+   "kind": "new",
+   "level": "HIGH",
+   "miles": 32.8,
+   "phone": "2535650120",
+   "price": 81.99,
+   "seen": "2026-12-28T18:07:47+00:00",
+   "seen_before": false,
+   "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
    "bottle": "Four Roses Private Selection",
    "chain": "Fred Meyer",
    "description": "Four Roses Private Selection Barrel Strength Bourbon Whiskey",
@@ -1568,7 +1583,7 @@
    "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   }
  ],
- "last_run": "2026-12-29T13:08:46+00:00",
+ "last_run": "2026-12-29T14:07:55+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -3851,18 +3866,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Weller C.Y.P.B.",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 65.99,
-   "seen": "2026-12-24T01:08:00+00:00",
-   "seen_before": false,
-   "since": "2026-12-24T01:08:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
-  },
-  {
    "bottle": "Weller 12 Year",
    "chain": "QFC",
    "miles": 20.2,
@@ -3873,6 +3876,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
    "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
+   "bottle": "Weller C.Y.P.B.",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 65.99,
+   "seen": "2026-12-24T01:08:00+00:00",
+   "seen_before": false,
+   "since": "2026-12-24T01:08:00+00:00",
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
   },
   {
    "bottle": "Weller Full Proof",
@@ -4535,18 +4550,6 @@
    "url": "https://www.fredmeyer.com/p/george-t-stagg-kentucky-straight-bourbon-whiskey-75cl-68-05-abv/0008800402784"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "Fred Meyer",
-   "miles": 54.8,
-   "phone": "3607579100",
-   "price": 88.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
-   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Weller 12 Year",
    "chain": "Fred Meyer",
    "miles": 54.8,
@@ -4557,6 +4560,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
    "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 88.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Weller Full Proof",
@@ -4680,15 +4695,15 @@
   "0086001255963": "Four Roses Limited Edition"
  },
  "pulse": {
-  "beat": 16,
+  "beat": 17,
   "days": 20,
   "emoji": "\ud83d\udd25",
   "golden": 0,
-  "gone": 1,
+  "gone": 0,
   "label": "Good",
-  "new": 10,
+  "new": 11,
   "rare": 0,
-  "score": 10
+  "score": 11
  },
  "rare": [
   "Weller 12 Year",

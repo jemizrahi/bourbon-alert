@@ -101,6 +101,20 @@
  ],
  "gone": [
   {
+   "bottle": "Blanton's Original",
+   "chain": "QFC",
+   "gone_at": "2026-12-30T04:07:40+00:00",
+   "last_seen": "2026-12-30T03:07:57+00:00",
+   "miles": 10.1,
+   "now": "out of stock",
+   "phone": "4258698006",
+   "price": 77.99,
+   "seen": "2026-12-10T13:08:43+00:00",
+   "seen_before": false,
+   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
+   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
+  },
+  {
    "bottle": "Stagg Jr. (Stagg)",
    "chain": "Fred Meyer",
    "gone_at": "2026-12-30T03:07:57+00:00",
@@ -687,34 +701,6 @@
    "seen_before": false,
    "store": "Quality Food Center - Uptown (500 Mercer St, Seattle)",
    "url": "https://www.qfc.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
-  },
-  {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "gone_at": "2026-12-16T04:07:32+00:00",
-   "last_seen": "2026-12-16T03:07:45+00:00",
-   "miles": 7.4,
-   "now": "out of stock",
-   "phone": "4254550870",
-   "price": 77.99,
-   "seen": "2026-12-11T13:08:25+00:00",
-   "seen_before": false,
-   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
-   "bottle": "E.H. Taylor Straight Rye",
-   "chain": "QFC",
-   "gone_at": "2026-12-16T04:07:32+00:00",
-   "last_seen": "2026-12-16T03:07:45+00:00",
-   "miles": 7.4,
-   "now": "out of stock",
-   "phone": "4254550870",
-   "price": 97.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "store": "Quality Food Center - Bellevue (10116 NE 8th St STE 1, Bellevue)",
-   "url": "https://www.qfc.com/p/e-h-taylor-jr-straight-kentucky-rye-whiskey/0008800400550"
   }
  ],
  "history": [
@@ -1200,7 +1186,7 @@
    "first_seen": "2026-12-23T21:08:12+00:00",
    "key": "0004006340029@70100458",
    "kind": "new",
-   "last_seen": "2026-12-30T03:07:57+00:00",
+   "last_seen": "2026-12-30T04:07:40+00:00",
    "miles": 15.6,
    "open": true,
    "phone": "4253572000",
@@ -1536,7 +1522,7 @@
    "first_seen": "2026-12-29T21:07:57+00:00",
    "key": "0008800400552@70100658",
    "kind": "new",
-   "last_seen": "2026-12-30T03:07:57+00:00",
+   "last_seen": "2026-12-30T04:07:40+00:00",
    "miles": 16.6,
    "open": true,
    "phone": "4254161100",
@@ -1578,7 +1564,7 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-barrel-proof-straight-kentucky-bourbon-whiskey/0008800400552"
   }
  ],
- "last_run": "2026-12-30T03:07:57+00:00",
+ "last_run": "2026-12-30T04:07:40+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -2937,18 +2923,6 @@
    "url": "https://www.qfc.com/p/elijah-craig-barrel-proof/0009674947221"
   },
   {
-   "bottle": "Blanton's Original",
-   "chain": "QFC",
-   "miles": 10.1,
-   "phone": "4258698006",
-   "price": 77.99,
-   "seen": "2026-12-10T13:08:43+00:00",
-   "seen_before": false,
-   "since": "2026-12-10T13:08:43+00:00",
-   "store": "Quality Food Center - Bella Bottega (8867 161st Ave NE, Redmond)",
-   "url": "https://www.qfc.com/p/blanton-s-single-barrel-bourbon-93-proof/0008024400203"
-  },
-  {
    "bottle": "E.H. Taylor Small Batch",
    "chain": "QFC",
    "miles": 10.1,
@@ -3453,18 +3427,6 @@
    "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
-   "bottle": "Elijah Craig 18",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 165.99,
-   "seen": "2026-12-15T02:05:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
-  },
-  {
    "bottle": "Weller C.Y.P.B.",
    "chain": "QFC",
    "miles": 15.4,
@@ -3475,6 +3437,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
    "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+  },
+  {
+   "bottle": "Elijah Craig 18",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 165.99,
+   "seen": "2026-12-15T02:05:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
   },
   {
    "bottle": "Weller Full Proof",
@@ -3873,18 +3847,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "Weller C.Y.P.B.",
-   "chain": "QFC",
-   "miles": 20.2,
-   "phone": "4252599262",
-   "price": 65.99,
-   "seen": "2026-12-24T01:08:00+00:00",
-   "seen_before": false,
-   "since": "2026-12-24T01:08:00+00:00",
-   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
-   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
-  },
-  {
    "bottle": "Weller 12 Year",
    "chain": "QFC",
    "miles": 20.2,
@@ -3895,6 +3857,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
    "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
+   "bottle": "Weller C.Y.P.B.",
+   "chain": "QFC",
+   "miles": 20.2,
+   "phone": "4252599262",
+   "price": 65.99,
+   "seen": "2026-12-24T01:08:00+00:00",
+   "seen_before": false,
+   "since": "2026-12-24T01:08:00+00:00",
+   "store": "Quality Food Center - Claremont (4919 Evergreen Way, Everett)",
+   "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
   },
   {
    "bottle": "Weller Full Proof",
@@ -4730,7 +4704,7 @@
   "days": 20,
   "emoji": "\ud83c\udf24\ufe0f",
   "golden": 0,
-  "gone": 3,
+  "gone": 4,
   "label": "Medium",
   "new": 4,
   "rare": 1,

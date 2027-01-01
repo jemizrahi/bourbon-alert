@@ -1505,7 +1505,7 @@
  ],
  "home": "98103",
  "in_stock": [],
- "last_run": "2027-01-01T19:07:58+00:00",
+ "last_run": "2027-01-01T20:07:49+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -1832,18 +1832,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 78.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 2.3,
@@ -1854,6 +1842,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 78.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -4532,18 +4532,6 @@
    "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "Fred Meyer",
-   "miles": 54.8,
-   "phone": "3607579100",
-   "price": 88.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
-   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Weller 12 Year",
    "chain": "Fred Meyer",
    "miles": 54.8,
@@ -4554,6 +4542,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
    "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 88.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "Weller Full Proof",

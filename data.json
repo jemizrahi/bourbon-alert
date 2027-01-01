@@ -101,20 +101,6 @@
  ],
  "gone": [
   {
-   "bottle": "Stagg Jr. (Stagg)",
-   "chain": "Fred Meyer",
-   "gone_at": "2027-01-01T02:07:39+00:00",
-   "last_seen": "2027-01-01T01:07:55+00:00",
-   "miles": 32.8,
-   "now": "out of stock",
-   "phone": "2535650120",
-   "price": 81.99,
-   "seen": "2026-12-28T18:07:47+00:00",
-   "seen_before": false,
-   "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
-   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
-  },
-  {
    "bottle": "Blanton's Original",
    "chain": "QFC",
    "gone_at": "2026-12-30T04:07:40+00:00",
@@ -1144,7 +1130,7 @@
    "first_seen": "2026-12-23T21:08:12+00:00",
    "key": "0004006340029@70100458",
    "kind": "new",
-   "last_seen": "2027-01-01T02:07:39+00:00",
+   "last_seen": "2027-01-01T03:07:55+00:00",
    "miles": 15.6,
    "open": true,
    "phone": "4253572000",
@@ -1521,7 +1507,7 @@
    "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   }
  ],
- "last_run": "2027-01-01T02:07:39+00:00",
+ "last_run": "2027-01-01T03:07:55+00:00",
  "maybes": [
   {
    "bottle": "Blanton's Original",
@@ -1848,18 +1834,6 @@
    "url": "https://www.qfc.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
   },
   {
-   "bottle": "E.H. Taylor Single Barrel",
-   "chain": "QFC",
-   "miles": 2.3,
-   "phone": "2062833600",
-   "price": 78.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
-   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
-  },
-  {
    "bottle": "Elijah Craig 18",
    "chain": "QFC",
    "miles": 2.3,
@@ -1870,6 +1844,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
    "url": "https://www.qfc.com/p/elijah-craig-aged-18-years-single-barrel-kentucky-straight-bourbon-whiskey/0009674901018"
+  },
+  {
+   "bottle": "E.H. Taylor Single Barrel",
+   "chain": "QFC",
+   "miles": 2.3,
+   "phone": "2062833600",
+   "price": 78.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Interbay (1600 W Dravus St, Seattle)",
+   "url": "https://www.qfc.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
   },
   {
    "bottle": "E.H. Taylor Barrel Proof",
@@ -3384,18 +3370,6 @@
    "url": "https://www.qfc.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
-   "bottle": "Weller 12 Year",
-   "chain": "QFC",
-   "miles": 15.4,
-   "phone": "4252267086",
-   "price": 47.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
-   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
    "bottle": "Weller C.Y.P.B.",
    "chain": "QFC",
    "miles": 15.4,
@@ -3406,6 +3380,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
    "url": "https://www.qfc.com/p/weller-cypb-kentucky-straight-bourbon-whiskey/0008800403148"
+  },
+  {
+   "bottle": "Weller 12 Year",
+   "chain": "QFC",
+   "miles": 15.4,
+   "phone": "4252267086",
+   "price": 47.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Quality Food Center - Renton (4800 NE 4th St, Renton)",
+   "url": "https://www.qfc.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Elijah Craig 18",
@@ -4296,6 +4282,18 @@
    "url": "https://www.fredmeyer.com/p/e-h-taylor-jr-small-batch-kentucky-straight-bourbon-whiskey/0008800400549"
   },
   {
+   "bottle": "Stagg Jr. (Stagg)",
+   "chain": "Fred Meyer",
+   "miles": 32.8,
+   "phone": "2535650120",
+   "price": 81.99,
+   "seen": "2026-12-28T18:07:47+00:00",
+   "seen_before": false,
+   "since": "2026-12-28T18:07:47+00:00",
+   "store": "Fred Meyer - University Place Fuel (4402 Bridgeport Way W, University Place)",
+   "url": "https://www.fredmeyer.com/p/stagg-jr-kentucky-straight-bourbon-whiskey/0008800401858"
+  },
+  {
    "bottle": "Four Roses Private Selection",
    "chain": "Fred Meyer",
    "miles": 32.8,
@@ -4536,18 +4534,6 @@
    "url": "https://www.fredmeyer.com/p/four-roses-private-selection-barrel-strength-bourbon-whiskey/0004006340029"
   },
   {
-   "bottle": "Weller 12 Year",
-   "chain": "Fred Meyer",
-   "miles": 54.8,
-   "phone": "3607579100",
-   "price": 56.99,
-   "seen": "2026-12-09T20:07:00+00:00",
-   "seen_before": true,
-   "since": "2000-01-01T00:00:00+00:00",
-   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
-   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
-  },
-  {
    "bottle": "E.H. Taylor Single Barrel",
    "chain": "Fred Meyer",
    "miles": 54.8,
@@ -4558,6 +4544,18 @@
    "since": "2000-01-01T00:00:00+00:00",
    "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
    "url": "https://www.fredmeyer.com/p/colonel-e-h-taylor-single-barrel-kentucky-straight-bourbon-whiskey-100-proof/0008800400551"
+  },
+  {
+   "bottle": "Weller 12 Year",
+   "chain": "Fred Meyer",
+   "miles": 54.8,
+   "phone": "3607579100",
+   "price": 56.99,
+   "seen": "2026-12-09T20:07:00+00:00",
+   "seen_before": true,
+   "since": "2000-01-01T00:00:00+00:00",
+   "store": "Fred Meyer - Burlington (920 S Burlington Blvd, Burlington)",
+   "url": "https://www.fredmeyer.com/p/weller-12-year-kentucky-straight-bourbon-whiskey/0008800402774"
   },
   {
    "bottle": "Weller Full Proof",
@@ -4685,7 +4683,7 @@
   "days": 22,
   "emoji": "\ud83e\uddca",
   "golden": 0,
-  "gone": 1,
+  "gone": 0,
   "label": "Slow",
   "new": 0,
   "rare": 0,
